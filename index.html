@@ -1463,17 +1463,16 @@
         }
       });
 
-      // Formulario de Contacto Directo
+// Formulario de Contacto Directo (Envío silencioso vía Formspree AJAX)
       const contactForm = document.getElementById('contact-form');
       const formFeedback = document.getElementById('form-feedback');
 
-      contactForm.addEventListener('submit', (e) => {
+      contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('sender-name').value.trim();
         const email = document.getElementById('sender-email').value.trim();
-        const subject = document.getElementById('sender-subject').value;
         const message = document.getElementById('sender-message').value.trim();
-        const targetEmail = 'bymanuvp@gmail.com';
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
 
         if (!name || !email || !message) {
           formFeedback.textContent = 'Completa todos los campos obligatorios (*).';
@@ -1482,14 +1481,43 @@
           return;
         }
 
-        const bodyText = `Hola Manuel,\n\nSoy ${name} (${email}).\n\n${message}\n\nUn saludo.`;
-        const mailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+        const originalBtnHTML = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando mensaje...';
+        formFeedback.textContent = 'Conectando con el servidor de correo...';
+        formFeedback.className = 'text-xs font-medium text-cyan-300';
 
-        formFeedback.textContent = 'Abriendo tu cliente de correo con el mensaje preparado...';
-        formFeedback.className = 'text-xs font-semibold text-neonEmerald';
-        showToast('Mensaje preparado hacia ' + targetEmail);
+        try {
+          const response = await fetch(contactForm.action, {
+            method: 'POST',
+            body: new FormData(contactForm),
+            headers: {
+              'Accept': 'application/json'
+            }
+          });
 
-        window.location.href = mailtoUrl;
+          if (response.ok) {
+            contactForm.reset();
+            formFeedback.textContent = '¡Mensaje enviado correctamente! Te responderé en menos de 24h.';
+            formFeedback.className = 'text-xs font-semibold text-neonEmerald';
+            showToast('Mensaje enviado directamente a Manuel Vargas');
+          } else {
+            const data = await response.json();
+            const errorMsg = (data && data.errors)
+              ? data.errors.map(err => err.message).join(', ')
+              : 'No se pudo procesar el envío. Inténtalo de nuevo.';
+            formFeedback.textContent = errorMsg;
+            formFeedback.className = 'text-xs font-semibold text-rose-400';
+            showToast('Error al enviar el formulario', 'error');
+          }
+        } catch (error) {
+          formFeedback.textContent = 'Error de red al enviar. Puedes escribir directo a bymanuvp@gmail.com';
+          formFeedback.className = 'text-xs font-semibold text-rose-400';
+          showToast('Error de conexión al enviar', 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHTML;
+        }
       });
 
       // Descargar archivo limpio listo como index.html para GitHub Pages
