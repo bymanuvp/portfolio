@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manuel Vargas Pattison | Soporte Técnico IT, Infraestructura de Redes & Gestión</title>
-  <meta name="description" content="Portfolio técnico 3D de Manuel Vargas Pattison. Especialista en Soporte Técnico IT, Infraestructura de Redes LAN/Wi-Fi 6 y Gestión Administrativa." />
+  <title>Manuel Vargas Pattison | Soporte Técnico IT, Infraestructura de Redes & Gestión Administrativa</title>
+  <meta name="description" content="Portfolio técnico 3D de Manuel Vargas Pattison. +20 años en Telecomunicaciones, Soporte IT N1/N2, Redes LAN/Wi-Fi 6, Sistemas Windows/Linux y Gestión Administrativa." />
 
   <!-- Favicon con manu.jpg -->
   <link rel="icon" type="image/jpeg" href="manu.jpg" />
 
-  <!-- Vista Previa Profesional al compartir en LinkedIn / WhatsApp (Open Graph) -->
+  <!-- Vista Previa Profesional (Open Graph) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bymanuvp.github.io/portfolio/" />
-  <meta property="og:title" content="Manuel Vargas Pattison — Soporte Técnico IT, Redes & Gestión" />
-  <meta property="og:description" content="Portfolio técnico interactivo 3D. Especialista en Helpdesk N1/N2, Infraestructura de Redes, Administración de Sistemas y Gestión Administrativa." />
+  <meta property="og:title" content="Manuel Vargas Pattison — Soporte Técnico IT, Redes & Gestión Administrativa" />
+  <meta property="og:description" content="Portfolio técnico interactivo 3D. Certificación Google IT, SAP, Cisco Packet Tracer, Ciberseguridad y +20 años de experiencia." />
   <meta property="og:image" content="https://bymanuvp.github.io/portfolio/manu.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Three.js para la escena 3D interactiva de infraestructura y servidores -->
+  <!-- Three.js para la escena 3D interactiva -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -44,6 +44,7 @@
             electricBlue: '#3b82f6',
             neonEmerald: '#10b981',
             techAmber: '#f59e0b',
+            linkedinBlue: '#0a66c2',
           }
         }
       }
@@ -54,7 +55,6 @@
     :root {
       --bg-obsidian: #070b14;
       --card-surface: rgba(15, 23, 42, 0.65);
-      --border-glow: rgba(56, 189, 248, 0.18);
     }
 
     body {
@@ -64,7 +64,6 @@
       top: 0px !important;
     }
 
-    /* Iluminación volumétrica ambiental de fondo */
     .volumetric-bg {
       background-color: #070b14;
       background-image:
@@ -74,7 +73,6 @@
         radial-gradient(circle at 80% 88%, rgba(245, 158, 11, 0.08) 0%, transparent 40%);
     }
 
-    /* Rejilla espacial con perspectiva */
     .cyber-grid {
       background-size: 40px 40px;
       background-image:
@@ -82,9 +80,8 @@
         linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
     }
 
-    /* Superficie Glassmorphism 3D con profundidad multicapa */
     .glass-card-3d {
-      background: linear-gradient(145deg, rgba(17, 25, 44, 0.82) 0%, rgba(10, 15, 29, 0.92) 100%);
+      background: linear-gradient(145deg, rgba(17, 25, 44, 0.84) 0%, rgba(10, 15, 29, 0.94) 100%);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(148, 163, 184, 0.14);
@@ -105,11 +102,8 @@
         0 1px 0 0 rgba(255, 255, 255, 0.14) inset;
     }
 
-    /* Capas internas elevadas en eje Z */
     .z-layer-1 { transform: translateZ(16px); }
-    .z-layer-2 { transform: translateZ(28px); }
 
-    /* Efecto holográfico metálico para la credencial de Google */
     .holo-credential {
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(23, 37, 84, 0.88) 50%, rgba(15, 23, 42, 0.95) 100%);
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -143,7 +137,6 @@
       65%, 100% { transform: translateX(100%); }
     }
 
-    /* Mockup 3D de smartphone para el proyecto Bar Geoparque */
     .phone-mockup-3d {
       transform: perspective(900px) rotateY(-14deg) rotateX(6deg);
       box-shadow:
@@ -157,7 +150,6 @@
       transform: perspective(900px) rotateY(-4deg) rotateX(2deg) translateY(-4px);
     }
 
-    /* Pulso de transmisión de paquetes en SVG */
     @keyframes packetFlow {
       0% { stroke-dashoffset: 48; }
       100% { stroke-dashoffset: 0; }
@@ -167,7 +159,6 @@
       animation: packetFlow 1.6s linear infinite;
     }
 
-    /* Ocultar barra superior de Google Translate */
     .goog-te-banner-frame.skiptranslate,
     iframe.skiptranslate,
     #goog-gt-tt,
@@ -179,7 +170,6 @@
       box-shadow: none !important;
     }
 
-    /* Scrollbar oscuro */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #070b14; }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
@@ -188,10 +178,10 @@
 </head>
 <body class="volumetric-bg cyber-grid font-sans antialiased selection:bg-cyberCyan selection:text-obsidian">
 
-  <!-- Contenedor oculto para motor oficial de Google Translate -->
+  <!-- Contenedor oculto Google Translate -->
   <div id="google_translate_element" class="hidden"></div>
 
-  <!-- Notificación Toast Flotante -->
+  <!-- Notificación Toast -->
   <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-20 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-slate-900/95 backdrop-blur-xl text-slate-100 px-4 py-3 rounded-xl shadow-2xl border border-cyan-500/40 flex items-center gap-3 text-sm font-medium">
       <span id="toast-icon" class="w-2.5 h-2.5 rounded-full bg-neonEmerald shrink-0 shadow-[0_0_8px_#10b981]"></span>
@@ -202,32 +192,30 @@
   <!-- ==========================================
        BARRA DE NAVEGACIÓN GLASSMORPHISM
        ========================================== -->
-  <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-slate-800/80">
+  <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-xl border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-18">
-        <!-- Identificador Técnico -->
         <a href="#inicio" class="flex items-center gap-3.5 group">
           <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-cyberCyan to-electricBlue p-[1px] shadow-[0_0_18px_rgba(6,182,212,0.35)] group-hover:shadow-[0_0_24px_rgba(6,182,212,0.6)] transition-all">
             <img src="manu.jpg" alt="Manuel Vargas Pattison" class="w-full h-full object-cover rounded-[11px]" />
           </div>
           <div class="leading-tight">
             <span class="block font-bold text-white text-sm sm:text-base tracking-tight">Manuel Vargas Pattison</span>
-            <span class="block font-mono text-[11px] text-cyan-400/90 uppercase tracking-wider">IT Support • Redes • Gestión</span>
+            <span class="block font-mono text-[11px] text-cyan-400/90 uppercase tracking-wider">IT Support &bull; Redes &bull; Gestión</span>
           </div>
         </a>
 
-        <!-- Navegación Desktop -->
-        <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-slate-300">
-          <a href="#pilares" class="hover:text-cyan-300 transition-colors">Pilares IT</a>
-          <a href="#proyectos" class="hover:text-cyan-300 transition-colors">Proyectos 3D</a>
+        <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-sm font-medium text-slate-300">
+          <a href="#perfil-profesional" class="hover:text-cyan-300 transition-colors">Perfil &amp; Valor</a>
+          <a href="#proyectos" class="hover:text-cyan-300 transition-colors">Proyectos</a>
           <a href="#credenciales" class="hover:text-cyan-300 transition-colors">Certificaciones</a>
-          <a href="#aptitudes" class="hover:text-cyan-300 transition-colors">Stack & Aptitudes</a>
-          <a href="#terminal-cli" class="hover:text-cyan-300 transition-colors font-mono text-xs text-cyan-400">>_ CLI</a>
+          <a href="#trayectoria" class="hover:text-cyan-300 transition-colors">Experiencia</a>
+          <a href="#aptitudes" class="hover:text-cyan-300 transition-colors">Aptitudes</a>
+          <a href="#terminal-cli" class="hover:text-cyan-300 transition-colors font-mono text-xs text-cyan-400">&gt;_ CLI</a>
           <a href="#contacto" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian font-bold hover:brightness-110 transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)]">
             Contactar
           </a>
 
-          <!-- Selector de Idioma ES / EN + Descarga Directa CV PDF -->
           <div class="flex items-center gap-2 pl-2 border-l border-slate-800 notranslate">
             <button type="button" id="lang-toggle-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400 font-mono text-xs font-bold text-cyan-300 transition-colors" title="Traducir / Translate">
               ES | EN
@@ -241,7 +229,6 @@
           </div>
         </nav>
 
-        <!-- Botón Menú Móvil -->
         <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-slate-200 hover:border-cyan-500/50">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -251,14 +238,14 @@
       </div>
     </div>
 
-    <!-- Menú Desplegable Móvil -->
+    <!-- Menú Móvil -->
     <div id="mobile-menu" class="hidden md:hidden bg-slate-950/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-2 pb-5 space-y-2">
-      <a href="#pilares" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Pilares IT</a>
-      <a href="#proyectos" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Proyectos 3D</a>
-      <a href="#credenciales" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Certificaciones y Experiencia</a>
-      <a href="#aptitudes" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Stack & Aptitudes</a>
-      <a href="#casos-practicos" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Casos Prácticos</a>
-      <a href="#terminal-cli" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-mono text-cyan-300 hover:bg-slate-900">>_ Terminal CLI</a>
+      <a href="#perfil-profesional" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Perfil &amp; Propuesta de Valor</a>
+      <a href="#proyectos" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Proyectos Técnicos 3D</a>
+      <a href="#credenciales" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Certificaciones Oficiales</a>
+      <a href="#trayectoria" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Trayectoria (+20 Años)</a>
+      <a href="#aptitudes" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Matriz de Aptitudes</a>
+      <a href="#terminal-cli" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-mono text-cyan-300 hover:bg-slate-900">&gt;_ Terminal CLI</a>
       <div class="grid grid-cols-2 gap-2 pt-2">
         <a href="CV_Manuel_Vargas_Pattison_v2.pdf" download="CV_Manuel_Vargas_Pattison_v2.pdf" class="px-3.5 py-3 rounded-xl text-sm font-bold text-cyan-300 bg-slate-900 border border-cyan-500/40 text-center">Descargar CV</a>
         <a href="#contacto" class="mobile-nav-link px-3.5 py-3 rounded-xl text-sm font-bold text-obsidian bg-gradient-to-r from-cyberCyan to-electricBlue text-center">Contactar</a>
@@ -284,13 +271,13 @@
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neonEmerald"></span>
               </span>
               <span class="font-mono text-xs text-cyan-200 tracking-wide">
-                DISPONIBILIDAD INMEDIATA • 100% REMOTO / HÍBRIDO
+                DISPONIBILIDAD INMEDIATA &bull; TELETRABAJO 100% REMOTO / HÍBRIDO
               </span>
             </div>
 
             <div>
               <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-cyan-400 font-semibold mb-2">
-                // ARQUITECTURA DE SOPORTE IT & OPERACIONES
+                // SOPORTE TÉCNICO IT &bull; REDES &bull; GESTIÓN ADMINISTRATIVA
               </p>
               <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.06]">
                 Manuel Vargas
@@ -300,12 +287,12 @@
               </h1>
             </div>
 
-            <h2 class="text-lg sm:text-xl lg:text-2xl font-semibold text-slate-200 leading-snug">
-              Especialista en Soporte Técnico IT, Infraestructura de Redes y Gestión Administrativa
+            <h2 class="text-lg sm:text-xl font-semibold text-slate-200 leading-snug">
+              Gestión Administrativa, Operaciones y Soporte Técnico IT | +20 años resolviendo problemas de negocio, facturación y clientes | Administración de Sistemas (Windows/Linux) y Entornos Cloud
             </h2>
 
             <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl">
-              Más de <strong class="text-slate-200">20 años de experiencia</strong> resolviendo incidencias de conectividad, telecomunicaciones y microinformática, respaldado por certificación oficial de <strong class="text-cyan-300">Google en Administración de Sistemas</strong> y formación en Gestión Administrativa.
+              Combino dos décadas de experiencia real liderando operaciones, telecomunicaciones y soporte microinformático con certificaciones oficiales de <strong class="text-cyan-300">Google IT Support</strong>, <strong class="text-white">Cisco</strong>, <strong class="text-white">SAP</strong> y competencias administrativas acreditadas (<strong class="text-emerald-300">ADG308_2 / ADG084_3</strong>).
             </p>
 
             <!-- Botones de Acción -->
@@ -317,15 +304,15 @@
                 Explorar Proyectos 3D
               </a>
 
-              <a href="https://www.linkedin.com/in/manuel-vp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900/90 text-white font-semibold text-sm border border-slate-700 hover:border-cyan-400/60 hover:bg-slate-800/90 transition-all">
-                <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
+              <a href="https://www.linkedin.com/in/manuel-vp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#0a66c2] hover:bg-[#004182] text-white font-semibold text-sm transition-all shadow-[0_0_20px_rgba(10,102,194,0.4)]">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
                 </svg>
-                Perfil LinkedIn
+                Conectar en LinkedIn
               </a>
 
-              <a href="mailto:bymanuvp@gmail.com?subject=Contacto%20Profesional%20%E2%80%94%20Manuel%20Vargas%20Pattison" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-slate-300 font-semibold text-sm hover:text-cyan-300 transition-colors">
-                bymanuvp@gmail.com →
+              <a href="CV_Manuel_Vargas_Pattison_v2.pdf" download="CV_Manuel_Vargas_Pattison_v2.pdf" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyan-400 text-slate-200 font-semibold text-sm transition-colors">
+                Descargar CV (PDF) &darr;
               </a>
             </div>
 
@@ -334,22 +321,22 @@
               <div class="glass-card-3d tilt-card rounded-xl p-3.5">
                 <span class="block font-mono text-[10px] uppercase tracking-wider text-cyan-400">Experiencia</span>
                 <span class="block text-xl sm:text-2xl font-extrabold text-white mt-0.5">+20 Años</span>
-                <span class="block text-[11px] text-slate-400">Telecom & Soporte IT</span>
+                <span class="block text-[11px] text-slate-400">Telecom, IT &amp; Gestión</span>
               </div>
               <div class="glass-card-3d tilt-card rounded-xl p-3.5">
-                <span class="block font-mono text-[10px] uppercase tracking-wider text-blue-400">Credencial</span>
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-blue-400">Certificaciones</span>
                 <span class="block text-xl sm:text-2xl font-extrabold text-white mt-0.5">Google IT</span>
-                <span class="block text-[11px] text-slate-400">SysAdmin & Infra</span>
+                <span class="block text-[11px] text-slate-400">4 Cursos + SAP + Cisco</span>
               </div>
               <div class="glass-card-3d tilt-card rounded-xl p-3.5">
-                <span class="block font-mono text-[10px] uppercase tracking-wider text-emerald-400">Operativa</span>
-                <span class="block text-xl sm:text-2xl font-extrabold text-white mt-0.5">Remoto</span>
-                <span class="block text-[11px] text-slate-400">Granada, ES / Global</span>
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-emerald-400">Administración</span>
+                <span class="block text-xl sm:text-2xl font-extrabold text-white mt-0.5">ADG308_2</span>
+                <span class="block text-[11px] text-slate-400">RRHH &bull; Comercial &bull; Fiscal</span>
               </div>
               <div class="glass-card-3d tilt-card rounded-xl p-3.5">
-                <span class="block font-mono text-[10px] uppercase tracking-wider text-amber-400">Sinergia</span>
-                <span class="block text-xl sm:text-2xl font-extrabold text-white mt-0.5">IT + Admin</span>
-                <span class="block text-[11px] text-slate-400">Perfil Polivalente</span>
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-amber-400">Idiomas</span>
+                <span class="block text-xl sm:text-2xl font-extrabold text-white mt-0.5">ES / EN B2</span>
+                <span class="block text-[11px] text-slate-400">EF SET &amp; CEFR C1 Test</span>
               </div>
             </div>
           </div>
@@ -374,7 +361,7 @@
 
                 <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-slate-950/80 backdrop-blur-md border border-slate-800/90 rounded-lg px-3 py-2">
                   <div class="font-mono text-[10px] text-slate-300">
-                    <span class="text-cyan-400 font-bold">GATEWAY:</span> 192.168.1.1 • <span class="text-emerald-400">0% LOSS</span>
+                    <span class="text-cyan-400 font-bold">GATEWAY:</span> 192.168.1.1 &bull; <span class="text-emerald-400">0% LOSS</span>
                   </div>
                   <div class="font-mono text-[10px] text-slate-400 hidden sm:block">
                     Arrastra o mueve el cursor
@@ -389,82 +376,111 @@
     </section>
 
     <!-- ==========================================
-         2. PILARES PROFESIONALES
+         01 // PROPUESTA DE VALOR & PERFIL LINKEDIN (ACERCA DE)
          ========================================== -->
-    <section id="pilares" class="py-16 sm:py-24 border-b border-slate-800/80 relative">
+    <section id="perfil-profesional" class="py-16 sm:py-24 border-b border-slate-800/80 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
-            <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">01 // Arquitectura de Competencias</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Pilares Profesionales</h2>
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">01 // Acerca de &amp; Propuesta de Valor</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Perfil Híbrido: Tecnología + Negocio</h2>
           </div>
-          <p class="font-mono text-xs text-slate-400">Diagnóstico técnico • Infraestructura resiliente • Gestión operativa</p>
+          <p class="font-mono text-xs text-slate-400">Autonomía operativa &bull; Resolución bajo presión &bull; Visión integral</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-          <!-- Pilar 1 -->
-          <div class="glass-card-3d tilt-card rounded-2xl p-7 flex flex-col justify-between group">
-            <div class="z-layer-1">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-400/40 flex items-center justify-center mb-6 shadow-[0_10px_25px_rgba(6,182,212,0.25)] group-hover:scale-105 transition-transform">
-                <svg class="w-7 h-7 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
-                </svg>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Resumen Ejecutivo LinkedIn + 3 Pilares Remotos (7 cols) -->
+          <div class="lg:col-span-7 glass-card-3d rounded-2xl p-7 sm:p-8 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cyan-950/80 border border-cyan-500/30 font-mono text-xs text-cyan-300">
+                <span>RESUMEN EJECUTIVO</span>
               </div>
-              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-400">Módulo 01</span>
-              <h3 class="text-xl font-bold text-white mt-1 mb-3">Infraestructura de Redes y Conectividad</h3>
-              <p class="text-sm text-slate-300 leading-relaxed">
-                Diseño y despliegue de topologías LAN/Wi-Fi 6 multi-punto, eliminación de Doble NAT, direccionamiento TCP/IP, gestión de servidores DHCP/DNS, segmentación de bandas (2.4/5 GHz) y seguridad perimetral.
+              <p class="text-base text-slate-200 leading-relaxed">
+                Mi experiencia liderando puntos de venta, telecomunicaciones y servicios tecnológicos me ha enseñado a trabajar con <strong class="text-white">total autonomía</strong>, priorizar incidencias bajo presión y optimizar procesos administrativos y técnicos. <strong class="text-cyan-300">No me limito a ejecutar tareas: entiendo cómo funciona una empresa por dentro y cómo la tecnología facilita su operativa diaria.</strong>
               </p>
             </div>
-            <div class="z-layer-1 mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[11px] text-cyan-300">
-              <span class="px-2 py-0.5 rounded bg-cyan-950/70 border border-cyan-500/25">TCP/IP</span>
-              <span class="px-2 py-0.5 rounded bg-cyan-950/70 border border-cyan-500/25">DHCP/DNS</span>
-              <span class="px-2 py-0.5 rounded bg-cyan-950/70 border border-cyan-500/25">Wi-Fi 6</span>
-              <span class="px-2 py-0.5 rounded bg-cyan-950/70 border border-cyan-500/25">Routers/AP</span>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-500/40 transition-colors">
+                <span class="font-mono text-[11px] font-bold text-cyan-400 uppercase block mb-1.5">Soporte IT &amp; Sistemas</span>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Administración y diagnóstico en <strong>Windows y Linux</strong>, automatización con <strong>PowerShell</strong> y terminal, redes locales, permisos, almacenamiento y asistencia remota.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+                <span class="font-mono text-[11px] font-bold text-emerald-400 uppercase block mb-1.5">Solvencia Administrativa</span>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Competencias oficiales acreditadas en <strong>RR.HH. (ADG084_3)</strong>, <strong>Gestión Administrativa (ADG308_2)</strong>, <strong>Gestión Comercial (ADG307_2)</strong> y Servicios Generales (ADG305_1).
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-amber-500/40 transition-colors">
+                <span class="font-mono text-[11px] font-bold text-amber-400 uppercase block mb-1.5">Eficiencia Operativa</span>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Facturación, control de tesorería, atención al cliente multicanal, dominación de <strong>+8 CRMs</strong> de telecomunicaciones, <strong>SAP</strong> y <strong>Excel avanzado</strong>.
+                </p>
+              </div>
             </div>
           </div>
 
-          <!-- Pilar 2 -->
-          <div class="glass-card-3d tilt-card rounded-2xl p-7 flex flex-col justify-between group">
-            <div class="z-layer-1">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-indigo-600/20 border border-blue-400/40 flex items-center justify-center mb-6 shadow-[0_10px_25px_rgba(59,130,246,0.25)] group-hover:scale-105 transition-transform">
-                <svg class="w-7 h-7 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-blue-400">Módulo 02</span>
-              <h3 class="text-xl font-bold text-white mt-1 mb-3">Soporte Técnico IT & Helpdesk (N1 / N2)</h3>
-              <p class="text-sm text-slate-300 leading-relaxed">
-                Administración de sistemas Windows y Linux, entornos virtualizados, servicios de directorio (Active Directory/LDAP), diagnóstico remoto, mantenimiento de hardware y resolución estructurada de incidencias.
-              </p>
-            </div>
-            <div class="z-layer-1 mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[11px] text-blue-300">
-              <span class="px-2 py-0.5 rounded bg-blue-950/70 border border-blue-500/25">Windows/Linux</span>
-              <span class="px-2 py-0.5 rounded bg-blue-950/70 border border-blue-500/25">Active Directory</span>
-              <span class="px-2 py-0.5 rounded bg-blue-950/70 border border-blue-500/25">Hardware</span>
-              <span class="px-2 py-0.5 rounded bg-blue-950/70 border border-blue-500/25">Remoto</span>
-            </div>
-          </div>
+          <!-- TARJETA VISUAL ESTILO LINKEDIN PROFILE BADGE (5 cols) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-[#0d1522] border border-[#0a66c2]/50 shadow-[0_25px_55px_rgba(0,0,0,0.85),0_0_30px_rgba(10,102,194,0.22)] overflow-hidden h-full flex flex-col justify-between">
+              <!-- Banner Corporativo LinkedIn -->
+              <div>
+                <div class="h-24 bg-gradient-to-r from-[#0a66c2] via-[#004182] to-[#0f172a] relative px-6 pt-4 flex justify-between items-start">
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-white/80 bg-black/30 px-2.5 py-1 rounded backdrop-blur-sm">
+                    PERFIL VERIFICADO LINKEDIN
+                  </span>
+                  <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </div>
 
-          <!-- Pilar 3 -->
-          <div class="glass-card-3d tilt-card rounded-2xl p-7 flex flex-col justify-between group">
-            <div class="z-layer-1">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-amber-500/20 border border-emerald-400/40 flex items-center justify-center mb-6 shadow-[0_10px_25px_rgba(16,185,129,0.22)] group-hover:scale-105 transition-transform">
-                <svg class="w-7 h-7 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
+                <!-- Avatar y Datos Principales -->
+                <div class="px-6 pb-5 -mt-11 relative">
+                  <div class="flex items-end justify-between mb-3">
+                    <img src="manu.jpg" alt="Manuel Vargas Pattison" class="w-20 h-20 rounded-full object-cover border-4 border-[#0d1522] shadow-xl" />
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono text-[11px] font-bold">
+                      #OpenToWork Remoto
+                    </span>
+                  </div>
+
+                  <h3 class="text-xl font-extrabold text-white leading-tight">Manuel Vargas Pattison</h3>
+                  <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                    Gestión Administrativa, Operaciones y Soporte Técnico IT | +20 años resolviendo problemas de negocio, facturación y clientes | Windows/Linux &amp; Cloud
+                  </p>
+                  <p class="text-xs text-slate-400 mt-2 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    </svg>
+                    Granada, Andalucía, España &bull; Modalidad 100% Remota
+                  </p>
+
+                  <!-- Resumen de Entidades Destacadas en LinkedIn -->
+                  <div class="mt-4 pt-3.5 border-t border-slate-800/90 space-y-2 text-xs">
+                    <div class="flex items-center justify-between text-slate-300">
+                      <span class="text-slate-400">Experiencia clave:</span>
+                      <span class="font-semibold text-white">MasOrange &bull; Punto Mas &bull; BEEP</span>
+                    </div>
+                    <div class="flex items-center justify-between text-slate-300">
+                      <span class="text-slate-400">Certificaciones:</span>
+                      <span class="font-semibold text-cyan-300">Google IT &bull; SAP &bull; Cisco &bull; CEOE</span>
+                    </div>
+                    <div class="flex items-center justify-between text-slate-300">
+                      <span class="text-slate-400">Aptitudes validadas:</span>
+                      <span class="font-semibold text-emerald-300">+65 Habilidades Técnicas y Gestión</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-400">Módulo 03</span>
-              <h3 class="text-xl font-bold text-white mt-1 mb-3">Gestión Administrativa y Digitalización</h3>
-              <p class="text-sm text-slate-300 leading-relaxed">
-                Optimización de flujos documentales, control operativo mediante Excel avanzado, implantación de sistemas TPV, documentación técnica estandarizada y desarrollo web corporativo para negocios.
-              </p>
-            </div>
-            <div class="z-layer-1 mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[11px] text-emerald-300">
-              <span class="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/25">Excel Avanzado</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/25">TPV</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/25">Google Sites</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/25">Documentación</span>
+
+              <!-- Botón Oficial LinkedIn -->
+              <div class="px-6 py-4 bg-slate-950/80 border-t border-slate-800/90 flex items-center justify-between gap-3">
+                <span class="font-mono text-[11px] text-slate-400 truncate">linkedin.com/in/manuel-vp</span>
+                <a href="https://www.linkedin.com/in/manuel-vp" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-[#0a66c2] hover:bg-[#004182] text-white font-bold text-xs transition-all shrink-0">
+                  Ver Perfil Completo &rarr;
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -472,68 +488,67 @@
     </section>
 
     <!-- ==========================================
-         3. PROYECTOS DESTACADOS CON PROFUNDIDAD 3D
+         02 // PROYECTOS TÉCNICOS Y PROBLEMAS RESUELTOS
          ========================================== -->
     <section id="proyectos" class="py-16 sm:py-24 border-b border-slate-800/80 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-12">
-          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">02 // Despliegues Reales</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Proyectos Técnicos Destacados</h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
-            Implementaciones reales estructuradas bajo metodología de ingeniería: diagnóstico de problema, arquitectura aplicada y métricas de estabilidad.
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">02 // Casos Reales Documentados</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Proyectos Técnicos y Problemas Resueltos</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-3xl">
+            Soluciones reales implantadas para pymes, comercios y entornos residenciales: continuidad de red ante cambios de operador, soporte crítico TPV, digitalización web y recuperación de hardware.
           </p>
         </div>
 
         <div class="space-y-10">
-          <!-- PROYECTO 1 -->
+          <!-- PROYECTO 1: BLINDAJE DE REDES LAN/WI-FI 6 -->
           <article class="glass-card-3d rounded-2xl overflow-hidden border border-cyan-500/25">
             <div class="bg-slate-900/95 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <span class="px-2.5 py-1 rounded-md bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian font-mono text-xs font-extrabold">PRJ-01</span>
-                <span class="font-mono text-xs text-cyan-300 uppercase tracking-wider">Infraestructura de Redes & Segmentación</span>
+                <span class="font-mono text-xs text-cyan-300 uppercase tracking-wider">Blindaje de Infraestructura LAN / Wi-Fi 6</span>
               </div>
               <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
-                <span class="px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">Infraestructura de TI</span>
-                <span class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">TCP/IP</span>
-                <span class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Wi-Fi 6</span>
-                <span class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">DHCP Off</span>
+                <span class="px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">Routers en Cascada</span>
+                <span class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Segmentación DHCP</span>
+                <span class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Sin Doble NAT</span>
               </div>
             </div>
 
             <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div class="lg:col-span-6 space-y-5">
                 <h3 class="text-2xl font-bold text-white leading-snug">
-                  Despliegue de Red Segmentada LAN/Wi-Fi 6 Multi-Punto
+                  Blindaje y Continuidad de Redes Locales (LAN/Wi-Fi 6) ante Cambios de Operador
                 </h3>
                 <div class="space-y-3.5 text-sm leading-relaxed">
                   <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <span class="font-mono text-xs font-bold uppercase text-techAmber block mb-1">01. Reto</span>
+                    <span class="font-mono text-xs font-bold uppercase text-techAmber block mb-1">01. Problema Resuelto</span>
                     <p class="text-slate-300">
-                      Eliminar zonas sin cobertura inalámbrica, saturación de espectro y colisiones de direcciones IP en un entorno con estaciones de trabajo, cámaras IP y dispositivos IoT operando de forma concurrente.
+                      Cada vez que una pyme o autónomo cambiaba de compañía telefónica, la sustitución del router provocaba la caída de servicios internos críticos (impresoras en red, datáfonos, cámaras IP y equipos de oficina), además de zonas sin cobertura Wi-Fi y colisiones de IP.
                     </p>
                   </div>
                   <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <span class="font-mono text-xs font-bold uppercase text-cyan-400 block mb-1">02. Solución Implementada</span>
+                    <span class="font-mono text-xs font-bold uppercase text-cyan-400 block mb-1">02. Arquitectura Implementada</span>
                     <p class="text-slate-300">
-                      Interconexión física LAN-a-LAN mediante cableado Ethernet Cat 6 entre un router principal Wi-Fi 6 (<code class="font-mono text-xs text-cyan-300 bg-cyan-950/80 px-1.5 py-0.5 rounded">192.168.1.1</code>) y un nodo secundario en modo Punto de Acceso (<code class="font-mono text-xs text-cyan-300 bg-cyan-950/80 px-1.5 py-0.5 rounded">192.168.1.2</code>) con DHCP desactivado para suprimir el Doble NAT. Separación de bandas en 2.4 GHz (IoT y cámaras con reserva MAC) y 5 GHz (estaciones principales).
+                      Diseño de topologías de red desacopladas mediante routers neutros en cascada LAN-a-LAN (<code class="font-mono text-xs text-cyan-300 bg-cyan-950/80 px-1.5 py-0.5 rounded">192.168.1.1</code> &rarr; <code class="font-mono text-xs text-cyan-300 bg-cyan-950/80 px-1.5 py-0.5 rounded">192.168.1.2</code>), DHCP desactivado en nodos secundarios para evitar Doble NAT, reserva de IP por MAC y separación en 2.4 GHz (IoT/cámaras) y 5 GHz.
                     </p>
                   </div>
                   <div class="p-4 rounded-xl bg-emerald-950/25 border border-emerald-500/30">
-                    <span class="font-mono text-xs font-bold uppercase text-neonEmerald block mb-1">03. Resultados Medibles</span>
+                    <span class="font-mono text-xs font-bold uppercase text-neonEmerald block mb-1">03. Impacto Operativo</span>
                     <p class="text-slate-200">
-                      Cero conflictos de IP, latencia interna <strong class="text-neonEmerald">< 2 ms</strong> en nodos secundarios, 0% pérdida de paquetes y estabilidad ininterrumpida para videovigilancia y equipos críticos.
+                      Independencia total frente al proveedor de fibra, cero conflictos de IP, latencia interna <strong class="text-neonEmerald">&lt; 2 ms</strong> y continuidad operativa sin interrupciones.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <!-- Diagrama SVG -->
+              <!-- Diagrama SVG Topología -->
               <div class="lg:col-span-6">
                 <div class="rounded-2xl bg-slate-950/95 border border-cyan-500/30 p-4 sm:p-5 shadow-[inset_0_0_30px_rgba(6,182,212,0.08)]">
                   <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
-                    <span class="font-mono text-[11px] font-bold text-cyan-300 uppercase">TOPOLOGÍA ISOMÉTRICA 3D // 192.168.1.0/24</span>
+                    <span class="font-mono text-[11px] font-bold text-cyan-300 uppercase">TOPOLOGÍA DESACOPLADA // 192.168.1.0/24</span>
                     <span class="font-mono text-[11px] text-neonEmerald flex items-center gap-1.5">
-                      <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-pulse"></span> LATENCIA < 2ms
+                      <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-pulse"></span> LATENCIA &lt; 2ms
                     </span>
                   </div>
 
@@ -547,18 +562,11 @@
                         <stop offset="0%" stop-color="#0f172a" />
                         <stop offset="100%" stop-color="#020617" />
                       </linearGradient>
-                      <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
-                        <feGaussianBlur stdDeviation="3" result="blur" />
-                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                      </filter>
                     </defs>
 
                     <polygon points="250,25 475,140 250,335 25,140" fill="rgba(15, 23, 42, 0.55)" stroke="rgba(6, 182, 212, 0.22)" stroke-width="1" />
-                    <line x1="137" y1="82" x2="362" y2="237" stroke="rgba(148, 163, 184, 0.08)" stroke-width="1" />
-                    <line x1="362" y1="82" x2="137" y2="237" stroke="rgba(148, 163, 184, 0.08)" stroke-width="1" />
-
                     <line x1="250" y1="45" x2="250" y2="85" stroke="#38bdf8" stroke-width="2" class="animate-packet" />
-                    <path d="M 215,125 L 130,175" stroke="#06b6d4" stroke-width="2.5" filter="url(#neonGlow)" />
+                    <path d="M 215,125 L 130,175" stroke="#06b6d4" stroke-width="2.5" />
                     <path d="M 215,125 L 130,175" stroke="#ffffff" stroke-width="1.5" class="animate-packet" />
                     <path d="M 285,125 L 375,175" stroke="#10b981" stroke-width="2" class="animate-packet" />
                     <path d="M 105,215 L 65,260" stroke="#f59e0b" stroke-width="1.8" class="animate-packet" />
@@ -566,18 +574,15 @@
 
                     <g transform="translate(185, 10)">
                       <rect x="0" y="0" width="130" height="32" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,2" />
-                      <text x="65" y="14" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="bold" fill="#7dd3fc" text-anchor="middle">WAN / FIBRA ISP</text>
-                      <text x="65" y="25" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#94a3b8" text-anchor="middle">NAT Perimetral</text>
+                      <text x="65" y="14" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="bold" fill="#7dd3fc" text-anchor="middle">ROUTER OPERADOR ISP</text>
+                      <text x="65" y="25" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#94a3b8" text-anchor="middle">Desacoplado</text>
                     </g>
 
                     <g transform="translate(175, 76)">
                       <polygon points="75,0 150,24 150,48 75,72 0,48 0,24" fill="url(#isoSide)" stroke="#06b6d4" stroke-width="1.6" />
                       <polygon points="75,0 150,24 75,48 0,24" fill="url(#isoTop)" stroke="#22d3ee" stroke-width="1.2" />
-                      <circle cx="58" cy="24" r="2.5" fill="#10b981" />
-                      <circle cx="68" cy="24" r="2.5" fill="#06b6d4" />
-                      <circle cx="78" cy="24" r="2.5" fill="#f59e0b" />
                       <rect x="-15" y="-12" width="180" height="38" rx="6" fill="rgba(2, 6, 23, 0.92)" stroke="#06b6d4" stroke-width="1.3" />
-                      <text x="75" y="3" font-family="JetBrains Mono, monospace" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">GATEWAY Wi-Fi 6 [192.168.1.1]</text>
+                      <text x="75" y="3" font-family="JetBrains Mono, monospace" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">ROUTER NEUTRO [192.168.1.1]</text>
                       <text x="75" y="17" font-family="JetBrains Mono, monospace" font-size="8" fill="#22d3ee" text-anchor="middle">DHCP ACTIVO (.50 – .200)</text>
                     </g>
 
@@ -585,16 +590,15 @@
                     <text x="144" y="147" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="bold" fill="#67e8f9" text-anchor="middle">CAT 6 LAN-A-LAN</text>
 
                     <g transform="translate(36, 170)">
-                      <polygon points="85,0 170,22 170,44 85,66 0,44 0,22" fill="url(#isoSide)" stroke="#f59e0b" stroke-width="1.4" />
                       <rect x="0" y="0" width="170" height="44" rx="7" fill="rgba(15, 23, 42, 0.95)" stroke="#f59e0b" stroke-width="1.4" />
                       <text x="85" y="16" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="bold" fill="#ffffff" text-anchor="middle">NODO AP [192.168.1.2]</text>
-                      <text x="85" y="31" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#fbbf24" text-anchor="middle">DHCP OFF • SIN DOBLE NAT</text>
+                      <text x="85" y="31" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#fbbf24" text-anchor="middle">DHCP OFF &bull; SIN DOBLE NAT</text>
                     </g>
 
                     <g transform="translate(294, 170)">
                       <rect x="0" y="0" width="170" height="44" rx="7" fill="rgba(15, 23, 42, 0.95)" stroke="#10b981" stroke-width="1.4" />
-                      <text x="85" y="16" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="bold" fill="#ffffff" text-anchor="middle">ESTACIONES 5 GHz</text>
-                      <text x="85" y="31" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#34d399" text-anchor="middle">IP .50–.99 • ALTA VELOCIDAD</text>
+                      <text x="85" y="16" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="bold" fill="#ffffff" text-anchor="middle">TPV / IMPRESORAS / PC</text>
+                      <text x="85" y="31" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#34d399" text-anchor="middle">IP FIJA &bull; 5 GHz</text>
                     </g>
 
                     <g transform="translate(14, 260)">
@@ -629,29 +633,29 @@
                 <div class="bg-slate-900/95 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5">
                     <span class="px-2.5 py-0.5 rounded bg-electricBlue text-white font-mono text-xs font-extrabold">PRJ-02</span>
-                    <span class="font-mono text-xs text-blue-300 uppercase tracking-wider">Digitalización & Web Corporativa</span>
+                    <span class="font-mono text-xs text-blue-300 uppercase tracking-wider">Soporte TPV &amp; Digitalización Web</span>
                   </div>
                   <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
                     <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Google Sites</span>
                     <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">TPV</span>
-                    <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Alérgenos</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">QR &amp; Alérgenos</span>
                   </div>
                 </div>
 
                 <div class="p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
                   <div class="sm:col-span-7 space-y-3.5">
                     <h3 class="text-xl font-bold text-white leading-snug">
-                      Digitalización Integral y Carta QR con Alérgenos – Bar Geoparque
+                      Soporte Crítico TPV, Carta Digital QR y Web Corporativa – Bar Geoparque
                     </h3>
                     <div class="space-y-2.5 text-sm leading-relaxed">
                       <p class="text-slate-300">
-                        <strong class="font-mono text-xs uppercase text-techAmber">Reto:</strong> Dotar a un establecimiento de hostelería de presencia digital accesible desde móvil mediante QR, cumpliendo con la normativa de alérgenos y unificando precios con el sistema de cobro.
+                        <strong class="font-mono text-xs uppercase text-techAmber">Problema:</strong> Necesidad de digitalizar un negocio de hostelería unificando tarifas en caja, periféricos térmicos y una carta móvil con normativa de alérgenos.
                       </p>
                       <p class="text-slate-300">
-                        <strong class="font-mono text-xs uppercase text-cyan-400">Solución:</strong> Diseño y publicación de web corporativa en Google Sites (<em>mobile-first</em>), maquetación de carta con simbología estandarizada de alérgenos y sincronización de tarifas en el terminal punto de venta (TPV).
+                        <strong class="font-mono text-xs uppercase text-cyan-400">Solución:</strong> Administración técnica del terminal TPV, configuración de impresoras térmicas de tickets, actualización ágil de bases de datos de precios y despliegue web <em>mobile-first</em> en Google Sites accesible por QR.
                       </p>
                       <p class="text-slate-200">
-                        <strong class="font-mono text-xs uppercase text-neonEmerald">Resultado:</strong> Consulta instantánea sin contacto, cumplimiento normativo integral y agilidad en sala y barra.
+                        <strong class="font-mono text-xs uppercase text-neonEmerald">Resultado:</strong> Cero interrupciones en facturación diaria y consulta instantánea sin contacto.
                       </p>
                     </div>
                   </div>
@@ -665,12 +669,12 @@
                           <span class="w-2 h-2 rounded-full bg-neonEmerald"></span>
                         </div>
                         <div class="h-14 rounded-lg bg-gradient-to-r from-amber-500/20 to-cyan-500/20 border border-amber-500/30 p-2 flex flex-col justify-end">
-                          <span class="text-[10px] font-bold text-white leading-tight">Carta Digital & Precios</span>
+                          <span class="text-[10px] font-bold text-white leading-tight">Carta Digital &amp; Precios</span>
                           <span class="font-mono text-[8px] text-amber-300">Acceso QR Móvil</span>
                         </div>
                         <div class="space-y-1.5">
                           <div class="flex justify-between items-center bg-slate-800/80 px-2 py-1 rounded text-[9px]">
-                            <span class="text-slate-200">Tapas & Raciones</span>
+                            <span class="text-slate-200">Tapas &amp; Raciones</span>
                             <span class="font-mono text-cyan-300">TPV Sync</span>
                           </div>
                           <div class="flex justify-between items-center bg-slate-800/80 px-2 py-1 rounded text-[9px]">
@@ -685,7 +689,7 @@
               </div>
 
               <div class="px-6 sm:px-7 py-4 bg-slate-900/70 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
-                <span class="font-mono text-xs text-slate-400">Transformación Digital Local</span>
+                <span class="font-mono text-xs text-slate-400">Digitalización Operativa &amp; TPV</span>
                 <a href="https://sites.google.com/view/bargeoparque/inicio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-electricBlue to-cyan-500 text-obsidian font-bold text-xs hover:brightness-110 transition-all shadow-[0_0_16px_rgba(59,130,246,0.35)]">
                   Abrir Web Publicada
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -700,31 +704,31 @@
                 <div class="bg-slate-900/95 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5">
                     <span class="px-2.5 py-0.5 rounded bg-neonEmerald text-obsidian font-mono text-xs font-extrabold">PRJ-03</span>
-                    <span class="font-mono text-xs text-emerald-300 uppercase tracking-wider">Soporte & Hardware</span>
+                    <span class="font-mono text-xs text-emerald-300 uppercase tracking-wider">Hardware &amp; Sistemas</span>
                   </div>
-                  <span class="font-mono text-[11px] text-slate-400">Nivel 1 / Nivel 2</span>
+                  <span class="font-mono text-[11px] text-slate-400">Helpdesk N1 / N2</span>
                 </div>
 
                 <div class="p-6 sm:p-7 space-y-4">
                   <h3 class="text-xl font-bold text-white leading-snug">
-                    Auditoría, Reacondicionamiento Hardware y Estandarización de Equipos
+                    Montaje, Recuperación Hardware y Migración de Sistemas (Windows / Linux)
                   </h3>
                   <div class="space-y-3 text-sm leading-relaxed">
                     <p class="text-slate-300">
-                      <strong class="font-mono text-xs uppercase text-techAmber">Reto:</strong> Recuperar estaciones de trabajo y portátiles con cuellos de botella en almacenamiento mecánico y memoria para puestos administrativos y remotos.
+                      <strong class="font-mono text-xs uppercase text-techAmber">Problema:</strong> Estaciones de trabajo con fallos de placa, fuente o almacenamiento mecánico lento que comprometían la productividad y los datos del usuario.
                     </p>
                     <p class="text-slate-300">
-                      <strong class="font-mono text-xs uppercase text-cyan-400">Solución:</strong> Diagnóstico técnico de placa y componentes, ampliación de memoria RAM, migración a unidades SSD, despliegue limpio de SO optimizados (Windows / Linux ligero) y bastionado básico.
+                      <strong class="font-mono text-xs uppercase text-cyan-400">Solución:</strong> Diagnóstico de componentes, ampliación de memoria RAM, migración a SSD, particionado, clonación e instalación limpia de Windows 10/11 y Linux con respaldo íntegro de perfiles y datos.
                     </p>
                     <p class="text-slate-200">
-                      <strong class="font-mono text-xs uppercase text-neonEmerald">Resultado:</strong> Arranque en < 15 segundos, prolongación del ciclo de vida del hardware y operatividad inmediata.
+                      <strong class="font-mono text-xs uppercase text-neonEmerald">Resultado:</strong> Recuperación total sin pérdida de información y arranque en &lt; 15 segundos.
                     </p>
                   </div>
                 </div>
               </div>
 
               <div class="px-6 sm:px-7 py-4 bg-slate-900/70 border-t border-slate-800 flex items-center justify-between font-mono text-xs">
-                <span class="text-slate-400">SSD • RAM • OS Tuning</span>
+                <span class="text-slate-400">SSD &bull; RAM &bull; Clonación &bull; Backup</span>
                 <span class="text-neonEmerald font-semibold">Ciclo de Vida IT</span>
               </div>
             </article>
@@ -734,277 +738,384 @@
     </section>
 
     <!-- ==========================================
-         4. CREDENCIAL HOLOGRÁFICA 3D & TRAYECTORIA
+         03 // LICENCIAS, CERTIFICACIONES OFICIALES E IDIOMAS
          ========================================== -->
     <section id="credenciales" class="py-16 sm:py-24 border-b border-slate-800/80 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-12">
-          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">03 // Validación Técnica & Recorrido</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Certificación Verificable y Trayectoria</h2>
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">03 // Licencias, Certificaciones &amp; Idiomas</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Credenciales Oficiales Verificables</h2>
+          </div>
+          <p class="font-mono text-xs text-slate-400">Google &bull; SAP &bull; Cisco &bull; Ciberseguridad &bull; Junta de Andalucía &bull; CEOE</p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div class="lg:col-span-7 space-y-6">
-            <div class="holo-credential tilt-card rounded-2xl p-6 sm:p-8">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <span class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 font-mono text-[11px] font-bold tracking-wider">
-                  CREDENCIAL OFICIAL VERIFICADA
-                </span>
-                <span class="font-mono text-xs text-slate-300">7 Diciembre 2026</span>
-              </div>
+        <!-- Bloque Principal: Programa Completo Google IT Support (4 Certificaciones) -->
+        <div class="holo-credential rounded-2xl p-6 sm:p-8 mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 font-mono text-[11px] font-bold tracking-wider">
+                PROGRAMA COMPLETO GOOGLE IT SUPPORT (COURSERA)
+              </span>
+            </div>
+            <span class="font-mono text-xs text-slate-300">Noviembre – Diciembre 2026</span>
+          </div>
 
-              <div class="space-y-2">
-                <p class="font-mono text-xs uppercase tracking-widest text-blue-300">Google • Coursera</p>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-white leading-tight">
-                  System Administration and IT Infrastructure Services
-                </h3>
-                <p class="text-sm text-slate-300 leading-relaxed pt-1">
-                  Administración de servidores, servicios de directorio (<strong class="text-white">Active Directory / LDAP</strong>), gestión de infraestructura en la nube, políticas de copias de seguridad y recuperación ante desastres (<em>Disaster Recovery</em>).
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Google 1 -->
+            <div class="p-4 rounded-xl bg-slate-950/80 border border-cyan-500/30 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[11px] font-mono text-cyan-400 mb-1">
+                  <span>GOOGLE &bull; DIC. 2026</span>
+                  <span class="text-amber-300 font-bold">ID: EKH6L1D809VR</span>
+                </div>
+                <h3 class="text-base font-bold text-white">System Administration and IT Infrastructure Services</h3>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                  Gestión de servidores, servicios de directorio (Active Directory/LDAP), administración cloud, backups y Disaster Recovery.
                 </p>
               </div>
-
-              <div class="mt-6 pt-4 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-4">
-                <div class="font-mono text-xs">
-                  <span class="text-slate-400">ID VERIFICACIÓN:</span>
-                  <span class="text-amber-300 font-bold ml-1.5 tracking-wider">EKH6L1D809VR</span>
-                </div>
-                <a href="https://coursera.org/verify/EKH6L1D809VR" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-xs transition-all">
-                  Verificar en Coursera
-                  <svg class="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
+              <div class="mt-3 pt-2.5 border-t border-slate-800 flex justify-end">
+                <a href="https://coursera.org/verify/EKH6L1D809VR" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-cyan-300 hover:underline">Verificar Credencial &rarr;</a>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="glass-card-3d rounded-xl p-4 border border-slate-800">
-                <span class="font-mono text-[10px] uppercase text-cyan-400 font-bold">Certificación Profesional</span>
-                <h4 class="text-sm font-bold text-white mt-1">Soporte de TI de Google</h4>
-                <p class="text-xs text-slate-400 mt-1">Redes, sistemas operativos, seguridad y atención técnica integral.</p>
+            <!-- Google 2 -->
+            <div class="p-4 rounded-xl bg-slate-950/80 border border-blue-500/30 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[11px] font-mono text-blue-400 mb-1">
+                  <span>GOOGLE &bull; DIC. 2026</span>
+                  <span class="text-amber-300 font-bold">ID: T892I9JB3YHU</span>
+                </div>
+                <h3 class="text-base font-bold text-white">Operating Systems and You: Becoming a Power User</h3>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                  Administración avanzada de Windows y Linux, línea de comandos (CLI), PowerShell, gestión de usuarios/permisos, particionado y acceso remoto.
+                </p>
               </div>
-              <div class="glass-card-3d rounded-xl p-4 border border-slate-800">
-                <span class="font-mono text-[10px] uppercase text-blue-400 font-bold">600 Horas • IFCT0209</span>
-                <h4 class="text-sm font-bold text-white mt-1">Sistemas Microinformáticos</h4>
-                <p class="text-xs text-slate-400 mt-1">Montaje, reparación, redes locales y administración de equipos.</p>
+              <div class="mt-3 pt-2.5 border-t border-slate-800 flex justify-end">
+                <a href="https://coursera.org/verify/T892I9JB3YHU" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-blue-300 hover:underline">Verificar Credencial &rarr;</a>
               </div>
-              <div class="glass-card-3d rounded-xl p-4 border border-slate-800">
-                <span class="font-mono text-[10px] uppercase text-emerald-400 font-bold">CFGM & ADGD0308</span>
-                <h4 class="text-sm font-bold text-white mt-1">Técnico en Gestión Administrativa</h4>
-                <p class="text-xs text-slate-400 mt-1">IES Los Ángeles & Acreditación de Competencias Niveles 2 y 3.</p>
+            </div>
+
+            <!-- Google 3 -->
+            <div class="p-4 rounded-xl bg-slate-950/80 border border-emerald-500/30 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[11px] font-mono text-emerald-400 mb-1">
+                  <span>GOOGLE &bull; NOV. 2026</span>
+                  <span class="text-amber-300 font-bold">ID: XJXGO042HH0Y</span>
+                </div>
+                <h3 class="text-base font-bold text-white">The Bits and Bytes of Computer Networking</h3>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                  Modelos TCP/IP y OSI, IPv4/IPv6, subredes, DNS, DHCP, NAT, VPN, nube (IaaS, PaaS, SaaS) y diagnóstico (ping, traceroute, nslookup, netcat).
+                </p>
               </div>
-              <div class="glass-card-3d rounded-xl p-4 border border-slate-800">
-                <span class="font-mono text-[10px] uppercase text-amber-400 font-bold">Competencia Digital</span>
-                <h4 class="text-sm font-bold text-white mt-1">Excel Avanzado & PRL (60h)</h4>
-                <p class="text-xs text-slate-400 mt-1">Análisis de datos, gestión documental y prevención de riesgos.</p>
+              <div class="mt-3 pt-2.5 border-t border-slate-800 flex justify-end">
+                <a href="https://coursera.org/verify/XJXGO042HH0Y" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-emerald-300 hover:underline">Verificar Credencial &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Google 4 -->
+            <div class="p-4 rounded-xl bg-slate-950/80 border border-indigo-500/30 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[11px] font-mono text-indigo-400 mb-1">
+                  <span>GOOGLE &bull; NOV. 2026</span>
+                  <span class="text-amber-300 font-bold">ID: KJ8DJOQYUKZR</span>
+                </div>
+                <h3 class="text-base font-bold text-white">Technical Support Fundamentals</h3>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                  Arquitectura de hardware, lógica binaria, administración Windows/Linux, fundamentos de redes, troubleshooting sistemático y atención al usuario.
+                </p>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-800 flex justify-end">
+                <a href="https://coursera.org/verify/KJ8DJOQYUKZR" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-indigo-300 hover:underline">Verificar Credencial &rarr;</a>
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="lg:col-span-5 glass-card-3d rounded-2xl p-6 sm:p-7">
-            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400 border-b border-slate-800 pb-3 mb-6">
-              Trayectoria Profesional (+20 Años)
-            </h3>
-
-            <div class="relative pl-6 border-l-2 border-slate-700 space-y-7">
-              <div class="relative">
-                <span class="w-3.5 h-3.5 rounded-full bg-cyberCyan ring-4 ring-slate-900 shadow-[0_0_12px_#06b6d4] absolute -left-[32px] top-1"></span>
-                <span class="font-mono text-[11px] uppercase text-cyan-400 font-semibold">Telecomunicaciones & IT</span>
-                <h4 class="text-base font-bold text-white mt-0.5">Técnico de Soporte IT & Gerencia</h4>
-                <p class="text-xs font-medium text-slate-400 mb-2">Punto Mas Centros • Sector Telecomunicaciones</p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                  Resolución de incidencias técnicas, configuración de conectividad para empresas y particulares, consultoría multi-operador B2B/B2C y gestión operativa.
-                </p>
-              </div>
-
-              <div class="relative">
-                <span class="w-3.5 h-3.5 rounded-full bg-electricBlue ring-4 ring-slate-900 shadow-[0_0_12px_#3b82f6] absolute -left-[32px] top-1"></span>
-                <span class="font-mono text-[11px] uppercase text-blue-400 font-semibold">Microinformática & Redes</span>
-                <h4 class="text-base font-bold text-white mt-0.5">Franquiciado & Soporte Informático</h4>
-                <p class="text-xs font-medium text-slate-400 mb-2">BEEP Informática</p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                  Diagnóstico y reparación de hardware, despliegue de redes locales, instalación de sistemas operativos y soporte técnico presencial y remoto.
-                </p>
-              </div>
-
-              <div class="relative">
-                <span class="w-3.5 h-3.5 rounded-full bg-neonEmerald ring-4 ring-slate-900 shadow-[0_0_12px_#10b981] absolute -left-[32px] top-1"></span>
-                <span class="font-mono text-[11px] uppercase text-emerald-400 font-semibold">Consultoría & Despliegues</span>
-                <h4 class="text-base font-bold text-white mt-0.5">Infraestructura LAN & Digitalización</h4>
-                <p class="text-xs font-medium text-slate-400 mb-2">Proyectos Independientes</p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                  Segmentación de redes Wi-Fi 6, videovigilancia IP, implantación de TPV y desarrollo de sitios web corporativos en Google Sites.
-                </p>
-              </div>
+        <!-- Grid Secundario de Certificaciones Oficiales (SAP, Cisco, Ciberseguridad, Administración, IA, Idiomas) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- SAP -->
+          <div class="glass-card-3d rounded-xl p-5 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] uppercase text-blue-400 font-bold">SAP &bull; OCT. 2026</span>
+              <h4 class="text-sm font-bold text-white mt-1">SAP SuccessFactors Payroll &amp; SAP Support Accreditation</h4>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Doble acreditación oficial SAP: administración de nóminas en <em>Employee Central Payroll (SFX)</em> y dominio de herramientas de soporte técnico SAP.
+              </p>
             </div>
+            <span class="font-mono text-[10px] text-slate-500 mt-3 block">RR.HH. &bull; Nóminas &bull; Soporte SAP</span>
+          </div>
+
+          <!-- Cisco Packet Tracer -->
+          <div class="glass-card-3d rounded-xl p-5 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] uppercase text-cyan-400 font-bold">CISCO NETWORKING ACADEMY &bull; OCT. 2026</span>
+              <h4 class="text-sm font-bold text-white mt-1">Getting Started with Cisco Packet Tracer</h4>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Diseño, configuración y simulación de topologías de redes de telecomunicaciones e infraestructura IT.
+              </p>
+            </div>
+            <span class="font-mono text-[10px] text-amber-300/90 mt-3 block truncate">ID: 69dfe5f3-ccbd-4ca1-b479-6a768d797eca</span>
+          </div>
+
+          <!-- Ciberseguridad -->
+          <div class="glass-card-3d rounded-xl p-5 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] uppercase text-rose-400 font-bold">EFUNDAE &bull; OCT. 2026</span>
+              <h4 class="text-sm font-bold text-white mt-1">Certificado en Ciberseguridad</h4>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Gestión de ciberamenazas, prevención contra ingeniería social, bastionado de seguridad informática y protección de entornos cloud.
+              </p>
+            </div>
+            <span class="font-mono text-[10px] text-amber-300/90 mt-3 block">ID: dctKErwg5C</span>
+          </div>
+
+          <!-- Junta de Andalucía + Sistemas Microinformáticos -->
+          <div class="glass-card-3d rounded-xl p-5 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] uppercase text-emerald-400 font-bold">JUNTA DE ANDALUCÍA &bull; OFICIAL</span>
+              <h4 class="text-sm font-bold text-white mt-1">Certificado Profesional Gestión Administrativa (ADGD0308) &amp; IFCT0209</h4>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Acreditación oficial en Gestión Administrativa (ADG308_2), RR.HH. (ADG084_3), Comercial (ADG307_2) + 600h en Sistemas Microinformáticos.
+              </p>
+            </div>
+            <span class="font-mono text-[10px] text-slate-500 mt-3 block">Contabilidad &bull; Fiscal &bull; Sistemas</span>
+          </div>
+
+          <!-- CEOE Digitalización -->
+          <div class="glass-card-3d rounded-xl p-5 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] uppercase text-amber-400 font-bold">CEOE &bull; MARCO EUROPEO DIGCOMP B2</span>
+              <h4 class="text-sm font-bold text-white mt-1">Tecnologías Habilitadoras Digitales (IT/OT) &amp; Digitalización</h4>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Cualificaciones IFC823_2 e IFC748_2: operaciones digitales en entornos IT/OT, gestión de dispositivos, datos y contenidos corporativos.
+              </p>
+            </div>
+            <span class="font-mono text-[10px] text-amber-300/90 mt-3 block">ID: 12F2B895-C1CF-4143-9409-9D0745D1F72E</span>
+          </div>
+
+          <!-- Idiomas + IA -->
+          <div class="glass-card-3d rounded-xl p-5 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] uppercase text-purple-400 font-bold">IDIOMAS &amp; IA GENERATIVA &bull; 2025–2026</span>
+              <h4 class="text-sm font-bold text-white mt-1">Inglés Certificado (EF SET B2 / IET CEFR C1) &amp; IA Aplicada</h4>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Competencia en inglés técnico y comercial (ID: IET-2026-N44FDH) + formación en IA generativa, GPTs personalizados y automatizaciones con Make.
+              </p>
+            </div>
+            <span class="font-mono text-[10px] text-slate-500 mt-3 block">Español Nativo &bull; Inglés Técnico/Comercial</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==========================================
-         5. MATRIZ INTERACTIVA DE APTITUDES TÉCNICAS
+         04 // TRAYECTORIA PROFESIONAL COMPLETA (+20 AÑOS)
+         ========================================== -->
+    <section id="trayectoria" class="py-16 sm:py-24 border-b border-slate-800/80 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">04 // Historial Profesional Contrastado</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Trayectoria Profesional (+20 Años)</h2>
+          <p class="text-slate-400 text-sm mt-2">Evolución continua combinando soporte técnico IT, redes, dirección de puntos de venta y gestión administrativa.</p>
+        </div>
+
+        <div class="relative pl-6 sm:pl-8 border-l-2 border-slate-700 space-y-8">
+          <!-- Rol 1 -->
+          <div class="relative glass-card-3d rounded-2xl p-6 sm:p-7 border border-cyan-500/25">
+            <span class="w-4 h-4 rounded-full bg-cyberCyan ring-4 ring-slate-950 shadow-[0_0_12px_#06b6d4] absolute -left-[33px] sm:-left-[41px] top-7"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs uppercase text-cyan-400 font-bold">Ago. 2021 – Dic. 2025 &bull; 4 Años 5 Meses &bull; Remoto / Presencial</span>
+              <span class="px-2.5 py-0.5 rounded bg-cyan-950/80 border border-cyan-500/30 font-mono text-[11px] text-cyan-300">Soporte IT &amp; Redes</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Técnico de Soporte IT, Redes y Sistemas &amp; Franquiciado BEEP Informática</h3>
+            <p class="text-xs font-medium text-slate-400 mb-4">Profesional Independiente / BEEP Informática &bull; Granada</p>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5">
+              <li><strong class="text-white">Blindaje de redes LAN/Wi-Fi:</strong> Diseño e implantación de redes desacopladas mediante routers neutros en cascada y segmentación DHCP para pymes y autónomos.</li>
+              <li><strong class="text-white">Help Desk N1/N2 y Hardware:</strong> Diagnóstico de incidencias de conectividad, ensamblaje y reparación de equipos, migraciones a SSD/RAM e instalación de Windows y Linux.</li>
+              <li><strong class="text-white">Soporte crítico TPV y Digitalización:</strong> Administración de terminales punto de venta, periféricos térmicos, bases de datos de precios y creación de webs corporativas/cartas QR.</li>
+            </ul>
+          </div>
+
+          <!-- Rol 2 -->
+          <div class="relative glass-card-3d rounded-2xl p-6 sm:p-7 border border-blue-500/25">
+            <span class="w-4 h-4 rounded-full bg-electricBlue ring-4 ring-slate-950 shadow-[0_0_12px_#3b82f6] absolute -left-[33px] sm:-left-[41px] top-7"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs uppercase text-blue-400 font-bold">Ago. 2021 – Dic. 2025 &bull; 4 Años 5 Meses</span>
+              <span class="px-2.5 py-0.5 rounded bg-blue-950/80 border border-blue-500/30 font-mono text-[11px] text-blue-300">Telecomunicaciones &amp; Gestión</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Gerente General &amp; Especialista Multioperador B2B/B2C</h3>
+            <p class="text-xs font-medium text-slate-400 mb-4">PUNTO MAS CENTROS &bull; Ecosistema MásOrange, Yoigo, MásMóvil, Pepephone, Digi, Lowi, O2 y Simyo</p>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5">
+              <li><strong class="text-white">Consultoría y optimización de costes:</strong> Auditoría de facturación y conectividad para pymes y particulares, elaborando propuestas a medida que redujeron costes fijos.</li>
+              <li><strong class="text-white">Dominio de +8 plataformas CRM:</strong> Tramitación integral de altas, portabilidades multilínea, firma digital y resolución de incidencias administrativas ante back office.</li>
+              <li><strong class="text-white">Dirección operativa:</strong> Control de caja, facturación, supervisión de equipo y fidelización de cartera.</li>
+            </ul>
+          </div>
+
+          <!-- Rol 3 -->
+          <div class="relative glass-card-3d rounded-2xl p-6 sm:p-7 border border-emerald-500/25">
+            <span class="w-4 h-4 rounded-full bg-neonEmerald ring-4 ring-slate-950 shadow-[0_0_12px_#10b981] absolute -left-[33px] sm:-left-[41px] top-7"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs uppercase text-emerald-400 font-bold">Sept. 2011 – Dic. 2025 &bull; 14 Años 4 Meses</span>
+              <span class="px-2.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/30 font-mono text-[11px] text-emerald-300">Liderazgo &amp; Operaciones</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Jefe Profesional de Tienda &amp; Franquiciado</h3>
+            <p class="text-xs font-medium text-slate-400 mb-4">MasOrange / Masphone &bull; Granada</p>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5">
+              <li>Más de una década liderando operaciones comerciales, atención al cliente, gestión de inventarios, aprovisionamiento y cumplimiento de objetivos de calidad.</li>
+              <li>Experiencia complementaria en dirección comercial y administración (contabilidad de gestión, RR.HH., gestión de proveedores y contratos).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         05 // MATRIZ INTERACTIVA COMPLETA DE APTITUDES
          ========================================== -->
     <section id="aptitudes" class="py-16 sm:py-24 border-b border-slate-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">04 // Matriz de Capacidades</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Aptitudes Técnicas y Operativas</h2>
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">05 // Habilidades Validadas (LinkedIn + CV)</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Matriz Integral de Aptitudes</h2>
           </div>
 
           <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar aptitudes">
             <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all">
-              Todas (13)
+              Todas (24)
             </button>
             <button type="button" data-filter="redes" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 transition-all">
-              Redes & Infraestructura
+              Redes &amp; Ciberseguridad
             </button>
             <button type="button" data-filter="sistemas" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 transition-all">
-              Sistemas & Soporte
+              Sistemas &amp; Soporte IT
             </button>
             <button type="button" data-filter="admin" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 transition-all">
-              Administración & Cloud
+              Administración, SAP &amp; RR.HH.
+            </button>
+            <button type="button" data-filter="soft" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 transition-all">
+              Gestión &amp; Soft Skills
             </button>
           </div>
         </div>
 
-        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          <div data-category="redes" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
+        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+          <!-- Redes & Ciberseguridad -->
+          <div data-category="redes" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
             <span class="font-semibold text-sm text-white">Infraestructura de TI</span>
             <span class="w-2.5 h-2.5 rounded-full bg-cyberCyan shadow-[0_0_8px_#06b6d4]"></span>
           </div>
-          <div data-category="redes" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">Protocolo TCP/IP</span>
+          <div data-category="redes" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Protocolo TCP/IP &amp; IPv4/IPv6</span>
             <span class="w-2.5 h-2.5 rounded-full bg-cyberCyan shadow-[0_0_8px_#06b6d4]"></span>
           </div>
-          <div data-category="redes" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">DHCP / DNS & Segmentación</span>
+          <div data-category="redes" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">DNS / DHCP &amp; Segmentación</span>
             <span class="w-2.5 h-2.5 rounded-full bg-cyberCyan shadow-[0_0_8px_#06b6d4]"></span>
           </div>
-          <div data-category="redes" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">Redes LAN / Wi-Fi 6</span>
+          <div data-category="redes" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Cisco Packet Tracer &amp; LAN</span>
             <span class="w-2.5 h-2.5 rounded-full bg-cyberCyan shadow-[0_0_8px_#06b6d4]"></span>
           </div>
-          <div data-category="sistemas" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
+          <div data-category="redes" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Ciberseguridad &amp; Cloud</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-cyberCyan shadow-[0_0_8px_#06b6d4]"></span>
+          </div>
+          <div data-category="redes" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Resolución Problemas de Red</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-cyberCyan shadow-[0_0_8px_#06b6d4]"></span>
+          </div>
+
+          <!-- Sistemas & Soporte IT -->
+          <div data-category="sistemas" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
             <span class="font-semibold text-sm text-white">Administración de Sistemas</span>
             <span class="w-2.5 h-2.5 rounded-full bg-electricBlue shadow-[0_0_8px_#3b82f6]"></span>
           </div>
-          <div data-category="sistemas" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
+          <div data-category="sistemas" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
             <span class="font-semibold text-sm text-white">Active Directory / LDAP</span>
             <span class="w-2.5 h-2.5 rounded-full bg-electricBlue shadow-[0_0_8px_#3b82f6]"></span>
           </div>
-          <div data-category="sistemas" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">Windows & Linux</span>
+          <div data-category="sistemas" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Windows 11 &amp; Linux (CLI)</span>
             <span class="w-2.5 h-2.5 rounded-full bg-electricBlue shadow-[0_0_8px_#3b82f6]"></span>
           </div>
-          <div data-category="sistemas" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">Virtualización & Hardware</span>
+          <div data-category="sistemas" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">PowerShell &amp; Automatización</span>
             <span class="w-2.5 h-2.5 rounded-full bg-electricBlue shadow-[0_0_8px_#3b82f6]"></span>
           </div>
-          <div data-category="sistemas" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">Copias de Seguridad & DR</span>
+          <div data-category="sistemas" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Soporte Técnico &amp; Zendesk</span>
             <span class="w-2.5 h-2.5 rounded-full bg-electricBlue shadow-[0_0_8px_#3b82f6]"></span>
           </div>
-          <div data-category="admin" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">Transformación Digital</span>
+          <div data-category="sistemas" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Hardware, Backup &amp; DR</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-electricBlue shadow-[0_0_8px_#3b82f6]"></span>
+          </div>
+
+          <!-- Administración, SAP & RR.HH. -->
+          <div data-category="admin" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Gestión Administrativa (ADG308)</span>
             <span class="w-2.5 h-2.5 rounded-full bg-neonEmerald shadow-[0_0_8px_#10b981]"></span>
           </div>
-          <div data-category="admin" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">Google Sites & Workspace</span>
+          <div data-category="admin" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">SAP SuccessFactors &amp; Payroll</span>
             <span class="w-2.5 h-2.5 rounded-full bg-neonEmerald shadow-[0_0_8px_#10b981]"></span>
           </div>
-          <div data-category="admin" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
+          <div data-category="admin" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Contabilidad &amp; Facturación</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-neonEmerald shadow-[0_0_8px_#10b981]"></span>
+          </div>
+          <div data-category="admin" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
             <span class="font-semibold text-sm text-white">Microsoft Excel Avanzado</span>
             <span class="w-2.5 h-2.5 rounded-full bg-neonEmerald shadow-[0_0_8px_#10b981]"></span>
           </div>
-          <div data-category="admin" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">Documentación Técnica & TPV</span>
+          <div data-category="admin" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Recursos Humanos (ADG084_3)</span>
             <span class="w-2.5 h-2.5 rounded-full bg-neonEmerald shadow-[0_0_8px_#10b981]"></span>
+          </div>
+          <div data-category="admin" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">CRM Multioperador &amp; TPV</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-neonEmerald shadow-[0_0_8px_#10b981]"></span>
+          </div>
+
+          <!-- Gestión & Soft Skills -->
+          <div data-category="soft" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Comunicación y Redacción Técnica</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-techAmber shadow-[0_0_8px_#f59e0b]"></span>
+          </div>
+          <div data-category="soft" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Trabajo Virtual / 100% Remoto</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-techAmber shadow-[0_0_8px_#f59e0b]"></span>
+          </div>
+          <div data-category="soft" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Capacidad Analítica &amp; Multitarea</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-techAmber shadow-[0_0_8px_#f59e0b]"></span>
+          </div>
+          <div data-category="soft" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Liderazgo y Dirección de Equipos</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-techAmber shadow-[0_0_8px_#f59e0b]"></span>
+          </div>
+          <div data-category="soft" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Inteligencia Artificial Aplicada</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-techAmber shadow-[0_0_8px_#f59e0b]"></span>
+          </div>
+          <div data-category="soft" class="glass-card-3d rounded-xl p-3.5 flex items-center justify-between">
+            <span class="font-semibold text-sm text-white">Inglés Técnico &amp; Comercial (B2)</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-techAmber shadow-[0_0_8px_#f59e0b]"></span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==========================================
-         SECCIÓN 04.5: CASOS PRÁCTICOS / RUNBOOKS IT
-         ========================================== -->
-    <section id="casos-practicos" class="py-16 border-b border-slate-800/80 relative z-10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-8">
-          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">04.5 // RESOLUCIÓN DE INCIDENCIAS</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Casos Prácticos & Runbooks Técnicos</h2>
-          <p class="text-sm text-slate-400 mt-1">Metodología real aplicada: diagnóstico de causa raíz, despliegue de infraestructura y verificación operativa.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="glass-card-3d rounded-2xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-300 font-mono text-[11px] font-bold">REDES & WI-FI 6</span>
-                <span class="font-mono text-[11px] text-neonEmerald">RESUELTO</span>
-              </div>
-              <h3 class="text-base font-bold text-white mb-2">Segmentación Dual-Router y Cobertura IoT</h3>
-              <p class="text-xs text-slate-400 leading-relaxed mb-3">
-                <strong class="text-slate-200">Problema:</strong> Zonas sin cobertura inalámbrica exterior e interferencias entre dispositivos IoT y red principal.
-              </p>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                <strong class="text-cyan-300">Solución:</strong> Desactivación de radio en router primario Wi-Fi 6 (ZTE H3640), enlace troncal cableado hacia router puente en banda 2.4 GHz dedicada y asignación DHCP estática.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-800/80 font-mono text-[11px] text-slate-400">
-              Stack: TCP/IP • DHCP • Wi-Fi 6 • Bridge LAN
-            </div>
-          </article>
-
-          <article class="glass-card-3d rounded-2xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-blue-300 font-mono text-[11px] font-bold">SOPORTE TPV & SISTEMAS</span>
-                <span class="font-mono text-[11px] text-neonEmerald">RESUELTO</span>
-              </div>
-              <h3 class="text-base font-bold text-white mb-2">Despliegue Integral TPV y Carta Digital</h3>
-              <p class="text-xs text-slate-400 leading-relaxed mb-3">
-                <strong class="text-slate-200">Problema:</strong> Necesidad de digitalizar punto de venta en hostelería con control de precios, impresoras térmicas y carta QR.
-              </p>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                <strong class="text-cyan-300">Solución:</strong> Configuración de terminal TPV, red local aislada, catálogo de artículos con normativa de alérgenos y publicación web corporativa en Google Sites.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-800/80 font-mono text-[11px] text-slate-400">
-              Stack: Hardware TPV • Red Local • Web & QR
-            </div>
-          </article>
-
-          <article class="glass-card-3d rounded-2xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-bold">ADMINISTRACIÓN & TI</span>
-                <span class="font-mono text-[11px] text-neonEmerald">RESUELTO</span>
-              </div>
-              <h3 class="text-base font-bold text-white mb-2">Optimización de Equipos Legacy y Flujo Documental</h3>
-              <p class="text-xs text-slate-400 leading-relaxed mb-3">
-                <strong class="text-slate-200">Problema:</strong> Estaciones de trabajo con bajos recursos y archivos administrativos desestructurados sin trazabilidad.
-              </p>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                <strong class="text-cyan-300">Solución:</strong> Migración a SSD, despliegue de sistemas ligeros optimizados, automatización por lotes con PowerShell/PowerRename y archivo digital indexado.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-800/80 font-mono text-[11px] text-slate-400">
-              Stack: Windows/WSL2 • PowerShell • Excel Avanzado
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         SECCIÓN 04.6: TERMINAL INTERACTIVA DE DIAGNÓSTICO IT
+         06 // TERMINAL INTERACTIVA DE DIAGNÓSTICO IT
          ========================================== -->
     <section id="terminal-cli" class="py-16 border-b border-slate-800/80 relative z-10">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-6">
-          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">04.6 // DIAGNÓSTICO POR CONSOLA</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">06 // Diagnóstico por Consola</span>
           <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Terminal Interactiva IT Service Desk</h2>
           <p class="text-sm text-slate-400 mt-1">Pulsa los comandos rápidos o escribe en la consola para consultar mi perfil técnico en formato CLI.</p>
         </div>
@@ -1026,18 +1137,19 @@
             <button type="button" data-cmd="whoami" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">whoami</button>
             <button type="button" data-cmd="ipconfig" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">ipconfig</button>
             <button type="button" data-cmd="certs" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">certs</button>
+            <button type="button" data-cmd="admin" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">admin</button>
             <button type="button" data-cmd="ping" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">ping</button>
             <button type="button" data-cmd="clear" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-950/60 text-slate-400 hover:text-rose-300 border border-slate-700 transition-colors">clear</button>
           </div>
 
           <div id="cli-output" class="p-4 h-60 overflow-y-auto space-y-2.5 text-slate-300 leading-relaxed">
-            <div class="text-cyan-400">Manuel Vargas OS [Versión 2026.12 — IT Support & SysAdmin CLI]</div>
+            <div class="text-cyan-400">Manuel Vargas OS [Versión 2026.12 — IT Support, SysAdmin &amp; Admin CLI]</div>
             <div class="text-slate-400">Escribe <span class="text-amber-300">help</span> o pulsa un botón superior para comenzar.</div>
           </div>
 
           <form id="cli-form" class="px-4 py-3 bg-slate-900/80 border-t border-slate-800 flex items-center gap-2">
             <span class="text-neonEmerald font-bold shrink-0">manuel@it-desk:~$</span>
-            <input type="text" id="cli-input" autocomplete="off" spellcheck="false" placeholder="Escribe un comando (ej. help, ipconfig, certs)..." class="w-full bg-transparent text-white placeholder-slate-600 focus:outline-none" />
+            <input type="text" id="cli-input" autocomplete="off" spellcheck="false" placeholder="Escribe un comando (ej. help, ipconfig, certs, admin)..." class="w-full bg-transparent text-white placeholder-slate-600 focus:outline-none" />
             <button type="submit" class="px-3 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition-colors">Ejecutar</button>
           </form>
         </div>
@@ -1045,12 +1157,12 @@
     </section>
 
     <!-- ==========================================
-         6. SECCIÓN DE CONTACTO DIRECTO
+         07 // SECCIÓN DE CONTACTO DIRECTO
          ========================================== -->
     <section id="contacto" class="py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-12">
-          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">05 // Canal Directo</span>
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">07 // Canal Directo</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Contacto y Disponibilidad</h2>
         </div>
 
@@ -1060,12 +1172,11 @@
               <div>
                 <h3 class="text-xl font-bold text-white">Conectemos para tu próximo equipo o proyecto</h3>
                 <p class="text-sm text-slate-300 mt-2 leading-relaxed">
-                  Disponible para posiciones de <strong class="text-cyan-300">Soporte Técnico IT (Helpdesk N1/N2)</strong>, <strong class="text-white">Administración de Sistemas Junior</strong> o <strong class="text-white">Gestión Administrativa</strong> en remoto o híbrido.
+                  Disponible para posiciones en teletrabajo dentro de las áreas de <strong class="text-cyan-300">Soporte IT / Atención Técnica</strong>, <strong class="text-white">Administración y Back Office</strong> o <strong class="text-white">Operaciones Digitales</strong>.
                 </p>
               </div>
 
               <div class="space-y-4 pt-2">
-                <!-- Ubicación -->
                 <div class="flex items-start gap-3.5">
                   <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0 text-cyan-300">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1074,12 +1185,11 @@
                     </svg>
                   </div>
                   <div>
-                    <span class="block font-mono text-[11px] text-slate-400 uppercase">Ubicación & Modalidad</span>
-                    <span class="block text-sm font-semibold text-white">Granada, España • 100% Remoto / Híbrido</span>
+                    <span class="block font-mono text-[11px] text-slate-400 uppercase">Ubicación &amp; Modalidad</span>
+                    <span class="block text-sm font-semibold text-white">Granada, España &bull; 100% Remoto / Híbrido</span>
                   </div>
                 </div>
 
-                <!-- Correo Directo -->
                 <div class="flex items-start gap-3.5">
                   <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-300">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1099,7 +1209,6 @@
                   </div>
                 </div>
 
-                <!-- LinkedIn -->
                 <div class="flex items-start gap-3.5">
                   <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0 text-blue-300">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -1109,12 +1218,11 @@
                   <div>
                     <span class="block font-mono text-[11px] text-slate-400 uppercase">Red Profesional</span>
                     <a href="https://www.linkedin.com/in/manuel-vp" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-cyan-300 hover:underline notranslate">
-                      linkedin.com/in/manuel-vp →
+                      linkedin.com/in/manuel-vp &rarr;
                     </a>
                   </div>
                 </div>
 
-                <!-- WhatsApp Directo -->
                 <div class="flex items-start gap-3.5">
                   <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-400">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -1124,7 +1232,7 @@
                   <div>
                     <span class="block font-mono text-[11px] text-slate-400 uppercase">WhatsApp Profesional</span>
                     <a href="https://wa.me/34622339793?text=Hola%20Manuel%2C%20he%20visto%20tu%20portfolio%20t%C3%A9cnico%20y%20me%20gustar%C3%ADa%20contactar%20contigo." target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-emerald-400 hover:underline notranslate">
-                      +34 622 33 97 93 →
+                      +34 622 33 97 93 &rarr;
                     </a>
                   </div>
                 </div>
@@ -1133,11 +1241,10 @@
 
             <div class="mt-8 pt-4 border-t border-slate-800 font-mono text-[11px] text-slate-400 flex items-center justify-between">
               <span>STATUS: ONLINE</span>
-              <span class="text-neonEmerald">Respuesta < 24h</span>
+              <span class="text-neonEmerald">Respuesta &lt; 24h</span>
             </div>
           </div>
 
-          <!-- Formulario de Mensaje Directo -->
           <div class="lg:col-span-7 glass-card-3d rounded-2xl p-7 sm:p-8">
             <h3 class="text-xl font-bold text-white mb-1">Enviar Mensaje Directo</h3>
             <p class="text-xs text-slate-400 mb-6">Completa los datos para generar el envío directo a mi bandeja profesional.</p>
@@ -1159,7 +1266,7 @@
                 <select id="sender-subject" name="subject" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
                   <option value="Oportunidad Laboral — Soporte IT / Helpdesk">Oportunidad Laboral — Soporte IT / Helpdesk</option>
                   <option value="Oportunidad Laboral — Administración de Sistemas / Redes">Oportunidad Laboral — Administración de Sistemas / Redes</option>
-                  <option value="Oportunidad Laboral — Gestión Administrativa">Oportunidad Laboral — Gestión Administrativa</option>
+                  <option value="Oportunidad Laboral — Gestión Administrativa / Back Office">Oportunidad Laboral — Gestión Administrativa / Back Office</option>
                   <option value="Proyecto Técnico — Redes / Digitalización Web">Proyecto Técnico — Redes / Digitalización Web</option>
                 </select>
               </div>
@@ -1192,10 +1299,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="text-center sm:text-left">
         <p class="text-xs font-bold text-white">
-          © 2026 Manuel Vargas Pattison • Granada, España • <a href="mailto:bymanuvp@gmail.com" class="text-cyan-400 hover:underline notranslate">bymanuvp@gmail.com</a>
+          &copy; 2026 Manuel Vargas Pattison &bull; Granada, España &bull; <a href="mailto:bymanuvp@gmail.com" class="text-cyan-400 hover:underline notranslate">bymanuvp@gmail.com</a>
         </p>
         <p class="font-mono text-[11px] text-slate-400 mt-0.5">
-          Portfolio Técnico 3D: Soporte IT, Infraestructura de Redes & Gestión Administrativa
+          Portfolio Técnico 3D: Soporte IT, Infraestructura de Redes &amp; Gestión Administrativa
         </p>
       </div>
     </div>
@@ -1214,7 +1321,7 @@
           </span>
           <div>
             <span class="block font-mono text-xs font-bold text-white tracking-tight">IT SERVICE DESK // N1-N2</span>
-            <span class="block font-mono text-[10px] text-cyan-400">Manuel Vargas • Soporte & Consultas</span>
+            <span class="block font-mono text-[10px] text-cyan-400">Manuel Vargas &bull; Soporte &amp; Selección</span>
           </div>
         </div>
         <button type="button" id="close-helpdesk-btn" aria-label="Cerrar soporte" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
@@ -1227,20 +1334,20 @@
       <div class="p-4 space-y-3.5 max-h-[430px] overflow-y-auto text-xs">
         <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed">
           <span class="font-mono text-[10px] text-cyan-400 block mb-1">[SYSTEM ONLINE]</span>
-          ¡Hola! Bienvenido a mi canal de <strong>Service Desk</strong>. Selecciona una consulta rápida o abre un ticket directo para soporte técnico o selección de personal:
+          ¡Hola! Bienvenido a mi canal de <strong>Service Desk</strong>. Selecciona una consulta rápida o abre un ticket directo:
         </div>
 
         <div class="space-y-1.5">
           <span class="font-mono text-[10px] uppercase text-slate-400 block">Consultas Rápidas:</span>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" data-faq="disponibilidad" class="hd-faq-btn px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-950/70 border border-slate-700 hover:border-cyan-500/50 text-cyan-300 font-mono text-[11px] transition-colors">
-              Disponibilidad & Remoto
+              Disponibilidad &amp; Remoto
             </button>
             <button type="button" data-faq="stack" class="hd-faq-btn px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-950/70 border border-slate-700 hover:border-cyan-500/50 text-cyan-300 font-mono text-[11px] transition-colors">
-              Stack IT & Redes
+              Stack IT &amp; Redes
             </button>
             <button type="button" data-faq="certificaciones" class="hd-faq-btn px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-950/70 border border-slate-700 hover:border-cyan-500/50 text-cyan-300 font-mono text-[11px] transition-colors">
-              Certificación Google
+              Certificaciones Oficiales
             </button>
           </div>
         </div>
@@ -1290,7 +1397,6 @@
        SCRIPTS UNIFICADOS Y VERIFICADOS
        ========================================== -->
   <script>
-    // Inicializador global de Google Translate
     function googleTranslateElementInit() {
       if (window.google && google.translate) {
         new google.translate.TranslateElement({
@@ -1302,9 +1408,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // --------------------------------------------------------
       // 1. TERMINAL INTERACTIVA CLI
-      // --------------------------------------------------------
       const cliForm = document.getElementById('cli-form');
       const cliInput = document.getElementById('cli-input');
       const cliOutput = document.getElementById('cli-output');
@@ -1312,25 +1416,35 @@
 
       const cliCommands = {
         help: `<span class="text-cyan-300 font-bold">Comandos disponibles:</span><br>
-               • <span class="text-amber-300">whoami</span>   — Perfil profesional, ubicación y disponibilidad<br>
-               • <span class="text-amber-300">ipconfig</span> — Arquitectura de red, Wi-Fi 6, VLAN y protocolos<br>
-               • <span class="text-amber-300">certs</span>    — Certificaciones oficiales y acreditaciones<br>
-               • <span class="text-amber-300">ping</span>     — Test de latencia de respuesta y canales de contacto<br>
-               • <span class="text-amber-300">clear</span>    — Limpiar pantalla de consola`,
+               &bull; <span class="text-amber-300">whoami</span>   — Perfil profesional, ubicación y disponibilidad<br>
+               &bull; <span class="text-amber-300">ipconfig</span> — Arquitectura de red, Wi-Fi 6, VLAN y protocolos<br>
+               &bull; <span class="text-amber-300">certs</span>    — Certificaciones oficiales (Google, SAP, Cisco, Ciberseguridad)<br>
+               &bull; <span class="text-amber-300">admin</span>    — Competencias oficiales de Gestión Administrativa, RR.HH. y SAP<br>
+               &bull; <span class="text-amber-300">ping</span>     — Test de latencia de respuesta y canales de contacto<br>
+               &bull; <span class="text-amber-300">clear</span>    — Limpiar pantalla de consola`,
         whoami: `<span class="text-neonEmerald">USER:</span> Manuel Vargas Pattison (Granada, España)<br>
-                 <span class="text-neonEmerald">ROLE:</span> Soporte Técnico IT (Helpdesk N1/N2) • SysAdmin Junior • Gestión Administrativa<br>
-                 <span class="text-neonEmerald">EXP:</span> +20 años en telecomunicaciones, microinformática, TPV y administración<br>
-                 <span class="text-neonEmerald">MODE:</span> 100% Remoto / Híbrido • Incorporación Inmediata`,
+                 <span class="text-neonEmerald">ROLE:</span> Soporte Técnico IT (Helpdesk N1/N2) &bull; SysAdmin Junior &bull; Gestión Administrativa<br>
+                 <span class="text-neonEmerald">EXP:</span> +20 años en telecomunicaciones (MasOrange/Punto Mas), BEEP Informática y gestión<br>
+                 <span class="text-neonEmerald">LANG:</span> Español (Nativo) &bull; Inglés Certificado (EF SET B2 / IET CEFR C1)<br>
+                 <span class="text-neonEmerald">MODE:</span> 100% Remoto / Híbrido &bull; Incorporación Inmediata`,
         ipconfig: `<span class="text-cyan-300">Adaptador Ethernet / Wi-Fi 6 Dual-Router Bridge:</span><br>
-                     Topología ........: Segmentación LAN / IoT / Videovigilancia IP<br>
-                     Servicios ........: DHCP, DNS, NAT, Port Forwarding, Active Directory / LDAP<br>
-                     Sistemas .........: Windows 10/11, Windows Server, Linux (Ubuntu / WSL 2), PowerShell`,
-        certs: `<span class="text-amber-300">[OK]</span> Google IT Support & System Administration (ID: EKH6L1D809VR)<br>
-                <span class="text-amber-300">[OK]</span> Certificado Sistemas Microinformáticos IFCT0209 (600h)<br>
-                <span class="text-amber-300">[OK]</span> Certificado de Profesionalidad Gestión Administrativa (ADGD0308)<br>
-                <span class="text-amber-300">[OK]</span> Inglés Nivel B1 Certificado • Excel Avanzado • PRL (60h)`,
+                   &nbsp;&nbsp;Topología ........: Redes desacopladas LAN/Wi-Fi 6, routers en cascada, sin Doble NAT<br>
+                   &nbsp;&nbsp;Servicios ........: TCP/IP, IPv4/IPv6, DHCP, DNS, VPN, Active Directory / LDAP<br>
+                   &nbsp;&nbsp;Simulación .......: Cisco Packet Tracer &bull; Ciberseguridad Cloud<br>
+                   &nbsp;&nbsp;Sistemas .........: Windows 11, Linux (CLI), PowerShell, Clonación y Backup/DR`,
+        certs: `<span class="text-amber-300">[OK]</span> Google System Administration &amp; IT Infrastructure (ID: EKH6L1D809VR)<br>
+                <span class="text-amber-300">[OK]</span> Google Operating Systems &amp; Power User (ID: T892I9JB3YHU)<br>
+                <span class="text-amber-300">[OK]</span> Google Bits and Bytes of Computer Networking (ID: XJXGO042HH0Y)<br>
+                <span class="text-amber-300">[OK]</span> Google Technical Support Fundamentals (ID: KJ8DJOQYUKZR)<br>
+                <span class="text-amber-300">[OK]</span> SAP SuccessFactors Payroll &amp; SAP Support Accreditation<br>
+                <span class="text-amber-300">[OK]</span> Cisco Packet Tracer &bull; Ciberseguridad eFundae &bull; CEOE DigComp B2`,
+        admin: `<span class="text-emerald-300">Acreditaciones Oficiales Junta de Andalucía:</span><br>
+                &bull; ADG308_2: Gestión Administrativa (Certificado Profesional ADGD0308)<br>
+                &bull; ADG084_3: Administración de Recursos Humanos &bull; SAP Payroll<br>
+                &bull; ADG307_2: Actividades Administrativas Comerciales (+8 CRMs Telecom)<br>
+                &bull; Herramientas: Excel Avanzado, Facturación, Contabilidad y TPV`,
         ping: `Haciendo ping a <span class="text-cyan-300">bymanuvp@gmail.com</span> [WhatsApp: +34 622 33 97 93]:<br>
-               Respuesta desde Service-Desk: tiempo=<24h SLA=Garantizado Estado=<span class="text-neonEmerald">ONLINE</span>`
+               Respuesta desde Service-Desk: tiempo=&lt;24h SLA=Garantizado Estado=<span class="text-neonEmerald">ONLINE</span>`
       };
 
       function runCliCommand(rawCmd) {
@@ -1343,7 +1457,7 @@
           return;
         }
 
-        const safeCmd = cmd.replace(/</g, '<').replace(/>/g, '>');
+        const safeCmd = cmd.replace(/</g, '&lt;').replace(/>/g, '&gt;');
         const promptLine = document.createElement('div');
         promptLine.innerHTML = `<span class="text-neonEmerald font-bold">manuel@it-desk:~$</span> <span class="text-white">${safeCmd}</span>`;
         cliOutput.appendChild(promptLine);
@@ -1369,9 +1483,7 @@
         });
       });
 
-      // --------------------------------------------------------
       // 2. TOAST & PORTAPAPELES
-      // --------------------------------------------------------
       const toast = document.getElementById('toast-notification');
       const toastMessage = document.getElementById('toast-message');
       const toastIcon = document.getElementById('toast-icon');
@@ -1421,9 +1533,7 @@
         });
       }
 
-      // --------------------------------------------------------
-      // 3. BOTÓN DE TRADUCCIÓN AUTOMÁTICA ES | EN
-      // --------------------------------------------------------
+      // 3. TRADUCCIÓN AUTOMÁTICA ES | EN
       const langBtn = document.getElementById('lang-toggle-btn');
       let isEnglish = document.cookie.indexOf('googtrans=/es/en') !== -1;
 
@@ -1442,9 +1552,7 @@
         });
       }
 
-      // --------------------------------------------------------
       // 4. MENÚ MÓVIL & FILTROS DE APTITUDES
-      // --------------------------------------------------------
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       const iconOpen = document.getElementById('menu-icon-open');
@@ -1485,9 +1593,7 @@
         });
       });
 
-      // --------------------------------------------------------
       // 5. FORMULARIO DE CONTACTO DIRECTO (FORMSPREE AJAX)
-      // --------------------------------------------------------
       const contactForm = document.getElementById('contact-form');
       const formFeedback = document.getElementById('form-feedback');
 
@@ -1540,9 +1646,7 @@
         });
       }
 
-      // --------------------------------------------------------
       // 6. WIDGET FLOTANTE IT SERVICE DESK
-      // --------------------------------------------------------
       const openBtn = document.getElementById('open-helpdesk-btn');
       const closeBtn = document.getElementById('close-helpdesk-btn');
       const panel = document.getElementById('helpdesk-panel');
@@ -1553,9 +1657,9 @@
       const ticketSubmit = document.getElementById('hd-submit-btn');
 
       const faqAnswers = {
-        disponibilidad: '<strong>Disponibilidad inmediata:</strong> Incorporación inmediata para puestos 100% Remoto o Híbrido en Granada. Perfil versátil para Helpdesk N1/N2, SysAdmin Junior y Gestión Administrativa.',
-        stack: '<strong>Stack Técnico:</strong> Redes LAN/Wi-Fi 6, TCP/IP, DHCP/DNS, Windows Server/10/11, Linux (Ubuntu/WSL2), Active Directory/LDAP, virtualización, Excel avanzado y TPV.',
-        certificaciones: '<strong>Credenciales Oficiales:</strong> Google IT Support & System Administration (ID: EKH6L1D809VR), Certificado IFCT0209 (600h) y Acreditación en Gestión Administrativa (ADGD0308).'
+        disponibilidad: '<strong>Disponibilidad inmediata:</strong> Incorporación inmediata para puestos 100% Remoto o Híbrido en Granada. Perfil versátil para Helpdesk N1/N2, SysAdmin Junior, Back Office y Gestión Administrativa.',
+        stack: '<strong>Stack Técnico:</strong> Redes LAN/Wi-Fi 6 desacopladas, TCP/IP, DHCP/DNS, Cisco Packet Tracer, Windows 11, Linux (CLI), PowerShell, Active Directory/LDAP, SAP, TPV y Excel avanzado.',
+        certificaciones: '<strong>Credenciales Oficiales:</strong> Programa completo Google IT Support (4 cursos), SAP SuccessFactors &amp; Support, Cisco Packet Tracer, Ciberseguridad eFundae, Gestión Administrativa (ADGD0308) e Inglés B2/C1.'
       };
 
       if (openBtn && panel) {
@@ -1607,9 +1711,7 @@
         });
       }
 
-      // --------------------------------------------------------
       // 7. EFECTO TILT 3D EN TARJETAS (.tilt-card)
-      // --------------------------------------------------------
       document.querySelectorAll('.tilt-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
@@ -1624,9 +1726,7 @@
         });
       });
 
-      // --------------------------------------------------------
-      // 8. ESCENA 3D THREE.JS (SERVIDORES Y TOPOLOGÍA DE RED)
-      // --------------------------------------------------------
+      // 8. ESCENA 3D THREE.JS
       const container = document.getElementById('hero-3d-container');
       const canvas = document.getElementById('hero-3d-canvas');
 
