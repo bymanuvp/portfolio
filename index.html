@@ -5,7 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manuel Vargas Pattison | Soporte Técnico IT, Infraestructura de Redes & Gestión</title>
   <meta name="description" content="Portfolio técnico 3D de Manuel Vargas Pattison. Especialista en Soporte Técnico IT, Infraestructura de Redes LAN/Wi-Fi 6 y Gestión Administrativa." />
+<!-- Favicon con manu.jpg -->
+  <link rel="icon" type="image/jpeg" href="manu.jpg" />
 
+  <!-- Vista Previa Profesional al compartir en LinkedIn / WhatsApp (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bymanuvp.github.io/portfolio/" />
+  <meta property="og:title" content="Manuel Vargas Pattison — Soporte Técnico IT, Redes & Gestión" />
+  <meta property="og:description" content="Portfolio técnico interactivo 3D. Especialista en Helpdesk N1/N2, Infraestructura de Redes, Administración de Sistemas y Gestión Administrativa." />
+  <meta property="og:image" content="https://bymanuvp.github.io/portfolio/manu.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -198,6 +207,18 @@
           <a href="#contacto" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian font-bold hover:brightness-110 transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)]">
             Contactar
           </a>
+          <!-- Selector de Idioma ES / EN + Descarga CV PDF -->
+          <div class="flex items-center gap-2 ml-2">
+            <button type="button" id="lang-toggle-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400 font-mono text-xs font-bold text-cyan-300 transition-colors" title="Switch Language / Cambiar Idioma">
+              ES | EN
+            </button>
+            <button type="button" id="download-cv-pdf-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian font-mono text-xs font-bold hover:brightness-110 transition-all shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>CV PDF</span>
+            </button>
+          </div>
         </nav>
 
         <!-- Botón Menú Móvil -->
@@ -938,6 +959,276 @@
       </div>
     </section>
 
+    <!-- ==========================================
+       SECCIÓN 04.5: CASOS PRÁCTICOS / RUNBOOKS IT
+       ========================================== -->
+  <section id="casos-practicos" class="py-16 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400" data-i18n="cases_tag">04.5 // RESOLUCIÓN DE INCIDENCIAS</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1" data-i18n="cases_title">Casos Prácticos & Runbooks Técnicos</h2>
+        <p class="text-sm text-slate-400 mt-1" data-i18n="cases_sub">Metodología real aplicada: diagnóstico de causa raíz, despliegue de infraestructura y verificación operativa.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Caso 1 -->
+        <article class="glass-card-3d rounded-2xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-300 font-mono text-[11px] font-bold">REDES & WI-FI 6</span>
+              <span class="font-mono text-[11px] text-neonEmerald">RESUELTO</span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">Segmentación Dual-Router y Cobertura IoT</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-3">
+              <strong class="text-slate-200">Problema:</strong> Zonas sin cobertura inalámbrica exterior e interferencias entre dispositivos IoT y red principal.
+            </p>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              <strong class="text-cyan-300">Solución:</strong> Desactivación de radio en router primario Wi-Fi 6 (ZTE H3640), enlace troncal cableado hacia router puente en banda 2.4 GHz dedicada y asignación DHCP estática.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 font-mono text-[11px] text-slate-400">
+            Stack: TCP/IP • DHCP • Wi-Fi 6 • Bridge LAN
+          </div>
+        </article>
+
+        <!-- Caso 2 -->
+        <article class="glass-card-3d rounded-2xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-blue-300 font-mono text-[11px] font-bold">SOPORTE TPV & SISTEMAS</span>
+              <span class="font-mono text-[11px] text-neonEmerald">RESUELTO</span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">Despliegue Integral TPV y Carta Digital</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-3">
+              <strong class="text-slate-200">Problema:</strong> Necesidad de digitalizar punto de venta en hostelería con control de precios, impresoras térmicas y carta QR.
+            </p>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              <strong class="text-cyan-300">Solución:</strong> Configuración de terminal TPV, red local aislada, catálogo de artículos con normativa de alérgenos y publicación web corporativa en Google Sites.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 font-mono text-[11px] text-slate-400">
+            Stack: Hardware TPV • Red Local • Web & QR
+          </div>
+        </article>
+
+        <!-- Caso 3 -->
+        <article class="glass-card-3d rounded-2xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-bold">ADMINISTRACIÓN & TI</span>
+              <span class="font-mono text-[11px] text-neonEmerald">RESUELTO</span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">Optimización de Equipos Legacy y Flujo Documental</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-3">
+              <strong class="text-slate-200">Problema:</strong> Estaciones de trabajo con bajos recursos y archivos administrativos desestructurados sin trazabilidad.
+            </p>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              <strong class="text-cyan-300">Solución:</strong> Migración a SSD, despliegue de sistemas ligeros optimizados, automatización por lotes con PowerShell/PowerRename y archivo digital indexado.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 font-mono text-[11px] text-slate-400">
+            Stack: Windows/WSL2 • PowerShell • Excel Avanzado
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECCIÓN 04.6: TERMINAL INTERACTIVA DE DIAGNÓSTICO IT
+       ========================================== -->
+  <section id="terminal-cli" class="py-12 relative z-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400" data-i18n="cli_tag">04.6 // DIAGNÓSTICO POR CONSOLA</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1" data-i18n="cli_title">Terminal Interactiva IT Service Desk</h2>
+        <p class="text-sm text-slate-400 mt-1" data-i18n="cli_sub">Pulsa los comandos rápidos o escribe en la consola para consultar mi perfil técnico en formato CLI.</p>
+      </div>
+
+      <div class="rounded-2xl bg-slate-950/95 border border-cyan-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden font-mono text-xs sm:text-sm">
+        <div class="bg-slate-900 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            <span class="ml-2 text-[11px] text-slate-400">manuel@service-desk: ~ (bash / powershell)</span>
+          </div>
+          <span class="text-[11px] text-neonEmerald">SESSION: ACTIVE</span>
+        </div>
+
+        <div class="bg-slate-900/50 px-4 py-2 border-b border-slate-800/80 flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span class="text-slate-500 mr-1">Comandos:</span>
+          <button type="button" data-cmd="help" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">help</button>
+          <button type="button" data-cmd="whoami" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">whoami</button>
+          <button type="button" data-cmd="ipconfig" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">ipconfig</button>
+          <button type="button" data-cmd="certs" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">certs</button>
+          <button type="button" data-cmd="ping" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">ping</button>
+          <button type="button" data-cmd="clear" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-950/60 text-slate-400 hover:text-rose-300 border border-slate-700 transition-colors">clear</button>
+        </div>
+
+        <div id="cli-output" class="p-4 h-60 overflow-y-auto space-y-2.5 text-slate-300 leading-relaxed">
+          <div class="text-cyan-400">Manuel Vargas OS [Versión 2026.12 — IT Support & SysAdmin CLI]</div>
+          <div class="text-slate-400">Escribe <span class="text-amber-300">help</span> o pulsa un botón superior para comenzar.</div>
+        </div>
+
+        <form id="cli-form" class="px-4 py-3 bg-slate-900/80 border-t border-slate-800 flex items-center gap-2">
+          <span class="text-neonEmerald font-bold shrink-0">manuel@it-desk:~$</span>
+          <input type="text" id="cli-input" autocomplete="off" spellcheck="false" placeholder="Escribe un comando (ej. help, ipconfig, certs)..." class="w-full bg-transparent text-white placeholder-slate-600 focus:outline-none" />
+          <button type="submit" class="px-3 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition-colors">Ejecutar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      // 1. TERMINAL INTERACTIVA CLI
+      const cliForm = document.getElementById('cli-form');
+      const cliInput = document.getElementById('cli-input');
+      const cliOutput = document.getElementById('cli-output');
+      const quickBtns = document.querySelectorAll('.cli-quick-btn');
+
+      const commands = {
+        help: `<span class="text-cyan-300 font-bold">Comandos disponibles:</span><br>
+               • <span class="text-amber-300">whoami</span>   — Perfil profesional, ubicación y disponibilidad<br>
+               • <span class="text-amber-300">ipconfig</span> — Arquitectura de red, Wi-Fi 6, VLAN y protocolos<br>
+               • <span class="text-amber-300">certs</span>    — Certificaciones oficiales y acreditaciones<br>
+               • <span class="text-amber-300">ping</span>     — Test de latencia de respuesta y canales de contacto<br>
+               • <span class="text-amber-300">clear</span>    — Limpiar pantalla de consola`,
+        whoami: `<span class="text-neonEmerald">USER:</span> Manuel Vargas Pattison (Granada, España)<br>
+                 <span class="text-neonEmerald">ROLE:</span> Soporte Técnico IT (Helpdesk N1/N2) • SysAdmin Junior • Gestión Administrativa<br>
+                 <span class="text-neonEmerald">EXP:</span> +20 años en telecomunicaciones, microinformática, TPV y administración<br>
+                 <span class="text-neonEmerald">MODE:</span> 100% Remoto / Híbrido • Incorporación Inmediata`,
+        ipconfig: `<span class="text-cyan-300">Adaptador Ethernet / Wi-Fi 6 Dual-Router Bridge:</span><br>
+                     Topología ........: Segmentación LAN / IoT / Videovigilancia IP<br>
+                     Servicios ........: DHCP, DNS, NAT, Port Forwarding, Active Directory / LDAP<br>
+                     Sistemas .........: Windows 10/11, Windows Server, Linux (Ubuntu / WSL 2), PowerShell`,
+        certs: `<span class="text-amber-300">[OK]</span> Google IT Support & System Administration (ID: EKH6L1D809VR)<br>
+                <span class="text-amber-300">[OK]</span> Certificado Sistemas Microinformáticos IFCT0209 (600h)<br>
+                <span class="text-amber-300">[OK]</span> Certificado de Profesionalidad Gestión Administrativa (ADGD0308)<br>
+                <span class="text-amber-300">[OK]</span> Inglés Nivel B1 Certificado • Excel Avanzado • PRL (60h)`,
+        ping: `Haciendo ping a <span class="text-cyan-300">bymanuvp@gmail.com</span> [WhatsApp: +34 622 33 97 93]:<br>
+               Respuesta desde Service-Desk: tiempo=<24h SLA=Garantizado Estado=<span class="text-neonEmerald">ONLINE</span>`
+      };
+
+      function runCommand(rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
+        if (cmd === 'clear') { cliOutput.innerHTML = ''; return; }
+
+        const promptLine = document.createElement('div');
+        promptLine.innerHTML = `<span class="text-neonEmerald font-bold">manuel@it-desk:~$</span> <span class="text-white">${cmd.replace(/</g, '<')}</span>`;
+        cliOutput.appendChild(promptLine);
+
+        const responseLine = document.createElement('div');
+        responseLine.className = 'pl-2 border-l-2 border-cyan-500/40 text-slate-300';
+        responseLine.innerHTML = commands[cmd] || `Comando no reconocido: <span class="text-rose-400">${cmd.replace(/</g, '<')}</span>. Escribe <span class="text-amber-300">help</span>.`;
+        cliOutput.appendChild(responseLine);
+        cliOutput.scrollTop = cliOutput.scrollHeight;
+      }
+
+      if (cliForm) {
+        cliForm.addEventListener('submit', (e) => { e.preventDefault(); runCommand(cliInput.value); cliInput.value = ''; });
+      }
+      quickBtns.forEach((btn) => btn.addEventListener('click', () => runCommand(btn.getAttribute('data-cmd'))));
+
+      // 2. GENERADOR DE CV EN PDF LIMPIO (IMPRIMIBLE / DESCARGABLE CON manu.jpg)
+      const cvBtn = document.getElementById('download-cv-pdf-btn');
+      if (cvBtn) {
+        cvBtn.addEventListener('click', () => {
+          const cvWin = window.open('', '_blank', 'width=850,height=950');
+          cvWin.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>CV - Manuel Vargas Pattison</title>
+            <style>
+              body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; max-width: 780px; margin: 28px auto; padding: 0 24px; line-height: 1.45; font-size: 13px; }
+              .header { display: flex; align-items: center; gap: 20px; border-bottom: 2px solid #0284c7; padding-bottom: 16px; margin-bottom: 18px; }
+              .header img { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; border: 2px solid #0284c7; }
+              h1 { margin: 0; font-size: 22px; color: #0f172a; }
+              .role { color: #0284c7; font-weight: 700; font-size: 14px; margin: 3px 0; }
+              .meta { font-size: 12px; color: #475569; }
+              h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: #0284c7; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-top: 18px; margin-bottom: 8px; }
+              ul { margin: 4px 0 10px 18px; padding: 0; }
+              li { margin-bottom: 4px; }
+              .job-title { font-weight: 700; color: #0f172a; }
+              .job-date { float: right; color: #64748b; font-size: 12px; }
+              @media print { body { margin: 0; } }
+            </style></head><body>
+            <div class="header">
+              <img src="https://bymanuvp.github.io/portfolio/manu.jpg" alt="Manuel Vargas Pattison" />
+              <div>
+                <h1>Manuel Vargas Pattison</h1>
+                <div class="role">Soporte Técnico IT (Helpdesk N1/N2) • Administración de Sistemas • Gestión Administrativa</div>
+                <div class="meta">Granada, España (100% Remoto / Híbrido) • Tel/WhatsApp: +34 622 33 97 93 • bymanuvp@gmail.com</div>
+                <div class="meta">LinkedIn: linkedin.com/in/manuel-vp • Portfolio: bymanuvp.github.io/portfolio</div>
+              </div>
+            </div>
+            <h2>Perfil Profesional</h2>
+            <p>Especialista técnico y administrativo con más de 20 años de trayectoria en telecomunicaciones, soporte microinformático, redes locales y atención al cliente. Perfil híbrido capaz de resolver incidencias de Helpdesk N1/N2, administrar entornos Windows/Linux y gestionar procesos documentales y ERP/TPV con rigor.</p>
+            <h2>Competencias Técnicas & Administrativas</h2>
+            <ul>
+              <li><strong>Sistemas & Soporte IT:</strong> Windows 10/11, Windows Server, Linux (Ubuntu / WSL 2), PowerShell, Active Directory / LDAP, virtualización, diagnóstico de hardware y recuperación de equipos.</li>
+              <li><strong>Redes & Conectividad:</strong> Configuración de routers Wi-Fi 6, segmentación LAN/IoT, TCP/IP, DHCP, DNS, NAT, videovigilancia IP y despliegue de terminales TPV.</li>
+              <li><strong>Gestión & Ofimática:</strong> Excel avanzado, facturación, gestión documental, atención multicanal, CRM/ERP y herramientas colaborativas en la nube.</li>
+            </ul>
+            <h2>Experiencia Relevante</h2>
+            <div><span class="job-title">Técnico de Soporte IT, Redes y Servicios Digitales (Freelance)</span> <span class="job-date">2020 – Actualidad</span></div>
+            <ul>
+              <li>Instalación y mantenimiento de redes domésticas/pymes, configuración de sistemas TPV, diseño web corporativo y soporte microinformático integral.</li>
+            </ul>
+            <div><span class="job-title">Administrador y Responsable Técnico — Masphone Centros de Telefonía, S.L. (Punto Mas)</span> <span class="job-date">2019 – 2020</span></div>
+            <ul>
+              <li>Dirección operativa, soporte técnico de terminales y redes, distribución de operadores (MásOrange, Yoigo, Digi, Pepephone, Lowi, O2) y gestión administrativa.</li>
+            </ul>
+            <div><span class="job-title">Especialista en Telecomunicaciones, Microinformática y Franquicia Beep</span> <span class="job-date">Trayectoria previa (+15 años)</span></div>
+            <ul>
+              <li>Venta consultiva, montaje y reparación de equipos informáticos, configuración de switches/redes y soporte postventa.</li>
+            </ul>
+            <h2>Certificaciones y Formación</h2>
+            <ul>
+              <li><strong>Google IT Support & System Administration Professional Certificate</strong> — Coursera (ID: EKH6L1D809VR, 2026)</li>
+              <li><strong>Sistemas Microinformáticos (IFCT0209 — 600h)</strong> & <strong>Excel Avanzado</strong> — Euroinnova (2026)</li>
+              <li><strong>Certificado de Profesionalidad en Gestión Administrativa (ADGD0308)</strong> & <strong>CFGM Gestión Administrativa</strong> (Virtual, en curso)</li>
+              <li><strong>Idiomas:</strong> Español (Nativo) • Inglés (Nivel B1 Certificado) • Prevención de Riesgos Laborales (60h)</li>
+            </ul>
+            <script>window.onload = function() { window.print(); };<\/script>
+          </body></html>`);
+          cvWin.document.close();
+        });
+      }
+
+      // 3. SELECTOR DE IDIOMA ES / EN
+      const langBtn = document.getElementById('lang-toggle-btn');
+      let currentLang = 'es';
+      const dict = {
+        en: {
+          cases_tag: '04.5 // INCIDENT RESOLUTION',
+          cases_title: 'Case Studies & Technical Runbooks',
+          cases_sub: 'Real-world methodology: root-cause diagnostics, infrastructure deployment, and operational verification.',
+          cli_tag: '04.6 // CLI DIAGNOSTICS',
+          cli_title: 'Interactive IT Service Desk Terminal',
+          cli_sub: 'Click quick commands or type in the console to inspect my technical profile via CLI.'
+        },
+        es: {
+          cases_tag: '04.5 // RESOLUCIÓN DE INCIDENCIAS',
+          cases_title: 'Casos Prácticos & Runbooks Técnicos',
+          cases_sub: 'Metodología real aplicada: diagnóstico de causa raíz, despliegue de infraestructura y verificación operativa.',
+          cli_tag: '04.6 // DIAGNÓSTICO POR CONSOLA',
+          cli_title: 'Terminal Interactiva IT Service Desk',
+          cli_sub: 'Pulsa los comandos rápidos o escribe en la consola para consultar mi perfil técnico en formato CLI.'
+        }
+      };
+
+      if (langBtn) {
+        langBtn.addEventListener('click', () => {
+          currentLang = currentLang === 'es' ? 'en' : 'es';
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[currentLang][key]) el.textContent = dict[currentLang][key];
+          });
+          langBtn.textContent = currentLang === 'es' ? 'ES | EN' : 'EN | ES';
+        });
+      }
+    })();
+  </script>
     <!-- ==========================================
          6. SECCIÓN DE CONTACTO DIRECTO
          ========================================== -->
