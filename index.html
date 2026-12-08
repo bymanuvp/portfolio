@@ -1195,37 +1195,122 @@
         });
       }
 
-      // 3. SELECTOR DE IDIOMA ES / EN
+// 3. MOTOR BILINGÜE INTEGRAL ES / EN (TRADUCE TODA LA WEB AL INSTANTE)
       const langBtn = document.getElementById('lang-toggle-btn');
       let currentLang = 'es';
-      const dict = {
-        en: {
-          cases_tag: '04.5 // INCIDENT RESOLUTION',
-          cases_title: 'Case Studies & Technical Runbooks',
-          cases_sub: 'Real-world methodology: root-cause diagnostics, infrastructure deployment, and operational verification.',
-          cli_tag: '04.6 // CLI DIAGNOSTICS',
-          cli_title: 'Interactive IT Service Desk Terminal',
-          cli_sub: 'Click quick commands or type in the console to inspect my technical profile via CLI.'
-        },
-        es: {
-          cases_tag: '04.5 // RESOLUCIÓN DE INCIDENCIAS',
-          cases_title: 'Casos Prácticos & Runbooks Técnicos',
-          cases_sub: 'Metodología real aplicada: diagnóstico de causa raíz, despliegue de infraestructura y verificación operativa.',
-          cli_tag: '04.6 // DIAGNÓSTICO POR CONSOLA',
-          cli_title: 'Terminal Interactiva IT Service Desk',
-          cli_sub: 'Pulsa los comandos rápidos o escribe en la consola para consultar mi perfil técnico en formato CLI.'
+
+      const translations = [
+        // Barra de navegación y botones
+        ['Pilares IT', 'IT Pillars'],
+        ['Proyectos 3D', '3D Projects'],
+        ['Certificaciones', 'Certifications'],
+        ['Stack & Aptitudes', 'Stack & Skills'],
+        ['Contactar', 'Contact'],
+        ['CV PDF', 'PDF Resume'],
+
+        // Hero / Portada
+        ['Disponible para incorporación inmediata', 'Available for immediate start'],
+        ['Soporte Técnico IT', 'IT Technical Support'],
+        ['Infraestructura de Redes', 'Network Infrastructure'],
+        ['y Gestión Administrativa', 'and Administrative Management'],
+        ['Especialista híbrido con más de 20 años de experiencia en telecomunicaciones, microinformática, resolución de incidencias N1/N2 y administración empresarial.', 'Hybrid specialist with over 20 years of experience in telecommunications, microcomputing, N1/N2 incident resolution, and business administration.'],
+        ['Explorar Proyectos 3D', 'Explore 3D Projects'],
+        ['Contactar Ahora', 'Contact Now'],
+
+        // Secciones principales
+        ['01 // ESPECIALIZACIÓN', '01 // SPECIALIZATION'],
+        ['Pilares de Competencia Técnica', 'Core Technical Competencies'],
+        ['02 // INFRAESTRUCTURA INTERACTIVA', '02 // INTERACTIVE INFRASTRUCTURE'],
+        ['Arquitectura & Proyectos Desplegados', 'Deployed Architecture & Projects'],
+        ['03 // CREDENCIALES OFICIALES', '03 // OFFICIAL CREDENTIALS'],
+        ['Certificaciones y Formación Acreditada', 'Certifications & Accredited Training'],
+        ['04 // HERRAMIENTAS & TECNOLOGÍAS', '04 // TOOLS & TECHNOLOGIES'],
+        ['Stack Tecnológico y Aptitudes Clave', 'Tech Stack & Key Skills'],
+
+        // Casos Prácticos (Runbooks)
+        ['04.5 // RESOLUCIÓN DE INCIDENCIAS', '04.5 // INCIDENT RESOLUTION'],
+        ['Casos Prácticos & Runbooks Técnicos', 'Case Studies & Technical Runbooks'],
+        ['Metodología real aplicada: diagnóstico de causa raíz, despliegue de infraestructura y verificación operativa.', 'Real-world methodology: root-cause diagnostics, infrastructure deployment, and operational verification.'],
+        ['REDES & WI-FI 6', 'NETWORKS & WI-FI 6'],
+        ['RESUELTO', 'RESOLVED'],
+        ['Segmentación Dual-Router y Cobertura IoT', 'Dual-Router Segmentation & IoT Coverage'],
+        ['SOPORTE TPV & SISTEMAS', 'POS & SYSTEMS SUPPORT'],
+        ['Despliegue Integral TPV y Carta Digital', 'End-to-End POS & Digital Menu Deployment'],
+        ['ADMINISTRACIÓN & TI', 'ADMINISTRATION & IT'],
+        ['Optimización de Equipos Legacy y Flujo Documental', 'Legacy Hardware Optimization & Document Workflow'],
+
+        // Terminal CLI
+        ['04.6 // DIAGNÓSTICO POR CONSOLA', '04.6 // CLI DIAGNOSTICS'],
+        ['Terminal Interactiva IT Service Desk', 'Interactive IT Service Desk Terminal'],
+        ['Pulsa los comandos rápidos o escribe en la consola para consultar mi perfil técnico en formato CLI.', 'Click quick commands or type in the console to inspect my technical profile via CLI.'],
+        ['Comandos:', 'Commands:'],
+        ['Ejecutar', 'Run'],
+
+        // Contacto y Formulario
+        ['05 // Canal Directo', '05 // Direct Channel'],
+        ['Contacto y Disponibilidad', 'Contact & Availability'],
+        ['Conectemos para tu próximo equipo o proyecto', "Let's connect for your next team or project"],
+        ['UBICACIÓN & MODALIDAD', 'LOCATION & WORK MODE'],
+        ['Granada, España • 100% Remoto / Híbrido', 'Granada, Spain • 100% Remote / Hybrid'],
+        ['CORREO ELECTRÓNICO DIRECTO', 'DIRECT EMAIL ADDRESS'],
+        ['Copiar', 'Copy'],
+        ['RED PROFESIONAL', 'PROFESSIONAL NETWORK'],
+        ['WHATSAPP PROFESIONAL', 'PROFESSIONAL WHATSAPP'],
+        ['Enviar Mensaje Directo', 'Send Direct Message'],
+        ['Completa los datos para generar el envío directo a mi bandeja profesional.', 'Fill in the details to send a message directly to my professional inbox.'],
+        ['Nombre o Empresa *', 'Name or Company *'],
+        ['Tu Correo Electrónico *', 'Your Email Address *'],
+        ['Área de Interés', 'Area of Interest'],
+        ['Mensaje *', 'Message *'],
+        ['Enviar Correo Directo', 'Send Direct Email'],
+
+        // Widget Service Desk
+        ['Consultas Rápidas:', 'Quick Inquiries:'],
+        ['Disponibilidad & Remoto', 'Availability & Remote'],
+        ['Stack IT & Redes', 'IT & Network Stack'],
+        ['Certificación Google', 'Google Certification'],
+        ['Abrir Ticket Directo', 'Open Direct Ticket'],
+        ['Enviar Ticket', 'Submit Ticket']
+      ];
+
+      const textNodesCache = [];
+      function collectTextNodes(root) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        let node;
+        while ((node = walker.nextNode())) {
+          const parentTag = node.parentElement ? node.parentElement.tagName : '';
+          if (parentTag === 'SCRIPT' || parentTag === 'STYLE') continue;
+          const clean = node.nodeValue.replace(/\s+/g, ' ').trim();
+          if (clean.length > 1) {
+            textNodesCache.push({ node, original: node.nodeValue, clean });
+          }
         }
-      };
+      }
+      collectTextNodes(document.body);
 
       if (langBtn) {
         langBtn.addEventListener('click', () => {
           currentLang = currentLang === 'es' ? 'en' : 'es';
-          document.querySelectorAll('[data-i18n]').forEach((el) => {
-            const key = el.getAttribute('data-i18n');
-            if (dict[currentLang][key]) el.textContent = dict[currentLang][key];
+          document.documentElement.lang = currentLang;
+
+          textNodesCache.forEach((item) => {
+            if (currentLang === 'es') {
+              item.node.nodeValue = item.original;
+            } else {
+              const found = translations.find(([es]) => es.toLowerCase() === item.clean.toLowerCase());
+              if (found) {
+                item.node.nodeValue = item.original.replace(item.clean, found[1]);
+              }
+            }
           });
+
           langBtn.textContent = currentLang === 'es' ? 'ES | EN' : 'EN | ES';
+          if (typeof showToast === 'function') {
+            showToast(currentLang === 'en' ? 'Language switched to English' : 'Idioma cambiado a Español');
+          }
         });
+      }
+    })();
       }
     })();
   </script>
