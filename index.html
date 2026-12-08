@@ -1564,5 +1564,169 @@
       });
     });
   </script>
+  <!-- ==========================================
+       WIDGET FLOTANTE: IT SERVICE DESK & HELPDESK
+       ========================================== -->
+  <div id="helpdesk-widget" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <!-- Panel Desplegable de Consola Service Desk -->
+    <div id="helpdesk-panel" class="hidden mb-3 w-[340px] sm:w-[380px] rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-cyan-500/40 shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_30px_rgba(6,182,212,0.2)] overflow-hidden transition-all">
+      <!-- Cabecera estilo consola IT -->
+      <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/60 px-4 py-3.5 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neonEmerald opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neonEmerald"></span>
+          </span>
+          <div>
+            <span class="block font-mono text-xs font-bold text-white tracking-tight">IT SERVICE DESK // N1-N2</span>
+            <span class="block font-mono text-[10px] text-cyan-400">Manuel Vargas • Soporte & Consultas</span>
+          </div>
+        </div>
+        <button type="button" id="close-helpdesk-btn" aria-label="Cerrar soporte" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo del asistente y tickets -->
+      <div class="p-4 space-y-3.5 max-h-[430px] overflow-y-auto text-xs">
+        <!-- Mensaje inicial del sistema -->
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed">
+          <span class="font-mono text-[10px] text-cyan-400 block mb-1">[SYSTEM ONLINE]</span>
+          ¡Hola! Bienvenido a mi canal de <strong>Service Desk</strong>. Selecciona una consulta rápida o abre un ticket directo para soporte técnico o selección de personal:
+        </div>
+
+        <!-- Botones de Diagnóstico Rápido (FAQ interactiva) -->
+        <div class="space-y-1.5">
+          <span class="font-mono text-[10px] uppercase text-slate-400 block">Consultas Rápidas:</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-faq="disponibilidad" class="hd-faq-btn px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-950/70 border border-slate-700 hover:border-cyan-500/50 text-cyan-300 font-mono text-[11px] transition-colors">
+              Disponibilidad & Remoto
+            </button>
+            <button type="button" data-faq="stack" class="hd-faq-btn px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-950/70 border border-slate-700 hover:border-cyan-500/50 text-cyan-300 font-mono text-[11px] transition-colors">
+              Stack IT & Redes
+            </button>
+            <button type="button" data-faq="certificaciones" class="hd-faq-btn px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-cyan-950/70 border border-slate-700 hover:border-cyan-500/50 text-cyan-300 font-mono text-[11px] transition-colors">
+              Certificación Google
+            </button>
+          </div>
+        </div>
+
+        <!-- Caja dinámica de respuesta rápida -->
+        <div id="hd-faq-response" class="hidden p-3 rounded-xl bg-cyan-950/40 border border-cyan-500/30 text-slate-200 leading-relaxed"></div>
+
+        <!-- Formulario Express de Ticket -->
+        <form id="hd-ticket-form" action="https://formspree.io/f/xoewvwwz" method="POST" class="space-y-2.5 pt-2 border-t border-slate-800">
+          <input type="hidden" name="origen" value="Widget IT Service Desk" />
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10px] uppercase text-slate-400 font-bold">Abrir Ticket Directo</span>
+            <select name="prioridad" class="bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 font-mono text-[10px] text-amber-300 focus:outline-none">
+              <option value="Prioridad: Normal">SLA: Normal</option>
+              <option value="Prioridad: Alta / Entrevista">SLA: Alta / Entrevista</option>
+              <option value="Prioridad: Soporte Técnico IT">SLA: Soporte IT</option>
+            </select>
+          </div>
+
+          <input type="email" name="email" required placeholder="Tu correo de contacto *" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          <textarea name="message" rows="2" required placeholder="Describe tu consulta, vacante o incidencia..." class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="submit" id="hd-submit-btn" class="px-3 py-2 rounded-lg bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian font-bold text-xs hover:brightness-110 transition-all">
+              Enviar Ticket
+            </button>
+            <a href="https://wa.me/34622339793?text=Hola%20Manuel%2C%20te%20escribo%20desde%20el%20Service%20Desk%20de%20tu%20portfolio." target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs text-center transition-all">
+              Chat WhatsApp
+            </a>
+          </div>
+          <p id="hd-ticket-status" class="text-[11px] font-medium text-center"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Botón Flotante Disparador -->
+    <button type="button" id="open-helpdesk-btn" class="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-slate-900/95 hover:bg-slate-800 backdrop-blur-xl border border-cyan-500/50 text-white shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_20px_rgba(6,182,212,0.3)] transition-all">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neonEmerald opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neonEmerald"></span>
+      </span>
+      <span class="font-mono text-xs font-bold tracking-tight text-cyan-300 group-hover:text-white">IT Helpdesk</span>
+      <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const openBtn = document.getElementById('open-helpdesk-btn');
+      const closeBtn = document.getElementById('close-helpdesk-btn');
+      const panel = document.getElementById('helpdesk-panel');
+      const faqBtns = document.querySelectorAll('.hd-faq-btn');
+      const faqBox = document.getElementById('hd-faq-response');
+      const ticketForm = document.getElementById('hd-ticket-form');
+      const ticketStatus = document.getElementById('hd-ticket-status');
+      const ticketSubmit = document.getElementById('hd-submit-btn');
+
+      // Subir ligeramente la notificación toast para evitar solapamiento
+      const toastEl = document.getElementById('toast-notification');
+      if (toastEl) {
+        toastEl.classList.remove('bottom-5');
+        toastEl.classList.add('bottom-20');
+      }
+
+      const faqAnswers = {
+        disponibilidad: '<strong>Disponibilidad inmediata:</strong> Incorporación inmediata para puestos 100% Remoto o Híbrido en Granada. Perfil versátil para Helpdesk N1/N2, SysAdmin Junior y Gestión Administrativa.',
+        stack: '<strong>Stack Técnico:</strong> Redes LAN/Wi-Fi 6, TCP/IP, DHCP/DNS, Windows Server/10/11, Linux (Ubuntu/WSL2), Active Directory/LDAP, virtualización, Excel avanzado y TPV.',
+        certificaciones: '<strong>Credenciales Oficiales:</strong> Google IT Support & System Administration (ID: EKH6L1D809VR), Certificado IFCT0209 (600h) y Acreditación en Gestión Administrativa (ADGD0308).'
+      };
+
+      openBtn.addEventListener('click', () => {
+        panel.classList.toggle('hidden');
+      });
+
+      closeBtn.addEventListener('click', () => {
+        panel.classList.add('hidden');
+      });
+
+      faqBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-faq');
+          faqBox.innerHTML = faqAnswers[key] || '';
+          faqBox.classList.remove('hidden');
+        });
+      });
+
+      ticketForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        ticketSubmit.disabled = true;
+        ticketSubmit.textContent = 'Enviando...';
+        ticketStatus.textContent = '';
+
+        try {
+          const res = await fetch(ticketForm.action, {
+            method: 'POST',
+            body: new FormData(ticketForm),
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (res.ok) {
+            ticketForm.reset();
+            ticketStatus.textContent = '✓ Ticket #IT-2026 registrado. Respuesta < 24h.';
+            ticketStatus.className = 'text-[11px] font-semibold text-neonEmerald text-center';
+          } else {
+            ticketStatus.textContent = 'Error al registrar ticket. Usa el botón WhatsApp.';
+            ticketStatus.className = 'text-[11px] font-semibold text-rose-400 text-center';
+          }
+        } catch (err) {
+          ticketStatus.textContent = 'Sin conexión. Escribe directo por WhatsApp.';
+          ticketStatus.className = 'text-[11px] font-semibold text-rose-400 text-center';
+        } finally {
+          ticketSubmit.disabled = false;
+          ticketSubmit.textContent = 'Enviar Ticket';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
