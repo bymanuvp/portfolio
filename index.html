@@ -2104,5 +2104,58 @@
       });
     })();
   </script>
+  <!-- Contenedor oculto para el motor oficial de Google Translate -->
+  <div id="google_translate_element" class="hidden"></div>
+
+  <style>
+    /* Ocultar la barra superior gris de Google Translate y el tooltip flotante */
+    .goog-te-banner-frame.skiptranslate,
+    iframe.skiptranslate,
+    #goog-gt-tt,
+    .goog-te-balloon-frame {
+      display: none !important;
+    }
+    body {
+      top: 0px !important;
+    }
+    .goog-text-highlight {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+  </style>
+
+  <script>
+    // Inicializar el motor de Google Translate
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'es',
+        includedLanguages: 'en,es',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+
+    // Conectar el botón ES | EN al traductor automático
+    window.addEventListener('DOMContentLoaded', function () {
+      const btn = document.getElementById('lang-toggle-btn');
+      if (!btn) return;
+
+      const cleanBtn = btn.cloneNode(true);
+      btn.parentNode.replaceChild(cleanBtn, btn);
+
+      let isEnglish = document.cookie.indexOf('googtrans=/es/en') !== -1;
+      cleanBtn.textContent = isEnglish ? 'EN | ES' : 'ES | EN';
+
+      cleanBtn.addEventListener('click', function () {
+        const combo = document.querySelector('.goog-te-combo');
+        if (!combo) return;
+
+        isEnglish = !isEnglish;
+        combo.value = isEnglish ? 'en' : 'es';
+        combo.dispatchEvent(new Event('change'));
+        cleanBtn.textContent = isEnglish ? 'EN | ES' : 'ES | EN';
+      });
+    });
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
