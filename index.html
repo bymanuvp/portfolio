@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manuel Vargas Pattison | Soporte Técnico IT, Infraestructura de Redes & Gestión</title>
   <meta name="description" content="Portfolio técnico 3D de Manuel Vargas Pattison. Especialista en Soporte Técnico IT, Infraestructura de Redes LAN/Wi-Fi 6 y Gestión Administrativa." />
-<!-- Favicon con manu.jpg -->
+
+  <!-- Favicon con manu.jpg -->
   <link rel="icon" type="image/jpeg" href="manu.jpg" />
 
   <!-- Vista Previa Profesional al compartir en LinkedIn / WhatsApp (Open Graph) -->
@@ -15,6 +16,7 @@
   <meta property="og:description" content="Portfolio técnico interactivo 3D. Especialista en Helpdesk N1/N2, Infraestructura de Redes, Administración de Sistemas y Gestión Administrativa." />
   <meta property="og:image" content="https://bymanuvp.github.io/portfolio/manu.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -59,6 +61,7 @@
       background-color: var(--bg-obsidian);
       color: #f1f5f9;
       overflow-x: hidden;
+      top: 0px !important;
     }
 
     /* Iluminación volumétrica ambiental de fondo */
@@ -164,6 +167,18 @@
       animation: packetFlow 1.6s linear infinite;
     }
 
+    /* Ocultar barra superior de Google Translate */
+    .goog-te-banner-frame.skiptranslate,
+    iframe.skiptranslate,
+    #goog-gt-tt,
+    .goog-te-balloon-frame {
+      display: none !important;
+    }
+    .goog-text-highlight {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+
     /* Scrollbar oscuro */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #070b14; }
@@ -173,8 +188,11 @@
 </head>
 <body class="volumetric-bg cyber-grid font-sans antialiased selection:bg-cyberCyan selection:text-obsidian">
 
-  <!-- Notificación Toast Flotante (sin alert) -->
-  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+  <!-- Contenedor oculto para motor oficial de Google Translate -->
+  <div id="google_translate_element" class="hidden"></div>
+
+  <!-- Notificación Toast Flotante -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-20 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-slate-900/95 backdrop-blur-xl text-slate-100 px-4 py-3 rounded-xl shadow-2xl border border-cyan-500/40 flex items-center gap-3 text-sm font-medium">
       <span id="toast-icon" class="w-2.5 h-2.5 rounded-full bg-neonEmerald shrink-0 shadow-[0_0_8px_#10b981]"></span>
       <span id="toast-message">Acción completada</span>
@@ -190,29 +208,31 @@
         <!-- Identificador Técnico -->
         <a href="#inicio" class="flex items-center gap-3.5 group">
           <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-cyberCyan to-electricBlue p-[1px] shadow-[0_0_18px_rgba(6,182,212,0.35)] group-hover:shadow-[0_0_24px_rgba(6,182,212,0.6)] transition-all">
-           <img src="manu.jpg" alt="Manuel Vargas Pattison" class="w-full h-full object-cover rounded-[11px]" />
+            <img src="manu.jpg" alt="Manuel Vargas Pattison" class="w-full h-full object-cover rounded-[11px]" />
           </div>
           <div class="leading-tight">
             <span class="block font-bold text-white text-sm sm:text-base tracking-tight">Manuel Vargas Pattison</span>
-            <span class="block font-mono text-[11px] text-cyan-400/90 uppercase tracking-wider">IT Support &bull; Redes &bull; Gestión</span>
+            <span class="block font-mono text-[11px] text-cyan-400/90 uppercase tracking-wider">IT Support • Redes • Gestión</span>
           </div>
         </a>
 
         <!-- Navegación Desktop -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-slate-300">
           <a href="#pilares" class="hover:text-cyan-300 transition-colors">Pilares IT</a>
           <a href="#proyectos" class="hover:text-cyan-300 transition-colors">Proyectos 3D</a>
           <a href="#credenciales" class="hover:text-cyan-300 transition-colors">Certificaciones</a>
-          <a href="#aptitudes" class="hover:text-cyan-300 transition-colors">Stack &amp; Aptitudes</a>
+          <a href="#aptitudes" class="hover:text-cyan-300 transition-colors">Stack & Aptitudes</a>
+          <a href="#terminal-cli" class="hover:text-cyan-300 transition-colors font-mono text-xs text-cyan-400">>_ CLI</a>
           <a href="#contacto" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian font-bold hover:brightness-110 transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)]">
             Contactar
           </a>
-          <!-- Selector de Idioma ES / EN + Descarga CV PDF -->
-          <div class="flex items-center gap-2 ml-2">
-            <button type="button" id="lang-toggle-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400 font-mono text-xs font-bold text-cyan-300 transition-colors" title="Switch Language / Cambiar Idioma">
+
+          <!-- Selector de Idioma ES / EN + Descarga Directa CV PDF -->
+          <div class="flex items-center gap-2 pl-2 border-l border-slate-800 notranslate">
+            <button type="button" id="lang-toggle-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400 font-mono text-xs font-bold text-cyan-300 transition-colors" title="Traducir / Translate">
               ES | EN
             </button>
-         <a href="CV_Manuel_Vargas_Pattison_v2.pdf" download="CV_Manuel_Vargas_Pattison_v2.pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian font-mono text-xs font-bold hover:brightness-110 transition-all shadow-[0_0_15px_rgba(6,182,212,0.3)]" title="Descargar Currículum en PDF">
+            <a href="CV_Manuel_Vargas_Pattison_v2.pdf" download="CV_Manuel_Vargas_Pattison_v2.pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian font-mono text-xs font-bold hover:brightness-110 transition-all shadow-[0_0_15px_rgba(6,182,212,0.3)]" title="Descargar Currículum en PDF">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
@@ -236,8 +256,13 @@
       <a href="#pilares" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Pilares IT</a>
       <a href="#proyectos" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Proyectos 3D</a>
       <a href="#credenciales" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Certificaciones y Experiencia</a>
-      <a href="#aptitudes" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Stack &amp; Aptitudes</a>
-      <a href="#contacto" class="mobile-nav-link block px-3.5 py-3 rounded-xl text-sm font-bold text-obsidian bg-gradient-to-r from-cyberCyan to-electricBlue text-center mt-2">Contactar</a>
+      <a href="#aptitudes" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Stack & Aptitudes</a>
+      <a href="#casos-practicos" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-900">Casos Prácticos</a>
+      <a href="#terminal-cli" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-mono text-cyan-300 hover:bg-slate-900">>_ Terminal CLI</a>
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <a href="CV_Manuel_Vargas_Pattison_v2.pdf" download="CV_Manuel_Vargas_Pattison_v2.pdf" class="px-3.5 py-3 rounded-xl text-sm font-bold text-cyan-300 bg-slate-900 border border-cyan-500/40 text-center">Descargar CV</a>
+        <a href="#contacto" class="mobile-nav-link px-3.5 py-3 rounded-xl text-sm font-bold text-obsidian bg-gradient-to-r from-cyberCyan to-electricBlue text-center">Contactar</a>
+      </div>
     </div>
   </header>
 
@@ -246,29 +271,26 @@
          1. HERO DE ALTO IMPACTO CON ESCENA 3D EN VIVO
          ========================================== -->
     <section id="inicio" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/80 overflow-hidden">
-      <!-- Halo de luz central -->
       <div class="pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 w-[540px] h-[540px] rounded-full bg-cyan-500/10 blur-[120px]"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
 
-          <!-- Columna Izquierda: Narrativa, Titular y Métricas 3D (7 cols) -->
+          <!-- Columna Izquierda (7 cols) -->
           <div class="lg:col-span-7 space-y-6 z-10">
-            <!-- Badge de estado en tiempo real -->
             <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
               <span class="relative flex h-2.5 w-2.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neonEmerald opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neonEmerald"></span>
               </span>
               <span class="font-mono text-xs text-cyan-200 tracking-wide">
-                DISPONIBILIDAD INMEDIATA &bull; 100% REMOTO / HÍBRIDO
+                DISPONIBILIDAD INMEDIATA • 100% REMOTO / HÍBRIDO
               </span>
             </div>
 
-            <!-- Titular Principal -->
             <div>
               <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-cyan-400 font-semibold mb-2">
-                // ARQUITECTURA DE SOPORTE IT &amp; OPERACIONES
+                // ARQUITECTURA DE SOPORTE IT & OPERACIONES
               </p>
               <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.06]">
                 Manuel Vargas
@@ -303,21 +325,21 @@
               </a>
 
               <a href="mailto:bymanuvp@gmail.com?subject=Contacto%20Profesional%20%E2%80%94%20Manuel%20Vargas%20Pattison" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-slate-300 font-semibold text-sm hover:text-cyan-300 transition-colors">
-                bymanuvp@gmail.com &rarr;
+                bymanuvp@gmail.com →
               </a>
             </div>
 
-            <!-- Tarjetas Flotantes de Métricas con Profundidad -->
+            <!-- Tarjetas Flotantes de Métricas -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-4">
               <div class="glass-card-3d tilt-card rounded-xl p-3.5">
                 <span class="block font-mono text-[10px] uppercase tracking-wider text-cyan-400">Experiencia</span>
                 <span class="block text-xl sm:text-2xl font-extrabold text-white mt-0.5">+20 Años</span>
-                <span class="block text-[11px] text-slate-400">Telecom &amp; Soporte IT</span>
+                <span class="block text-[11px] text-slate-400">Telecom & Soporte IT</span>
               </div>
               <div class="glass-card-3d tilt-card rounded-xl p-3.5">
                 <span class="block font-mono text-[10px] uppercase tracking-wider text-blue-400">Credencial</span>
                 <span class="block text-xl sm:text-2xl font-extrabold text-white mt-0.5">Google IT</span>
-                <span class="block text-[11px] text-slate-400">SysAdmin &amp; Infra</span>
+                <span class="block text-[11px] text-slate-400">SysAdmin & Infra</span>
               </div>
               <div class="glass-card-3d tilt-card rounded-xl p-3.5">
                 <span class="block font-mono text-[10px] uppercase tracking-wider text-emerald-400">Operativa</span>
@@ -332,10 +354,9 @@
             </div>
           </div>
 
-          <!-- Columna Derecha: Escena 3D Interactiva de Servidores y Red (5 cols) -->
+          <!-- Columna Derecha: Escena 3D Interactiva (5 cols) -->
           <div class="lg:col-span-5">
             <div class="glass-card-3d rounded-2xl p-3 sm:p-4 border border-cyan-500/30 relative overflow-hidden">
-              <!-- Barra superior tipo telemetría -->
               <div class="flex items-center justify-between px-3 py-2 border-b border-slate-800/90 mb-2">
                 <div class="flex items-center gap-2">
                   <span class="w-2 h-2 rounded-full bg-rose-500"></span>
@@ -348,14 +369,12 @@
                 </span>
               </div>
 
-              <!-- Contenedor Canvas WebGL Three.js -->
               <div id="hero-3d-container" class="relative w-full h-[320px] sm:h-[370px] rounded-xl bg-slate-950/90 overflow-hidden cursor-grab active:cursor-grabbing border border-slate-800/80">
                 <canvas id="hero-3d-canvas" class="w-full h-full block"></canvas>
 
-                <!-- HUD flotante inferior -->
                 <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-slate-950/80 backdrop-blur-md border border-slate-800/90 rounded-lg px-3 py-2">
                   <div class="font-mono text-[10px] text-slate-300">
-                    <span class="text-cyan-400 font-bold">GATEWAY:</span> 192.168.1.1 &bull; <span class="text-emerald-400">0% LOSS</span>
+                    <span class="text-cyan-400 font-bold">GATEWAY:</span> 192.168.1.1 • <span class="text-emerald-400">0% LOSS</span>
                   </div>
                   <div class="font-mono text-[10px] text-slate-400 hidden sm:block">
                     Arrastra o mueve el cursor
@@ -370,7 +389,7 @@
     </section>
 
     <!-- ==========================================
-         2. PILARES PROFESIONALES (TARJETAS 3D CON RELIEVE)
+         2. PILARES PROFESIONALES
          ========================================== -->
     <section id="pilares" class="py-16 sm:py-24 border-b border-slate-800/80 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -379,27 +398,24 @@
             <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">01 // Arquitectura de Competencias</span>
             <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Pilares Profesionales</h2>
           </div>
-          <p class="font-mono text-xs text-slate-400">Diagnóstico técnico &bull; Infraestructura resiliente &bull; Gestión operativa</p>
+          <p class="font-mono text-xs text-slate-400">Diagnóstico técnico • Infraestructura resiliente • Gestión operativa</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-          <!-- Pilar 1: Redes y Conectividad -->
+          <!-- Pilar 1 -->
           <div class="glass-card-3d tilt-card rounded-2xl p-7 flex flex-col justify-between group">
             <div class="z-layer-1">
-              <!-- Icono 3D en relieve -->
               <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-400/40 flex items-center justify-center mb-6 shadow-[0_10px_25px_rgba(6,182,212,0.25)] group-hover:scale-105 transition-transform">
                 <svg class="w-7 h-7 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
                 </svg>
               </div>
-
               <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-400">Módulo 01</span>
               <h3 class="text-xl font-bold text-white mt-1 mb-3">Infraestructura de Redes y Conectividad</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Diseño y despliegue de topologías LAN/Wi-Fi 6 multi-punto, eliminación de Doble NAT, direccionamiento TCP/IP, gestión de servidores DHCP/DNS, segmentación de bandas (2.4/5 GHz) y seguridad perimetral.
               </p>
             </div>
-
             <div class="z-layer-1 mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[11px] text-cyan-300">
               <span class="px-2 py-0.5 rounded bg-cyan-950/70 border border-cyan-500/25">TCP/IP</span>
               <span class="px-2 py-0.5 rounded bg-cyan-950/70 border border-cyan-500/25">DHCP/DNS</span>
@@ -408,7 +424,7 @@
             </div>
           </div>
 
-          <!-- Pilar 2: Soporte Técnico IT & Helpdesk -->
+          <!-- Pilar 2 -->
           <div class="glass-card-3d tilt-card rounded-2xl p-7 flex flex-col justify-between group">
             <div class="z-layer-1">
               <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-indigo-600/20 border border-blue-400/40 flex items-center justify-center mb-6 shadow-[0_10px_25px_rgba(59,130,246,0.25)] group-hover:scale-105 transition-transform">
@@ -416,14 +432,12 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
-
               <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-blue-400">Módulo 02</span>
-              <h3 class="text-xl font-bold text-white mt-1 mb-3">Soporte Técnico IT &amp; Helpdesk (N1 / N2)</h3>
+              <h3 class="text-xl font-bold text-white mt-1 mb-3">Soporte Técnico IT & Helpdesk (N1 / N2)</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Administración de sistemas Windows y Linux, entornos virtualizados, servicios de directorio (Active Directory/LDAP), diagnóstico remoto, mantenimiento de hardware y resolución estructurada de incidencias.
               </p>
             </div>
-
             <div class="z-layer-1 mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[11px] text-blue-300">
               <span class="px-2 py-0.5 rounded bg-blue-950/70 border border-blue-500/25">Windows/Linux</span>
               <span class="px-2 py-0.5 rounded bg-blue-950/70 border border-blue-500/25">Active Directory</span>
@@ -432,7 +446,7 @@
             </div>
           </div>
 
-          <!-- Pilar 3: Gestión Administrativa y Digitalización -->
+          <!-- Pilar 3 -->
           <div class="glass-card-3d tilt-card rounded-2xl p-7 flex flex-col justify-between group">
             <div class="z-layer-1">
               <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-amber-500/20 border border-emerald-400/40 flex items-center justify-center mb-6 shadow-[0_10px_25px_rgba(16,185,129,0.22)] group-hover:scale-105 transition-transform">
@@ -440,14 +454,12 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
-
               <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-400">Módulo 03</span>
               <h3 class="text-xl font-bold text-white mt-1 mb-3">Gestión Administrativa y Digitalización</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Optimización de flujos documentales, control operativo mediante Excel avanzado, implantación de sistemas TPV, documentación técnica estandarizada y desarrollo web corporativo para negocios.
               </p>
             </div>
-
             <div class="z-layer-1 mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5 font-mono text-[11px] text-emerald-300">
               <span class="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/25">Excel Avanzado</span>
               <span class="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/25">TPV</span>
@@ -473,15 +485,12 @@
         </div>
 
         <div class="space-y-10">
-          <!-- PROYECTO 1: RED SEGMENTADA LAN / WI-FI 6 CON DIAGRAMA ISOMÉTRICO 3D -->
+          <!-- PROYECTO 1 -->
           <article class="glass-card-3d rounded-2xl overflow-hidden border border-cyan-500/25">
-            <!-- Barra superior -->
             <div class="bg-slate-900/95 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-3">
-                <span class="px-2.5 py-1 rounded-md bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian font-mono text-xs font-extrabold">
-                  PRJ-01
-                </span>
-                <span class="font-mono text-xs text-cyan-300 uppercase tracking-wider">Infraestructura de Redes &amp; Segmentación</span>
+                <span class="px-2.5 py-1 rounded-md bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian font-mono text-xs font-extrabold">PRJ-01</span>
+                <span class="font-mono text-xs text-cyan-300 uppercase tracking-wider">Infraestructura de Redes & Segmentación</span>
               </div>
               <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
                 <span class="px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">Infraestructura de TI</span>
@@ -492,12 +501,10 @@
             </div>
 
             <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <!-- Narrativa Reto -> Solución -> Resultados (6 cols) -->
               <div class="lg:col-span-6 space-y-5">
                 <h3 class="text-2xl font-bold text-white leading-snug">
                   Despliegue de Red Segmentada LAN/Wi-Fi 6 Multi-Punto
                 </h3>
-
                 <div class="space-y-3.5 text-sm leading-relaxed">
                   <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
                     <span class="font-mono text-xs font-bold uppercase text-techAmber block mb-1">01. Reto</span>
@@ -505,30 +512,28 @@
                       Eliminar zonas sin cobertura inalámbrica, saturación de espectro y colisiones de direcciones IP en un entorno con estaciones de trabajo, cámaras IP y dispositivos IoT operando de forma concurrente.
                     </p>
                   </div>
-
                   <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
                     <span class="font-mono text-xs font-bold uppercase text-cyan-400 block mb-1">02. Solución Implementada</span>
                     <p class="text-slate-300">
                       Interconexión física LAN-a-LAN mediante cableado Ethernet Cat 6 entre un router principal Wi-Fi 6 (<code class="font-mono text-xs text-cyan-300 bg-cyan-950/80 px-1.5 py-0.5 rounded">192.168.1.1</code>) y un nodo secundario en modo Punto de Acceso (<code class="font-mono text-xs text-cyan-300 bg-cyan-950/80 px-1.5 py-0.5 rounded">192.168.1.2</code>) con DHCP desactivado para suprimir el Doble NAT. Separación de bandas en 2.4 GHz (IoT y cámaras con reserva MAC) y 5 GHz (estaciones principales).
                     </p>
                   </div>
-
                   <div class="p-4 rounded-xl bg-emerald-950/25 border border-emerald-500/30">
                     <span class="font-mono text-xs font-bold uppercase text-neonEmerald block mb-1">03. Resultados Medibles</span>
                     <p class="text-slate-200">
-                      Cero conflictos de IP, latencia interna <strong class="text-neonEmerald">&lt; 2 ms</strong> en nodos secundarios, 0% pérdida de paquetes y estabilidad ininterrumpida para videovigilancia y equipos críticos.
+                      Cero conflictos de IP, latencia interna <strong class="text-neonEmerald">< 2 ms</strong> en nodos secundarios, 0% pérdida de paquetes y estabilidad ininterrumpida para videovigilancia y equipos críticos.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <!-- Esquema Técnico Isométrico 3D Luminoso (6 cols) -->
+              <!-- Diagrama SVG -->
               <div class="lg:col-span-6">
                 <div class="rounded-2xl bg-slate-950/95 border border-cyan-500/30 p-4 sm:p-5 shadow-[inset_0_0_30px_rgba(6,182,212,0.08)]">
                   <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
                     <span class="font-mono text-[11px] font-bold text-cyan-300 uppercase">TOPOLOGÍA ISOMÉTRICA 3D // 192.168.1.0/24</span>
                     <span class="font-mono text-[11px] text-neonEmerald flex items-center gap-1.5">
-                      <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-pulse"></span> LATENCIA &lt; 2ms
+                      <span class="w-1.5 h-1.5 rounded-full bg-neonEmerald animate-pulse"></span> LATENCIA < 2ms
                     </span>
                   </div>
 
@@ -548,79 +553,62 @@
                       </filter>
                     </defs>
 
-                    <!-- Plano base isométrico en perspectiva -->
                     <polygon points="250,25 475,140 250,335 25,140" fill="rgba(15, 23, 42, 0.55)" stroke="rgba(6, 182, 212, 0.22)" stroke-width="1" />
                     <line x1="137" y1="82" x2="362" y2="237" stroke="rgba(148, 163, 184, 0.08)" stroke-width="1" />
                     <line x1="362" y1="82" x2="137" y2="237" stroke="rgba(148, 163, 184, 0.08)" stroke-width="1" />
 
-                    <!-- Enlaces animados de paquetes -->
-                    <!-- WAN a Gateway -->
                     <line x1="250" y1="45" x2="250" y2="85" stroke="#38bdf8" stroke-width="2" class="animate-packet" />
-                    <!-- Gateway a AP Secundario (Troncal Cat 6) -->
                     <path d="M 215,125 L 130,175" stroke="#06b6d4" stroke-width="2.5" filter="url(#neonGlow)" />
                     <path d="M 215,125 L 130,175" stroke="#ffffff" stroke-width="1.5" class="animate-packet" />
-                    <!-- Gateway a Estaciones 5GHz -->
                     <path d="M 285,125 L 375,175" stroke="#10b981" stroke-width="2" class="animate-packet" />
-                    <!-- AP Secundario a Cámaras e IoT -->
                     <path d="M 105,215 L 65,260" stroke="#f59e0b" stroke-width="1.8" class="animate-packet" />
                     <path d="M 145,215 L 195,260" stroke="#38bdf8" stroke-width="1.8" class="animate-packet" />
 
-                    <!-- NODO 0: WAN / ISP -->
                     <g transform="translate(185, 10)">
                       <rect x="0" y="0" width="130" height="32" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,2" />
                       <text x="65" y="14" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="bold" fill="#7dd3fc" text-anchor="middle">WAN / FIBRA ISP</text>
                       <text x="65" y="25" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#94a3b8" text-anchor="middle">NAT Perimetral</text>
                     </g>
 
-                    <!-- NODO 1: ROUTER PRINCIPAL 3D (Bloque Isométrico) -->
                     <g transform="translate(175, 76)">
-                      <!-- Cara 3D extruida -->
                       <polygon points="75,0 150,24 150,48 75,72 0,48 0,24" fill="url(#isoSide)" stroke="#06b6d4" stroke-width="1.6" />
                       <polygon points="75,0 150,24 75,48 0,24" fill="url(#isoTop)" stroke="#22d3ee" stroke-width="1.2" />
-                      <!-- LEDs de estado -->
                       <circle cx="58" cy="24" r="2.5" fill="#10b981" />
                       <circle cx="68" cy="24" r="2.5" fill="#06b6d4" />
                       <circle cx="78" cy="24" r="2.5" fill="#f59e0b" />
-                      <!-- Etiqueta flotante -->
                       <rect x="-15" y="-12" width="180" height="38" rx="6" fill="rgba(2, 6, 23, 0.92)" stroke="#06b6d4" stroke-width="1.3" />
                       <text x="75" y="3" font-family="JetBrains Mono, monospace" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">GATEWAY Wi-Fi 6 [192.168.1.1]</text>
                       <text x="75" y="17" font-family="JetBrains Mono, monospace" font-size="8" fill="#22d3ee" text-anchor="middle">DHCP ACTIVO (.50 – .200)</text>
                     </g>
 
-                    <!-- Etiqueta Enlace Troncal Cat 6 -->
                     <rect x="85" y="136" width="118" height="17" rx="4" fill="#020617" stroke="#06b6d4" stroke-width="1" />
                     <text x="144" y="147" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="bold" fill="#67e8f9" text-anchor="middle">CAT 6 LAN-A-LAN</text>
 
-                    <!-- NODO 2: ROUTER SECUNDARIO MODO AP (Bloque 3D Izquierda) -->
                     <g transform="translate(36, 170)">
                       <polygon points="85,0 170,22 170,44 85,66 0,44 0,22" fill="url(#isoSide)" stroke="#f59e0b" stroke-width="1.4" />
                       <rect x="0" y="0" width="170" height="44" rx="7" fill="rgba(15, 23, 42, 0.95)" stroke="#f59e0b" stroke-width="1.4" />
                       <text x="85" y="16" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="bold" fill="#ffffff" text-anchor="middle">NODO AP [192.168.1.2]</text>
-                      <text x="85" y="31" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#fbbf24" text-anchor="middle">DHCP OFF &bull; SIN DOBLE NAT</text>
+                      <text x="85" y="31" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#fbbf24" text-anchor="middle">DHCP OFF • SIN DOBLE NAT</text>
                     </g>
 
-                    <!-- NODO 3: ESTACIONES 5 GHz (Bloque 3D Derecha) -->
                     <g transform="translate(294, 170)">
                       <rect x="0" y="0" width="170" height="44" rx="7" fill="rgba(15, 23, 42, 0.95)" stroke="#10b981" stroke-width="1.4" />
                       <text x="85" y="16" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="bold" fill="#ffffff" text-anchor="middle">ESTACIONES 5 GHz</text>
-                      <text x="85" y="31" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#34d399" text-anchor="middle">IP .50–.99 &bull; ALTA VELOCIDAD</text>
+                      <text x="85" y="31" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#34d399" text-anchor="middle">IP .50–.99 • ALTA VELOCIDAD</text>
                     </g>
 
-                    <!-- SUB-NODO A: CÁMARAS IP -->
                     <g transform="translate(14, 260)">
                       <rect x="0" y="0" width="108" height="42" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2" />
                       <text x="54" y="16" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="bold" fill="#fde68a" text-anchor="middle">CÁMARAS IP</text>
                       <text x="54" y="30" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#94a3b8" text-anchor="middle">.20–.29 (MAC)</text>
                     </g>
 
-                    <!-- SUB-NODO B: RED IoT 2.4 GHz -->
                     <g transform="translate(136, 260)">
                       <rect x="0" y="0" width="114" height="42" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2" />
                       <text x="57" y="16" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="bold" fill="#bae6fd" text-anchor="middle">RED IoT 2.4G</text>
                       <text x="57" y="30" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#94a3b8" text-anchor="middle">Aislamiento AP</text>
                     </g>
 
-                    <!-- Leyenda inferior derecha -->
                     <g transform="translate(274, 256)">
                       <rect x="0" y="0" width="192" height="48" rx="6" fill="rgba(2, 6, 23, 0.85)" stroke="#334155" stroke-width="1" />
                       <line x1="12" y1="16" x2="36" y2="16" stroke="#06b6d4" stroke-width="2.2" />
@@ -634,15 +622,14 @@
             </div>
           </article>
 
-          <!-- GRID PARA PROYECTO 2 (BAR GEOPARQUE CON MOCKUP 3D) Y PROYECTO 3 -->
+          <!-- GRID PROYECTOS 2 Y 3 -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <!-- PROYECTO 2: BAR GEOPARQUE (7 cols) -->
             <article class="lg:col-span-7 glass-card-3d rounded-2xl overflow-hidden border border-blue-500/25 group flex flex-col justify-between">
               <div>
                 <div class="bg-slate-900/95 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5">
                     <span class="px-2.5 py-0.5 rounded bg-electricBlue text-white font-mono text-xs font-extrabold">PRJ-02</span>
-                    <span class="font-mono text-xs text-blue-300 uppercase tracking-wider">Digitalización &amp; Web Corporativa</span>
+                    <span class="font-mono text-xs text-blue-300 uppercase tracking-wider">Digitalización & Web Corporativa</span>
                   </div>
                   <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
                     <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Google Sites</span>
@@ -652,12 +639,10 @@
                 </div>
 
                 <div class="p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                  <!-- Texto -->
                   <div class="sm:col-span-7 space-y-3.5">
                     <h3 class="text-xl font-bold text-white leading-snug">
                       Digitalización Integral y Carta QR con Alérgenos – Bar Geoparque
                     </h3>
-
                     <div class="space-y-2.5 text-sm leading-relaxed">
                       <p class="text-slate-300">
                         <strong class="font-mono text-xs uppercase text-techAmber">Reto:</strong> Dotar a un establecimiento de hostelería de presencia digital accesible desde móvil mediante QR, cumpliendo con la normativa de alérgenos y unificando precios con el sistema de cobro.
@@ -671,7 +656,6 @@
                     </div>
                   </div>
 
-                  <!-- Mockup 3D de Pantalla Móvil -->
                   <div class="sm:col-span-5 flex justify-center py-2">
                     <div class="phone-mockup-3d w-44 rounded-[26px] bg-slate-900 p-2.5 border-2 border-slate-700">
                       <div class="w-14 h-1.5 bg-slate-700 rounded-full mx-auto mb-2.5"></div>
@@ -681,12 +665,12 @@
                           <span class="w-2 h-2 rounded-full bg-neonEmerald"></span>
                         </div>
                         <div class="h-14 rounded-lg bg-gradient-to-r from-amber-500/20 to-cyan-500/20 border border-amber-500/30 p-2 flex flex-col justify-end">
-                          <span class="text-[10px] font-bold text-white leading-tight">Carta Digital &amp; Precios</span>
+                          <span class="text-[10px] font-bold text-white leading-tight">Carta Digital & Precios</span>
                           <span class="font-mono text-[8px] text-amber-300">Acceso QR Móvil</span>
                         </div>
                         <div class="space-y-1.5">
                           <div class="flex justify-between items-center bg-slate-800/80 px-2 py-1 rounded text-[9px]">
-                            <span class="text-slate-200">Tapas &amp; Raciones</span>
+                            <span class="text-slate-200">Tapas & Raciones</span>
                             <span class="font-mono text-cyan-300">TPV Sync</span>
                           </div>
                           <div class="flex justify-between items-center bg-slate-800/80 px-2 py-1 rounded text-[9px]">
@@ -711,13 +695,12 @@
               </div>
             </article>
 
-            <!-- PROYECTO 3: AUDITORÍA Y REACONDICIONAMIENTO HARDWARE (5 cols) -->
             <article class="lg:col-span-5 glass-card-3d rounded-2xl overflow-hidden border border-emerald-500/25 flex flex-col justify-between">
               <div>
                 <div class="bg-slate-900/95 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5">
                     <span class="px-2.5 py-0.5 rounded bg-neonEmerald text-obsidian font-mono text-xs font-extrabold">PRJ-03</span>
-                    <span class="font-mono text-xs text-emerald-300 uppercase tracking-wider">Soporte &amp; Hardware</span>
+                    <span class="font-mono text-xs text-emerald-300 uppercase tracking-wider">Soporte & Hardware</span>
                   </div>
                   <span class="font-mono text-[11px] text-slate-400">Nivel 1 / Nivel 2</span>
                 </div>
@@ -726,7 +709,6 @@
                   <h3 class="text-xl font-bold text-white leading-snug">
                     Auditoría, Reacondicionamiento Hardware y Estandarización de Equipos
                   </h3>
-
                   <div class="space-y-3 text-sm leading-relaxed">
                     <p class="text-slate-300">
                       <strong class="font-mono text-xs uppercase text-techAmber">Reto:</strong> Recuperar estaciones de trabajo y portátiles con cuellos de botella en almacenamiento mecánico y memoria para puestos administrativos y remotos.
@@ -735,14 +717,14 @@
                       <strong class="font-mono text-xs uppercase text-cyan-400">Solución:</strong> Diagnóstico técnico de placa y componentes, ampliación de memoria RAM, migración a unidades SSD, despliegue limpio de SO optimizados (Windows / Linux ligero) y bastionado básico.
                     </p>
                     <p class="text-slate-200">
-                      <strong class="font-mono text-xs uppercase text-neonEmerald">Resultado:</strong> Arranque en &lt; 15 segundos, prolongación del ciclo de vida del hardware y operatividad inmediata.
+                      <strong class="font-mono text-xs uppercase text-neonEmerald">Resultado:</strong> Arranque en < 15 segundos, prolongación del ciclo de vida del hardware y operatividad inmediata.
                     </p>
                   </div>
                 </div>
               </div>
 
               <div class="px-6 sm:px-7 py-4 bg-slate-900/70 border-t border-slate-800 flex items-center justify-between font-mono text-xs">
-                <span class="text-slate-400">SSD &bull; RAM &bull; OS Tuning</span>
+                <span class="text-slate-400">SSD • RAM • OS Tuning</span>
                 <span class="text-neonEmerald font-semibold">Ciclo de Vida IT</span>
               </div>
             </article>
@@ -757,26 +739,22 @@
     <section id="credenciales" class="py-16 sm:py-24 border-b border-slate-800/80 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-12">
-          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">03 // Validación Técnica &amp; Recorrido</span>
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">03 // Validación Técnica & Recorrido</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Certificación Verificable y Trayectoria</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <!-- Columna Izquierda: Credencial Holográfica 3D de Google + Formación (7 cols) -->
           <div class="lg:col-span-7 space-y-6">
-            <!-- TARJETA HOLOGRÁFICA METÁLICA 3D -->
             <div class="holo-credential tilt-card rounded-2xl p-6 sm:p-8">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div class="flex items-center gap-2.5">
-                  <span class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 font-mono text-[11px] font-bold tracking-wider">
-                    CREDENCIAL OFICIAL VERIFICADA
-                  </span>
-                </div>
+                <span class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 font-mono text-[11px] font-bold tracking-wider">
+                  CREDENCIAL OFICIAL VERIFICADA
+                </span>
                 <span class="font-mono text-xs text-slate-300">7 Diciembre 2026</span>
               </div>
 
               <div class="space-y-2">
-                <p class="font-mono text-xs uppercase tracking-widest text-blue-300">Google &bull; Coursera</p>
+                <p class="font-mono text-xs uppercase tracking-widest text-blue-300">Google • Coursera</p>
                 <h3 class="text-xl sm:text-2xl font-extrabold text-white leading-tight">
                   System Administration and IT Infrastructure Services
                 </h3>
@@ -799,35 +777,30 @@
               </div>
             </div>
 
-            <!-- Formación Complementaria en Tarjetas Oscuras -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="glass-card-3d rounded-xl p-4 border border-slate-800">
                 <span class="font-mono text-[10px] uppercase text-cyan-400 font-bold">Certificación Profesional</span>
                 <h4 class="text-sm font-bold text-white mt-1">Soporte de TI de Google</h4>
                 <p class="text-xs text-slate-400 mt-1">Redes, sistemas operativos, seguridad y atención técnica integral.</p>
               </div>
-
               <div class="glass-card-3d rounded-xl p-4 border border-slate-800">
-                <span class="font-mono text-[10px] uppercase text-blue-400 font-bold">600 Horas &bull; IFCT0209</span>
+                <span class="font-mono text-[10px] uppercase text-blue-400 font-bold">600 Horas • IFCT0209</span>
                 <h4 class="text-sm font-bold text-white mt-1">Sistemas Microinformáticos</h4>
                 <p class="text-xs text-slate-400 mt-1">Montaje, reparación, redes locales y administración de equipos.</p>
               </div>
-
               <div class="glass-card-3d rounded-xl p-4 border border-slate-800">
-                <span class="font-mono text-[10px] uppercase text-emerald-400 font-bold">CFGM &amp; ADGD0308</span>
+                <span class="font-mono text-[10px] uppercase text-emerald-400 font-bold">CFGM & ADGD0308</span>
                 <h4 class="text-sm font-bold text-white mt-1">Técnico en Gestión Administrativa</h4>
-                <p class="text-xs text-slate-400 mt-1">IES Los Ángeles &amp; Acreditación de Competencias Niveles 2 y 3.</p>
+                <p class="text-xs text-slate-400 mt-1">IES Los Ángeles & Acreditación de Competencias Niveles 2 y 3.</p>
               </div>
-
               <div class="glass-card-3d rounded-xl p-4 border border-slate-800">
                 <span class="font-mono text-[10px] uppercase text-amber-400 font-bold">Competencia Digital</span>
-                <h4 class="text-sm font-bold text-white mt-1">Excel Avanzado &amp; PRL (60h)</h4>
+                <h4 class="text-sm font-bold text-white mt-1">Excel Avanzado & PRL (60h)</h4>
                 <p class="text-xs text-slate-400 mt-1">Análisis de datos, gestión documental y prevención de riesgos.</p>
               </div>
             </div>
           </div>
 
-          <!-- Columna Derecha: Línea Temporal de Experiencia (5 cols) -->
           <div class="lg:col-span-5 glass-card-3d rounded-2xl p-6 sm:p-7">
             <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400 border-b border-slate-800 pb-3 mb-6">
               Trayectoria Profesional (+20 Años)
@@ -836,9 +809,9 @@
             <div class="relative pl-6 border-l-2 border-slate-700 space-y-7">
               <div class="relative">
                 <span class="w-3.5 h-3.5 rounded-full bg-cyberCyan ring-4 ring-slate-900 shadow-[0_0_12px_#06b6d4] absolute -left-[32px] top-1"></span>
-                <span class="font-mono text-[11px] uppercase text-cyan-400 font-semibold">Telecomunicaciones &amp; IT</span>
-                <h4 class="text-base font-bold text-white mt-0.5">Técnico de Soporte IT &amp; Gerencia</h4>
-                <p class="text-xs font-medium text-slate-400 mb-2">Punto Mas Centros &bull; Sector Telecomunicaciones</p>
+                <span class="font-mono text-[11px] uppercase text-cyan-400 font-semibold">Telecomunicaciones & IT</span>
+                <h4 class="text-base font-bold text-white mt-0.5">Técnico de Soporte IT & Gerencia</h4>
+                <p class="text-xs font-medium text-slate-400 mb-2">Punto Mas Centros • Sector Telecomunicaciones</p>
                 <p class="text-sm text-slate-300 leading-relaxed">
                   Resolución de incidencias técnicas, configuración de conectividad para empresas y particulares, consultoría multi-operador B2B/B2C y gestión operativa.
                 </p>
@@ -846,8 +819,8 @@
 
               <div class="relative">
                 <span class="w-3.5 h-3.5 rounded-full bg-electricBlue ring-4 ring-slate-900 shadow-[0_0_12px_#3b82f6] absolute -left-[32px] top-1"></span>
-                <span class="font-mono text-[11px] uppercase text-blue-400 font-semibold">Microinformática &amp; Redes</span>
-                <h4 class="text-base font-bold text-white mt-0.5">Franquiciado &amp; Soporte Informático</h4>
+                <span class="font-mono text-[11px] uppercase text-blue-400 font-semibold">Microinformática & Redes</span>
+                <h4 class="text-base font-bold text-white mt-0.5">Franquiciado & Soporte Informático</h4>
                 <p class="text-xs font-medium text-slate-400 mb-2">BEEP Informática</p>
                 <p class="text-sm text-slate-300 leading-relaxed">
                   Diagnóstico y reparación de hardware, despliegue de redes locales, instalación de sistemas operativos y soporte técnico presencial y remoto.
@@ -856,8 +829,8 @@
 
               <div class="relative">
                 <span class="w-3.5 h-3.5 rounded-full bg-neonEmerald ring-4 ring-slate-900 shadow-[0_0_12px_#10b981] absolute -left-[32px] top-1"></span>
-                <span class="font-mono text-[11px] uppercase text-emerald-400 font-semibold">Consultoría &amp; Despliegues</span>
-                <h4 class="text-base font-bold text-white mt-0.5">Infraestructura LAN &amp; Digitalización</h4>
+                <span class="font-mono text-[11px] uppercase text-emerald-400 font-semibold">Consultoría & Despliegues</span>
+                <h4 class="text-base font-bold text-white mt-0.5">Infraestructura LAN & Digitalización</h4>
                 <p class="text-xs font-medium text-slate-400 mb-2">Proyectos Independientes</p>
                 <p class="text-sm text-slate-300 leading-relaxed">
                   Segmentación de redes Wi-Fi 6, videovigilancia IP, implantación de TPV y desarrollo de sitios web corporativos en Google Sites.
@@ -880,25 +853,23 @@
             <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Aptitudes Técnicas y Operativas</h2>
           </div>
 
-          <!-- Filtros Interactivos -->
           <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar aptitudes">
             <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all">
               Todas (13)
             </button>
             <button type="button" data-filter="redes" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 transition-all">
-              Redes &amp; Infraestructura
+              Redes & Infraestructura
             </button>
             <button type="button" data-filter="sistemas" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 transition-all">
-              Sistemas &amp; Soporte
+              Sistemas & Soporte
             </button>
             <button type="button" data-filter="admin" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 transition-all">
-              Administración &amp; Cloud
+              Administración & Cloud
             </button>
           </div>
         </div>
 
         <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          <!-- Redes -->
           <div data-category="redes" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
             <span class="font-semibold text-sm text-white">Infraestructura de TI</span>
             <span class="w-2.5 h-2.5 rounded-full bg-cyberCyan shadow-[0_0_8px_#06b6d4]"></span>
@@ -908,15 +879,13 @@
             <span class="w-2.5 h-2.5 rounded-full bg-cyberCyan shadow-[0_0_8px_#06b6d4]"></span>
           </div>
           <div data-category="redes" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">DHCP / DNS &amp; Segmentación</span>
+            <span class="font-semibold text-sm text-white">DHCP / DNS & Segmentación</span>
             <span class="w-2.5 h-2.5 rounded-full bg-cyberCyan shadow-[0_0_8px_#06b6d4]"></span>
           </div>
           <div data-category="redes" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
             <span class="font-semibold text-sm text-white">Redes LAN / Wi-Fi 6</span>
             <span class="w-2.5 h-2.5 rounded-full bg-cyberCyan shadow-[0_0_8px_#06b6d4]"></span>
           </div>
-
-          <!-- Sistemas & Soporte -->
           <div data-category="sistemas" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
             <span class="font-semibold text-sm text-white">Administración de Sistemas</span>
             <span class="w-2.5 h-2.5 rounded-full bg-electricBlue shadow-[0_0_8px_#3b82f6]"></span>
@@ -926,25 +895,23 @@
             <span class="w-2.5 h-2.5 rounded-full bg-electricBlue shadow-[0_0_8px_#3b82f6]"></span>
           </div>
           <div data-category="sistemas" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">Windows &amp; Linux</span>
+            <span class="font-semibold text-sm text-white">Windows & Linux</span>
             <span class="w-2.5 h-2.5 rounded-full bg-electricBlue shadow-[0_0_8px_#3b82f6]"></span>
           </div>
           <div data-category="sistemas" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">Virtualización &amp; Hardware</span>
+            <span class="font-semibold text-sm text-white">Virtualización & Hardware</span>
             <span class="w-2.5 h-2.5 rounded-full bg-electricBlue shadow-[0_0_8px_#3b82f6]"></span>
           </div>
           <div data-category="sistemas" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">Copias de Seguridad &amp; DR</span>
+            <span class="font-semibold text-sm text-white">Copias de Seguridad & DR</span>
             <span class="w-2.5 h-2.5 rounded-full bg-electricBlue shadow-[0_0_8px_#3b82f6]"></span>
           </div>
-
-          <!-- Administración & Cloud -->
           <div data-category="admin" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
             <span class="font-semibold text-sm text-white">Transformación Digital</span>
             <span class="w-2.5 h-2.5 rounded-full bg-neonEmerald shadow-[0_0_8px_#10b981]"></span>
           </div>
           <div data-category="admin" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">Google Sites &amp; Workspace</span>
+            <span class="font-semibold text-sm text-white">Google Sites & Workspace</span>
             <span class="w-2.5 h-2.5 rounded-full bg-neonEmerald shadow-[0_0_8px_#10b981]"></span>
           </div>
           <div data-category="admin" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
@@ -952,7 +919,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-neonEmerald shadow-[0_0_8px_#10b981]"></span>
           </div>
           <div data-category="admin" class="glass-card-3d rounded-xl p-4 flex items-center justify-between">
-            <span class="font-semibold text-sm text-white">Documentación Técnica &amp; TPV</span>
+            <span class="font-semibold text-sm text-white">Documentación Técnica & TPV</span>
             <span class="w-2.5 h-2.5 rounded-full bg-neonEmerald shadow-[0_0_8px_#10b981]"></span>
           </div>
         </div>
@@ -960,360 +927,123 @@
     </section>
 
     <!-- ==========================================
-       SECCIÓN 04.5: CASOS PRÁCTICOS / RUNBOOKS IT
-       ========================================== -->
-  <section id="casos-practicos" class="py-16 relative z-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8">
-        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400" data-i18n="cases_tag">04.5 // RESOLUCIÓN DE INCIDENCIAS</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1" data-i18n="cases_title">Casos Prácticos & Runbooks Técnicos</h2>
-        <p class="text-sm text-slate-400 mt-1" data-i18n="cases_sub">Metodología real aplicada: diagnóstico de causa raíz, despliegue de infraestructura y verificación operativa.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Caso 1 -->
-        <article class="glass-card-3d rounded-2xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-300 font-mono text-[11px] font-bold">REDES & WI-FI 6</span>
-              <span class="font-mono text-[11px] text-neonEmerald">RESUELTO</span>
-            </div>
-            <h3 class="text-base font-bold text-white mb-2">Segmentación Dual-Router y Cobertura IoT</h3>
-            <p class="text-xs text-slate-400 leading-relaxed mb-3">
-              <strong class="text-slate-200">Problema:</strong> Zonas sin cobertura inalámbrica exterior e interferencias entre dispositivos IoT y red principal.
-            </p>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              <strong class="text-cyan-300">Solución:</strong> Desactivación de radio en router primario Wi-Fi 6 (ZTE H3640), enlace troncal cableado hacia router puente en banda 2.4 GHz dedicada y asignación DHCP estática.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-800/80 font-mono text-[11px] text-slate-400">
-            Stack: TCP/IP • DHCP • Wi-Fi 6 • Bridge LAN
-          </div>
-        </article>
-
-        <!-- Caso 2 -->
-        <article class="glass-card-3d rounded-2xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-blue-300 font-mono text-[11px] font-bold">SOPORTE TPV & SISTEMAS</span>
-              <span class="font-mono text-[11px] text-neonEmerald">RESUELTO</span>
-            </div>
-            <h3 class="text-base font-bold text-white mb-2">Despliegue Integral TPV y Carta Digital</h3>
-            <p class="text-xs text-slate-400 leading-relaxed mb-3">
-              <strong class="text-slate-200">Problema:</strong> Necesidad de digitalizar punto de venta en hostelería con control de precios, impresoras térmicas y carta QR.
-            </p>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              <strong class="text-cyan-300">Solución:</strong> Configuración de terminal TPV, red local aislada, catálogo de artículos con normativa de alérgenos y publicación web corporativa en Google Sites.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-800/80 font-mono text-[11px] text-slate-400">
-            Stack: Hardware TPV • Red Local • Web & QR
-          </div>
-        </article>
-
-        <!-- Caso 3 -->
-        <article class="glass-card-3d rounded-2xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-bold">ADMINISTRACIÓN & TI</span>
-              <span class="font-mono text-[11px] text-neonEmerald">RESUELTO</span>
-            </div>
-            <h3 class="text-base font-bold text-white mb-2">Optimización de Equipos Legacy y Flujo Documental</h3>
-            <p class="text-xs text-slate-400 leading-relaxed mb-3">
-              <strong class="text-slate-200">Problema:</strong> Estaciones de trabajo con bajos recursos y archivos administrativos desestructurados sin trazabilidad.
-            </p>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              <strong class="text-cyan-300">Solución:</strong> Migración a SSD, despliegue de sistemas ligeros optimizados, automatización por lotes con PowerShell/PowerRename y archivo digital indexado.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-800/80 font-mono text-[11px] text-slate-400">
-            Stack: Windows/WSL2 • PowerShell • Excel Avanzado
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       SECCIÓN 04.6: TERMINAL INTERACTIVA DE DIAGNÓSTICO IT
-       ========================================== -->
-  <section id="terminal-cli" class="py-12 relative z-10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-6">
-        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400" data-i18n="cli_tag">04.6 // DIAGNÓSTICO POR CONSOLA</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1" data-i18n="cli_title">Terminal Interactiva IT Service Desk</h2>
-        <p class="text-sm text-slate-400 mt-1" data-i18n="cli_sub">Pulsa los comandos rápidos o escribe en la consola para consultar mi perfil técnico en formato CLI.</p>
-      </div>
-
-      <div class="rounded-2xl bg-slate-950/95 border border-cyan-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden font-mono text-xs sm:text-sm">
-        <div class="bg-slate-900 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-            <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
-            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-            <span class="ml-2 text-[11px] text-slate-400">manuel@service-desk: ~ (bash / powershell)</span>
-          </div>
-          <span class="text-[11px] text-neonEmerald">SESSION: ACTIVE</span>
+         SECCIÓN 04.5: CASOS PRÁCTICOS / RUNBOOKS IT
+         ========================================== -->
+    <section id="casos-practicos" class="py-16 border-b border-slate-800/80 relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">04.5 // RESOLUCIÓN DE INCIDENCIAS</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Casos Prácticos & Runbooks Técnicos</h2>
+          <p class="text-sm text-slate-400 mt-1">Metodología real aplicada: diagnóstico de causa raíz, despliegue de infraestructura y verificación operativa.</p>
         </div>
 
-        <div class="bg-slate-900/50 px-4 py-2 border-b border-slate-800/80 flex flex-wrap items-center gap-1.5 text-[11px]">
-          <span class="text-slate-500 mr-1">Comandos:</span>
-          <button type="button" data-cmd="help" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">help</button>
-          <button type="button" data-cmd="whoami" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">whoami</button>
-          <button type="button" data-cmd="ipconfig" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">ipconfig</button>
-          <button type="button" data-cmd="certs" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">certs</button>
-          <button type="button" data-cmd="ping" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">ping</button>
-          <button type="button" data-cmd="clear" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-950/60 text-slate-400 hover:text-rose-300 border border-slate-700 transition-colors">clear</button>
-        </div>
-
-        <div id="cli-output" class="p-4 h-60 overflow-y-auto space-y-2.5 text-slate-300 leading-relaxed">
-          <div class="text-cyan-400">Manuel Vargas OS [Versión 2026.12 — IT Support & SysAdmin CLI]</div>
-          <div class="text-slate-400">Escribe <span class="text-amber-300">help</span> o pulsa un botón superior para comenzar.</div>
-        </div>
-
-        <form id="cli-form" class="px-4 py-3 bg-slate-900/80 border-t border-slate-800 flex items-center gap-2">
-          <span class="text-neonEmerald font-bold shrink-0">manuel@it-desk:~$</span>
-          <input type="text" id="cli-input" autocomplete="off" spellcheck="false" placeholder="Escribe un comando (ej. help, ipconfig, certs)..." class="w-full bg-transparent text-white placeholder-slate-600 focus:outline-none" />
-          <button type="submit" class="px-3 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition-colors">Ejecutar</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    (function () {
-      // 1. TERMINAL INTERACTIVA CLI
-      const cliForm = document.getElementById('cli-form');
-      const cliInput = document.getElementById('cli-input');
-      const cliOutput = document.getElementById('cli-output');
-      const quickBtns = document.querySelectorAll('.cli-quick-btn');
-
-      const commands = {
-        help: `<span class="text-cyan-300 font-bold">Comandos disponibles:</span><br>
-               • <span class="text-amber-300">whoami</span>   — Perfil profesional, ubicación y disponibilidad<br>
-               • <span class="text-amber-300">ipconfig</span> — Arquitectura de red, Wi-Fi 6, VLAN y protocolos<br>
-               • <span class="text-amber-300">certs</span>    — Certificaciones oficiales y acreditaciones<br>
-               • <span class="text-amber-300">ping</span>     — Test de latencia de respuesta y canales de contacto<br>
-               • <span class="text-amber-300">clear</span>    — Limpiar pantalla de consola`,
-        whoami: `<span class="text-neonEmerald">USER:</span> Manuel Vargas Pattison (Granada, España)<br>
-                 <span class="text-neonEmerald">ROLE:</span> Soporte Técnico IT (Helpdesk N1/N2) • SysAdmin Junior • Gestión Administrativa<br>
-                 <span class="text-neonEmerald">EXP:</span> +20 años en telecomunicaciones, microinformática, TPV y administración<br>
-                 <span class="text-neonEmerald">MODE:</span> 100% Remoto / Híbrido • Incorporación Inmediata`,
-        ipconfig: `<span class="text-cyan-300">Adaptador Ethernet / Wi-Fi 6 Dual-Router Bridge:</span><br>
-                     Topología ........: Segmentación LAN / IoT / Videovigilancia IP<br>
-                     Servicios ........: DHCP, DNS, NAT, Port Forwarding, Active Directory / LDAP<br>
-                     Sistemas .........: Windows 10/11, Windows Server, Linux (Ubuntu / WSL 2), PowerShell`,
-        certs: `<span class="text-amber-300">[OK]</span> Google IT Support & System Administration (ID: EKH6L1D809VR)<br>
-                <span class="text-amber-300">[OK]</span> Certificado Sistemas Microinformáticos IFCT0209 (600h)<br>
-                <span class="text-amber-300">[OK]</span> Certificado de Profesionalidad Gestión Administrativa (ADGD0308)<br>
-                <span class="text-amber-300">[OK]</span> Inglés Nivel B1 Certificado • Excel Avanzado • PRL (60h)`,
-        ping: `Haciendo ping a <span class="text-cyan-300">bymanuvp@gmail.com</span> [WhatsApp: +34 622 33 97 93]:<br>
-               Respuesta desde Service-Desk: tiempo=<24h SLA=Garantizado Estado=<span class="text-neonEmerald">ONLINE</span>`
-      };
-
-      function runCommand(rawCmd) {
-        const cmd = rawCmd.trim().toLowerCase();
-        if (!cmd) return;
-        if (cmd === 'clear') { cliOutput.innerHTML = ''; return; }
-
-        const promptLine = document.createElement('div');
-        promptLine.innerHTML = `<span class="text-neonEmerald font-bold">manuel@it-desk:~$</span> <span class="text-white">${cmd.replace(/</g, '<')}</span>`;
-        cliOutput.appendChild(promptLine);
-
-        const responseLine = document.createElement('div');
-        responseLine.className = 'pl-2 border-l-2 border-cyan-500/40 text-slate-300';
-        responseLine.innerHTML = commands[cmd] || `Comando no reconocido: <span class="text-rose-400">${cmd.replace(/</g, '<')}</span>. Escribe <span class="text-amber-300">help</span>.`;
-        cliOutput.appendChild(responseLine);
-        cliOutput.scrollTop = cliOutput.scrollHeight;
-      }
-
-      if (cliForm) {
-        cliForm.addEventListener('submit', (e) => { e.preventDefault(); runCommand(cliInput.value); cliInput.value = ''; });
-      }
-      quickBtns.forEach((btn) => btn.addEventListener('click', () => runCommand(btn.getAttribute('data-cmd'))));
-
-      // 2. GENERADOR DE CV EN PDF LIMPIO (IMPRIMIBLE / DESCARGABLE CON manu.jpg)
-      const cvBtn = document.getElementById('download-cv-pdf-btn');
-      if (cvBtn) {
-        cvBtn.addEventListener('click', () => {
-          const cvWin = window.open('', '_blank', 'width=850,height=950');
-          cvWin.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>CV - Manuel Vargas Pattison</title>
-            <style>
-              body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; max-width: 780px; margin: 28px auto; padding: 0 24px; line-height: 1.45; font-size: 13px; }
-              .header { display: flex; align-items: center; gap: 20px; border-bottom: 2px solid #0284c7; padding-bottom: 16px; margin-bottom: 18px; }
-              .header img { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; border: 2px solid #0284c7; }
-              h1 { margin: 0; font-size: 22px; color: #0f172a; }
-              .role { color: #0284c7; font-weight: 700; font-size: 14px; margin: 3px 0; }
-              .meta { font-size: 12px; color: #475569; }
-              h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: #0284c7; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-top: 18px; margin-bottom: 8px; }
-              ul { margin: 4px 0 10px 18px; padding: 0; }
-              li { margin-bottom: 4px; }
-              .job-title { font-weight: 700; color: #0f172a; }
-              .job-date { float: right; color: #64748b; font-size: 12px; }
-              @media print { body { margin: 0; } }
-            </style></head><body>
-            <div class="header">
-              <img src="https://bymanuvp.github.io/portfolio/manu.jpg" alt="Manuel Vargas Pattison" />
-              <div>
-                <h1>Manuel Vargas Pattison</h1>
-                <div class="role">Soporte Técnico IT (Helpdesk N1/N2) • Administración de Sistemas • Gestión Administrativa</div>
-                <div class="meta">Granada, España (100% Remoto / Híbrido) • Tel/WhatsApp: +34 622 33 97 93 • bymanuvp@gmail.com</div>
-                <div class="meta">LinkedIn: linkedin.com/in/manuel-vp • Portfolio: bymanuvp.github.io/portfolio</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="glass-card-3d rounded-2xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-300 font-mono text-[11px] font-bold">REDES & WI-FI 6</span>
+                <span class="font-mono text-[11px] text-neonEmerald">RESUELTO</span>
               </div>
+              <h3 class="text-base font-bold text-white mb-2">Segmentación Dual-Router y Cobertura IoT</h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-3">
+                <strong class="text-slate-200">Problema:</strong> Zonas sin cobertura inalámbrica exterior e interferencias entre dispositivos IoT y red principal.
+              </p>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                <strong class="text-cyan-300">Solución:</strong> Desactivación de radio en router primario Wi-Fi 6 (ZTE H3640), enlace troncal cableado hacia router puente en banda 2.4 GHz dedicada y asignación DHCP estática.
+              </p>
             </div>
-            <h2>Perfil Profesional</h2>
-            <p>Especialista técnico y administrativo con más de 20 años de trayectoria en telecomunicaciones, soporte microinformático, redes locales y atención al cliente. Perfil híbrido capaz de resolver incidencias de Helpdesk N1/N2, administrar entornos Windows/Linux y gestionar procesos documentales y ERP/TPV con rigor.</p>
-            <h2>Competencias Técnicas & Administrativas</h2>
-            <ul>
-              <li><strong>Sistemas & Soporte IT:</strong> Windows 10/11, Windows Server, Linux (Ubuntu / WSL 2), PowerShell, Active Directory / LDAP, virtualización, diagnóstico de hardware y recuperación de equipos.</li>
-              <li><strong>Redes & Conectividad:</strong> Configuración de routers Wi-Fi 6, segmentación LAN/IoT, TCP/IP, DHCP, DNS, NAT, videovigilancia IP y despliegue de terminales TPV.</li>
-              <li><strong>Gestión & Ofimática:</strong> Excel avanzado, facturación, gestión documental, atención multicanal, CRM/ERP y herramientas colaborativas en la nube.</li>
-            </ul>
-            <h2>Experiencia Relevante</h2>
-            <div><span class="job-title">Técnico de Soporte IT, Redes y Servicios Digitales (Freelance)</span> <span class="job-date">2020 – Actualidad</span></div>
-            <ul>
-              <li>Instalación y mantenimiento de redes domésticas/pymes, configuración de sistemas TPV, diseño web corporativo y soporte microinformático integral.</li>
-            </ul>
-            <div><span class="job-title">Administrador y Responsable Técnico — Masphone Centros de Telefonía, S.L. (Punto Mas)</span> <span class="job-date">2019 – 2020</span></div>
-            <ul>
-              <li>Dirección operativa, soporte técnico de terminales y redes, distribución de operadores (MásOrange, Yoigo, Digi, Pepephone, Lowi, O2) y gestión administrativa.</li>
-            </ul>
-            <div><span class="job-title">Especialista en Telecomunicaciones, Microinformática y Franquicia Beep</span> <span class="job-date">Trayectoria previa (+15 años)</span></div>
-            <ul>
-              <li>Venta consultiva, montaje y reparación de equipos informáticos, configuración de switches/redes y soporte postventa.</li>
-            </ul>
-            <h2>Certificaciones y Formación</h2>
-            <ul>
-              <li><strong>Google IT Support & System Administration Professional Certificate</strong> — Coursera (ID: EKH6L1D809VR, 2026)</li>
-              <li><strong>Sistemas Microinformáticos (IFCT0209 — 600h)</strong> & <strong>Excel Avanzado</strong> — Euroinnova (2026)</li>
-              <li><strong>Certificado de Profesionalidad en Gestión Administrativa (ADGD0308)</strong> & <strong>CFGM Gestión Administrativa</strong> (Virtual, en curso)</li>
-              <li><strong>Idiomas:</strong> Español (Nativo) • Inglés (Nivel B1 Certificado) • Prevención de Riesgos Laborales (60h)</li>
-            </ul>
-            <script>window.onload = function() { window.print(); };<\/script>
-          </body></html>`);
-          cvWin.document.close();
-        });
-      }
+            <div class="mt-4 pt-3 border-t border-slate-800/80 font-mono text-[11px] text-slate-400">
+              Stack: TCP/IP • DHCP • Wi-Fi 6 • Bridge LAN
+            </div>
+          </article>
 
-// 3. MOTOR BILINGÜE INTEGRAL ES / EN (TRADUCE TODA LA WEB AL INSTANTE)
-      const langBtn = document.getElementById('lang-toggle-btn');
-      let currentLang = 'es';
+          <article class="glass-card-3d rounded-2xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-blue-300 font-mono text-[11px] font-bold">SOPORTE TPV & SISTEMAS</span>
+                <span class="font-mono text-[11px] text-neonEmerald">RESUELTO</span>
+              </div>
+              <h3 class="text-base font-bold text-white mb-2">Despliegue Integral TPV y Carta Digital</h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-3">
+                <strong class="text-slate-200">Problema:</strong> Necesidad de digitalizar punto de venta en hostelería con control de precios, impresoras térmicas y carta QR.
+              </p>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                <strong class="text-cyan-300">Solución:</strong> Configuración de terminal TPV, red local aislada, catálogo de artículos con normativa de alérgenos y publicación web corporativa en Google Sites.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 font-mono text-[11px] text-slate-400">
+              Stack: Hardware TPV • Red Local • Web & QR
+            </div>
+          </article>
 
-      const translations = [
-        // Barra de navegación y botones
-        ['Pilares IT', 'IT Pillars'],
-        ['Proyectos 3D', '3D Projects'],
-        ['Certificaciones', 'Certifications'],
-        ['Stack & Aptitudes', 'Stack & Skills'],
-        ['Contactar', 'Contact'],
-        ['CV PDF', 'PDF Resume'],
+          <article class="glass-card-3d rounded-2xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-bold">ADMINISTRACIÓN & TI</span>
+                <span class="font-mono text-[11px] text-neonEmerald">RESUELTO</span>
+              </div>
+              <h3 class="text-base font-bold text-white mb-2">Optimización de Equipos Legacy y Flujo Documental</h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-3">
+                <strong class="text-slate-200">Problema:</strong> Estaciones de trabajo con bajos recursos y archivos administrativos desestructurados sin trazabilidad.
+              </p>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                <strong class="text-cyan-300">Solución:</strong> Migración a SSD, despliegue de sistemas ligeros optimizados, automatización por lotes con PowerShell/PowerRename y archivo digital indexado.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 font-mono text-[11px] text-slate-400">
+              Stack: Windows/WSL2 • PowerShell • Excel Avanzado
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        // Hero / Portada
-        ['Disponible para incorporación inmediata', 'Available for immediate start'],
-        ['Soporte Técnico IT', 'IT Technical Support'],
-        ['Infraestructura de Redes', 'Network Infrastructure'],
-        ['y Gestión Administrativa', 'and Administrative Management'],
-        ['Especialista híbrido con más de 20 años de experiencia en telecomunicaciones, microinformática, resolución de incidencias N1/N2 y administración empresarial.', 'Hybrid specialist with over 20 years of experience in telecommunications, microcomputing, N1/N2 incident resolution, and business administration.'],
-        ['Explorar Proyectos 3D', 'Explore 3D Projects'],
-        ['Contactar Ahora', 'Contact Now'],
+    <!-- ==========================================
+         SECCIÓN 04.6: TERMINAL INTERACTIVA DE DIAGNÓSTICO IT
+         ========================================== -->
+    <section id="terminal-cli" class="py-16 border-b border-slate-800/80 relative z-10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-6">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">04.6 // DIAGNÓSTICO POR CONSOLA</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Terminal Interactiva IT Service Desk</h2>
+          <p class="text-sm text-slate-400 mt-1">Pulsa los comandos rápidos o escribe en la consola para consultar mi perfil técnico en formato CLI.</p>
+        </div>
 
-        // Secciones principales
-        ['01 // ESPECIALIZACIÓN', '01 // SPECIALIZATION'],
-        ['Pilares de Competencia Técnica', 'Core Technical Competencies'],
-        ['02 // INFRAESTRUCTURA INTERACTIVA', '02 // INTERACTIVE INFRASTRUCTURE'],
-        ['Arquitectura & Proyectos Desplegados', 'Deployed Architecture & Projects'],
-        ['03 // CREDENCIALES OFICIALES', '03 // OFFICIAL CREDENTIALS'],
-        ['Certificaciones y Formación Acreditada', 'Certifications & Accredited Training'],
-        ['04 // HERRAMIENTAS & TECNOLOGÍAS', '04 // TOOLS & TECHNOLOGIES'],
-        ['Stack Tecnológico y Aptitudes Clave', 'Tech Stack & Key Skills'],
+        <div class="rounded-2xl bg-slate-950/95 border border-cyan-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden font-mono text-xs sm:text-sm notranslate">
+          <div class="bg-slate-900 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+              <span class="ml-2 text-[11px] text-slate-400">manuel@service-desk: ~ (bash / powershell)</span>
+            </div>
+            <span class="text-[11px] text-neonEmerald">SESSION: ACTIVE</span>
+          </div>
 
-        // Casos Prácticos (Runbooks)
-        ['04.5 // RESOLUCIÓN DE INCIDENCIAS', '04.5 // INCIDENT RESOLUTION'],
-        ['Casos Prácticos & Runbooks Técnicos', 'Case Studies & Technical Runbooks'],
-        ['Metodología real aplicada: diagnóstico de causa raíz, despliegue de infraestructura y verificación operativa.', 'Real-world methodology: root-cause diagnostics, infrastructure deployment, and operational verification.'],
-        ['REDES & WI-FI 6', 'NETWORKS & WI-FI 6'],
-        ['RESUELTO', 'RESOLVED'],
-        ['Segmentación Dual-Router y Cobertura IoT', 'Dual-Router Segmentation & IoT Coverage'],
-        ['SOPORTE TPV & SISTEMAS', 'POS & SYSTEMS SUPPORT'],
-        ['Despliegue Integral TPV y Carta Digital', 'End-to-End POS & Digital Menu Deployment'],
-        ['ADMINISTRACIÓN & TI', 'ADMINISTRATION & IT'],
-        ['Optimización de Equipos Legacy y Flujo Documental', 'Legacy Hardware Optimization & Document Workflow'],
+          <div class="bg-slate-900/50 px-4 py-2 border-b border-slate-800/80 flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span class="text-slate-500 mr-1">Comandos:</span>
+            <button type="button" data-cmd="help" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">help</button>
+            <button type="button" data-cmd="whoami" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">whoami</button>
+            <button type="button" data-cmd="ipconfig" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">ipconfig</button>
+            <button type="button" data-cmd="certs" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">certs</button>
+            <button type="button" data-cmd="ping" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-950 text-cyan-300 border border-slate-700 transition-colors">ping</button>
+            <button type="button" data-cmd="clear" class="cli-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-950/60 text-slate-400 hover:text-rose-300 border border-slate-700 transition-colors">clear</button>
+          </div>
 
-        // Terminal CLI
-        ['04.6 // DIAGNÓSTICO POR CONSOLA', '04.6 // CLI DIAGNOSTICS'],
-        ['Terminal Interactiva IT Service Desk', 'Interactive IT Service Desk Terminal'],
-        ['Pulsa los comandos rápidos o escribe en la consola para consultar mi perfil técnico en formato CLI.', 'Click quick commands or type in the console to inspect my technical profile via CLI.'],
-        ['Comandos:', 'Commands:'],
-        ['Ejecutar', 'Run'],
+          <div id="cli-output" class="p-4 h-60 overflow-y-auto space-y-2.5 text-slate-300 leading-relaxed">
+            <div class="text-cyan-400">Manuel Vargas OS [Versión 2026.12 — IT Support & SysAdmin CLI]</div>
+            <div class="text-slate-400">Escribe <span class="text-amber-300">help</span> o pulsa un botón superior para comenzar.</div>
+          </div>
 
-        // Contacto y Formulario
-        ['05 // Canal Directo', '05 // Direct Channel'],
-        ['Contacto y Disponibilidad', 'Contact & Availability'],
-        ['Conectemos para tu próximo equipo o proyecto', "Let's connect for your next team or project"],
-        ['UBICACIÓN & MODALIDAD', 'LOCATION & WORK MODE'],
-        ['Granada, España • 100% Remoto / Híbrido', 'Granada, Spain • 100% Remote / Hybrid'],
-        ['CORREO ELECTRÓNICO DIRECTO', 'DIRECT EMAIL ADDRESS'],
-        ['Copiar', 'Copy'],
-        ['RED PROFESIONAL', 'PROFESSIONAL NETWORK'],
-        ['WHATSAPP PROFESIONAL', 'PROFESSIONAL WHATSAPP'],
-        ['Enviar Mensaje Directo', 'Send Direct Message'],
-        ['Completa los datos para generar el envío directo a mi bandeja profesional.', 'Fill in the details to send a message directly to my professional inbox.'],
-        ['Nombre o Empresa *', 'Name or Company *'],
-        ['Tu Correo Electrónico *', 'Your Email Address *'],
-        ['Área de Interés', 'Area of Interest'],
-        ['Mensaje *', 'Message *'],
-        ['Enviar Correo Directo', 'Send Direct Email'],
+          <form id="cli-form" class="px-4 py-3 bg-slate-900/80 border-t border-slate-800 flex items-center gap-2">
+            <span class="text-neonEmerald font-bold shrink-0">manuel@it-desk:~$</span>
+            <input type="text" id="cli-input" autocomplete="off" spellcheck="false" placeholder="Escribe un comando (ej. help, ipconfig, certs)..." class="w-full bg-transparent text-white placeholder-slate-600 focus:outline-none" />
+            <button type="submit" class="px-3 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition-colors">Ejecutar</button>
+          </form>
+        </div>
+      </div>
+    </section>
 
-        // Widget Service Desk
-        ['Consultas Rápidas:', 'Quick Inquiries:'],
-        ['Disponibilidad & Remoto', 'Availability & Remote'],
-        ['Stack IT & Redes', 'IT & Network Stack'],
-        ['Certificación Google', 'Google Certification'],
-        ['Abrir Ticket Directo', 'Open Direct Ticket'],
-        ['Enviar Ticket', 'Submit Ticket']
-      ];
-
-      const textNodesCache = [];
-      function collectTextNodes(root) {
-        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-        let node;
-        while ((node = walker.nextNode())) {
-          const parentTag = node.parentElement ? node.parentElement.tagName : '';
-          if (parentTag === 'SCRIPT' || parentTag === 'STYLE') continue;
-          const clean = node.nodeValue.replace(/\s+/g, ' ').trim();
-          if (clean.length > 1) {
-            textNodesCache.push({ node, original: node.nodeValue, clean });
-          }
-        }
-      }
-      collectTextNodes(document.body);
-
-      if (langBtn) {
-        langBtn.addEventListener('click', () => {
-          currentLang = currentLang === 'es' ? 'en' : 'es';
-          document.documentElement.lang = currentLang;
-
-          textNodesCache.forEach((item) => {
-            if (currentLang === 'es') {
-              item.node.nodeValue = item.original;
-            } else {
-              const found = translations.find(([es]) => es.toLowerCase() === item.clean.toLowerCase());
-              if (found) {
-                item.node.nodeValue = item.original.replace(item.clean, found[1]);
-              }
-            }
-          });
-
-          langBtn.textContent = currentLang === 'es' ? 'ES | EN' : 'EN | ES';
-          if (typeof showToast === 'function') {
-            showToast(currentLang === 'en' ? 'Language switched to English' : 'Idioma cambiado a Español');
-          }
-        });
-      }
-    })();
-      }
-    })();
-  </script>
     <!-- ==========================================
          6. SECCIÓN DE CONTACTO DIRECTO
          ========================================== -->
@@ -1325,7 +1055,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <!-- Tarjeta de Datos Directos (5 cols) -->
           <div class="lg:col-span-5 glass-card-3d rounded-2xl p-7 sm:p-8 border border-cyan-500/30 flex flex-col justify-between">
             <div class="space-y-6">
               <div>
@@ -1345,11 +1074,12 @@
                     </svg>
                   </div>
                   <div>
-                    <span class="block font-mono text-[11px] text-slate-400 uppercase">Ubicación &amp; Modalidad</span>
-                    <span class="block text-sm font-semibold text-white">Granada, España &bull; 100% Remoto / Híbrido</span>
+                    <span class="block font-mono text-[11px] text-slate-400 uppercase">Ubicación & Modalidad</span>
+                    <span class="block text-sm font-semibold text-white">Granada, España • 100% Remoto / Híbrido</span>
                   </div>
-                  </div>
-                <!-- Correo Directo + Copiar -->
+                </div>
+
+                <!-- Correo Directo -->
                 <div class="flex items-start gap-3.5">
                   <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-300">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1359,7 +1089,7 @@
                   <div class="flex-1 min-w-0">
                     <span class="block font-mono text-[11px] text-slate-400 uppercase">Correo Electrónico Directo</span>
                     <div class="flex items-center gap-2 mt-1">
-                      <a id="email-display" href="mailto:bymanuvp@gmail.com" class="bg-slate-950/90 text-cyan-200 font-mono text-xs px-3 py-2 rounded-lg border border-slate-700 w-full hover:border-cyan-400 transition-colors truncate">
+                      <a id="email-display" href="mailto:bymanuvp@gmail.com" class="bg-slate-950/90 text-cyan-200 font-mono text-xs px-3 py-2 rounded-lg border border-slate-700 w-full hover:border-cyan-400 transition-colors truncate notranslate">
                         bymanuvp@gmail.com
                       </a>
                       <button type="button" id="copy-email-btn" class="px-3.5 py-2 rounded-lg bg-cyan-500 text-obsidian font-mono text-xs font-bold hover:bg-cyan-400 transition-colors shrink-0">
@@ -1378,11 +1108,12 @@
                   </div>
                   <div>
                     <span class="block font-mono text-[11px] text-slate-400 uppercase">Red Profesional</span>
-                    <a href="https://www.linkedin.com/in/manuel-vp" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-cyan-300 hover:underline">
-                      linkedin.com/in/manuel-vp &rarr;
+                    <a href="https://www.linkedin.com/in/manuel-vp" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-cyan-300 hover:underline notranslate">
+                      linkedin.com/in/manuel-vp →
                     </a>
                   </div>
                 </div>
+
                 <!-- WhatsApp Directo -->
                 <div class="flex items-start gap-3.5">
                   <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-400">
@@ -1392,7 +1123,7 @@
                   </div>
                   <div>
                     <span class="block font-mono text-[11px] text-slate-400 uppercase">WhatsApp Profesional</span>
-                    <a href="https://wa.me/34622339793?text=Hola%20Manuel%2C%20he%20visto%20tu%20portfolio%20t%C3%A9cnico%20y%20me%20gustar%C3%ADa%20contactar%20contigo." target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-emerald-400 hover:underline">
+                    <a href="https://wa.me/34622339793?text=Hola%20Manuel%2C%20he%20visto%20tu%20portfolio%20t%C3%A9cnico%20y%20me%20gustar%C3%ADa%20contactar%20contigo." target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-emerald-400 hover:underline notranslate">
                       +34 622 33 97 93 →
                     </a>
                   </div>
@@ -1402,16 +1133,16 @@
 
             <div class="mt-8 pt-4 border-t border-slate-800 font-mono text-[11px] text-slate-400 flex items-center justify-between">
               <span>STATUS: ONLINE</span>
-              <span class="text-neonEmerald">Respuesta &lt; 24h</span>
+              <span class="text-neonEmerald">Respuesta < 24h</span>
             </div>
           </div>
 
-          <!-- Formulario de Mensaje Directo (7 cols) -->
+          <!-- Formulario de Mensaje Directo -->
           <div class="lg:col-span-7 glass-card-3d rounded-2xl p-7 sm:p-8">
             <h3 class="text-xl font-bold text-white mb-1">Enviar Mensaje Directo</h3>
             <p class="text-xs text-slate-400 mb-6">Completa los datos para generar el envío directo a mi bandeja profesional.</p>
 
-           <form id="contact-form" action="https://formspree.io/f/xoewvwwz" method="POST" class="space-y-4" novalidate>
+            <form id="contact-form" action="https://formspree.io/f/xoewvwwz" method="POST" class="space-y-4" novalidate>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="sender-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Nombre o Empresa *</label>
@@ -1455,498 +1186,26 @@
   </main>
 
   <!-- ==========================================
-       PIE DE PÁGINA + DESCARGA DIRECTA INDEX.HTML
+       PIE DE PÁGINA
        ========================================== -->
   <footer class="bg-slate-950/90 border-t border-slate-800/90 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="text-center sm:text-left">
         <p class="text-xs font-bold text-white">
-          &copy; 2026 Manuel Vargas Pattison &bull; Granada, España &bull; <a href="mailto:bymanuvp@gmail.com" class="text-cyan-400 hover:underline">bymanuvp@gmail.com</a>
+          © 2026 Manuel Vargas Pattison • Granada, España • <a href="mailto:bymanuvp@gmail.com" class="text-cyan-400 hover:underline notranslate">bymanuvp@gmail.com</a>
         </p>
         <p class="font-mono text-[11px] text-slate-400 mt-0.5">
-          Portfolio Técnico 3D: Soporte IT, Infraestructura de Redes &amp; Gestión Administrativa
+          Portfolio Técnico 3D: Soporte IT, Infraestructura de Redes & Gestión Administrativa
         </p>
       </div>
-
-   
     </div>
   </footer>
 
   <!-- ==========================================
-       SCRIPTS: ESCENA 3D THREE.JS + INTERACTIVIDAD
-       ========================================== -->
-  <script>
-    window.addEventListener('load', () => {
-      // ========================================================
-      // A. ESCENA 3D INTERACTIVA DE SERVIDORES Y RED (THREE.JS)
-      // ========================================================
-      const container = document.getElementById('hero-3d-container');
-      const canvas = document.getElementById('hero-3d-canvas');
-
-      if (container && canvas && typeof THREE !== 'undefined') {
-        const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x050914, 0.045);
-
-        const camera = new THREE.PerspectiveCamera(
-          42,
-          container.clientWidth / container.clientHeight,
-          0.1,
-          100
-        );
-        camera.position.set(0, 3.8, 9.5);
-        camera.lookAt(0, 0.2, 0);
-
-        const renderer = new THREE.WebGLRenderer({
-          canvas: canvas,
-          antialias: true,
-          alpha: true
-        });
-        renderer.setSize(container.clientWidth, container.clientHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-        // Iluminación volumétrica
-        const ambientLight = new THREE.AmbientLight(0x38bdf8, 0.65);
-        scene.add(ambientLight);
-
-        const cyanLight = new THREE.PointLight(0x06b6d4, 2.2, 20);
-        cyanLight.position.set(4, 5, 4);
-        scene.add(cyanLight);
-
-        const blueLight = new THREE.PointLight(0x3b82f6, 2.0, 20);
-        blueLight.position.set(-4, 3, -3);
-        scene.add(blueLight);
-
-        const rootGroup = new THREE.Group();
-        scene.add(rootGroup);
-
-        // Plano base con rejilla holográfica
-        const gridHelper = new THREE.GridHelper(12, 16, 0x06b6d4, 0x1e293b);
-        gridHelper.position.y = -1.4;
-        gridHelper.material.opacity = 0.45;
-        gridHelper.material.transparent = true;
-        rootGroup.add(gridHelper);
-
-        // Torre Central de Servidores / Core Switch 3D
-        const rackGroup = new THREE.Group();
-        rootGroup.add(rackGroup);
-
-        const rackBodyGeo = new THREE.BoxGeometry(1.7, 2.6, 1.5);
-        const rackBodyMat = new THREE.MeshStandardMaterial({
-          color: 0x0f172a,
-          metalness: 0.75,
-          roughness: 0.25
-        });
-        const rackBody = new THREE.Mesh(rackBodyGeo, rackBodyMat);
-        rackGroup.add(rackBody);
-
-        // Aristas luminosas cian del rack
-        const rackEdges = new THREE.EdgesGeometry(rackBodyGeo);
-        const rackWire = new THREE.LineSegments(
-          rackEdges,
-          new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.75 })
-        );
-        rackGroup.add(rackWire);
-
-        // Módulos Blade / LEDs frontales en el servidor
-        const ledMeshes = [];
-        for (let i = 0; i < 5; i++) {
-          const yPos = -0.85 + i * 0.42;
-          const bladeGeo = new THREE.BoxGeometry(1.42, 0.22, 0.08);
-          const bladeMat = new THREE.MeshStandardMaterial({
-            color: 0x1e293b,
-            metalness: 0.6,
-            roughness: 0.3
-          });
-          const blade = new THREE.Mesh(bladeGeo, bladeMat);
-          blade.position.set(0, yPos, 0.76);
-          rackGroup.add(blade);
-
-          // LEDs de actividad
-          const ledColors = [0x10b981, 0x06b6d4, 0xf59e0b];
-          for (let j = 0; j < 3; j++) {
-            const ledGeo = new THREE.SphereGeometry(0.035, 8, 8);
-            const ledMat = new THREE.MeshBasicMaterial({ color: ledColors[j] });
-            const led = new THREE.Mesh(ledGeo, ledMat);
-            led.position.set(-0.48 + j * 0.14, yPos, 0.81);
-            rackGroup.add(led);
-            ledMeshes.push({ mesh: led, phase: i * 1.1 + j * 0.7 });
-          }
-        }
-
-        // Anillo orbital de telecomunicaciones alrededor del servidor
-        const ringGeo = new THREE.TorusGeometry(2.3, 0.02, 12, 64);
-        const ringMat = new THREE.MeshBasicMaterial({
-          color: 0x06b6d4,
-          transparent: true,
-          opacity: 0.45
-        });
-        const orbitalRing = new THREE.Mesh(ringGeo, ringMat);
-        orbitalRing.rotation.x = Math.PI / 2.2;
-        orbitalRing.position.y = -0.2;
-        rootGroup.add(orbitalRing);
-
-        // Nodos Satélite (Puntos de Acceso Wi-Fi 6, Estaciones y Cámaras IP)
-        const nodePositions = [
-          { pos: new THREE.Vector3(-3.2, -0.5, 1.8), color: 0x06b6d4 }, // AP Secundario
-          { pos: new THREE.Vector3(3.2, -0.5, 1.6), color: 0x10b981 },  // Estaciones 5 GHz
-          { pos: new THREE.Vector3(-2.6, 0.6, -2.2), color: 0xf59e0b }, // Cámaras IP
-          { pos: new THREE.Vector3(2.8, 0.5, -2.0), color: 0x3b82f6 }   // Cloud / Backup
-        ];
-
-        const packets = [];
-        nodePositions.forEach((item, idx) => {
-          const nodeGeo = new THREE.OctahedronGeometry(0.36, 0);
-          const nodeMat = new THREE.MeshStandardMaterial({
-            color: item.color,
-            emissive: item.color,
-            emissiveIntensity: 0.45,
-            metalness: 0.5,
-            roughness: 0.2
-          });
-          const nodeMesh = new THREE.Mesh(nodeGeo, nodeMat);
-          nodeMesh.position.copy(item.pos);
-          rootGroup.add(nodeMesh);
-
-          // Línea de enlace hacia el servidor central
-          const points = [new THREE.Vector3(0, -0.2, 0), item.pos];
-          const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
-          const lineMat = new THREE.LineBasicMaterial({
-            color: item.color,
-            transparent: true,
-            opacity: 0.5
-          });
-          const linkLine = new THREE.Line(lineGeo, lineMat);
-          rootGroup.add(linkLine);
-
-          // Paquete de datos viajando por el enlace
-          const pktGeo = new THREE.SphereGeometry(0.075, 10, 10);
-          const pktMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-          const pktMesh = new THREE.Mesh(pktGeo, pktMat);
-          rootGroup.add(pktMesh);
-
-          packets.push({
-            mesh: pktMesh,
-            node: nodeMesh,
-            end: item.pos,
-            speed: 0.008 + idx * 0.002,
-            progress: idx * 0.25
-          });
-        });
-
-        // Interacción con ratón y pantalla táctil
-        let targetRotY = 0.25;
-        let targetRotX = 0.05;
-        let isDragging = false;
-        let prevX = 0;
-        let prevY = 0;
-
-        container.addEventListener('mousedown', (e) => {
-          isDragging = true;
-          prevX = e.clientX;
-          prevY = e.clientY;
-        });
-
-        window.addEventListener('mouseup', () => {
-          isDragging = false;
-        });
-
-        window.addEventListener('mousemove', (e) => {
-          if (isDragging) {
-            const deltaX = e.clientX - prevX;
-            const deltaY = e.clientY - prevY;
-            targetRotY += deltaX * 0.008;
-            targetRotX = Math.max(-0.35, Math.min(0.45, targetRotX + deltaY * 0.005));
-            prevX = e.clientX;
-            prevY = e.clientY;
-          } else {
-            const rect = container.getBoundingClientRect();
-            if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
-              const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-              const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-              targetRotY = normX * 0.55;
-              targetRotX = normY * 0.22;
-            }
-          }
-        });
-
-        container.addEventListener('touchstart', (e) => {
-          if (e.touches.length === 1) {
-            isDragging = true;
-            prevX = e.touches[0].clientX;
-            prevY = e.touches[0].clientY;
-          }
-        }, { passive: true });
-
-        container.addEventListener('touchmove', (e) => {
-          if (isDragging && e.touches.length === 1) {
-            const deltaX = e.touches[0].clientX - prevX;
-            const deltaY = e.touches[0].clientY - prevY;
-            targetRotY += deltaX * 0.01;
-            targetRotX = Math.max(-0.35, Math.min(0.45, targetRotX + deltaY * 0.006));
-            prevX = e.touches[0].clientX;
-            prevY = e.touches[0].clientY;
-          }
-        }, { passive: true });
-
-        container.addEventListener('touchend', () => {
-          isDragging = false;
-        });
-
-        // Ajuste responsivo al redimensionar
-        window.addEventListener('resize', () => {
-          if (!container) return;
-          const w = container.clientWidth;
-          const h = container.clientHeight;
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h);
-        });
-
-        // Bucle de animación 3D
-        let clock = 0;
-        function animate3D() {
-          requestAnimationFrame(animate3D);
-          clock += 0.03;
-
-          if (!isDragging) {
-            targetRotY += 0.0025;
-          }
-
-          rootGroup.rotation.y += (targetRotY - rootGroup.rotation.y) * 0.06;
-          rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * 0.06;
-
-          orbitalRing.rotation.z += 0.006;
-
-          // Parpadeo realista de LEDs del servidor
-          ledMeshes.forEach((item) => {
-            const pulse = Math.sin(clock * 2.5 + item.phase);
-            item.mesh.visible = pulse > -0.3;
-          });
-
-          // Animación de paquetes de datos
-          packets.forEach((p) => {
-            p.node.rotation.y += 0.02;
-            p.progress += p.speed;
-            if (p.progress > 1) p.progress = 0;
-            const t = p.progress < 0.5 ? p.progress * 2 : (1 - p.progress) * 2;
-            p.mesh.position.lerpVectors(new THREE.Vector3(0, -0.2, 0), p.end, t);
-          });
-
-          renderer.render(scene, camera);
-        }
-        animate3D();
-      }
-
-      // ========================================================
-      // B. EFECTO TILT 3D INTERACTIVO EN TARJETAS (.tilt-card)
-      // ========================================================
-      const tiltCards = document.querySelectorAll('.tilt-card');
-      tiltCards.forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-          const rotateX = ((y - centerY) / centerY) * -5;
-          const rotateY = ((x - centerX) / centerX) * 5;
-          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
-        });
-
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-        });
-      });
-
-      // ========================================================
-      // C. SISTEMA DE NOTIFICACIONES TOAST & PORTAPAPELES
-      // ========================================================
-      const toast = document.getElementById('toast-notification');
-      const toastMessage = document.getElementById('toast-message');
-      const toastIcon = document.getElementById('toast-icon');
-      let toastTimeout;
-
-      function showToast(message, type = 'success') {
-        toastMessage.textContent = message;
-        toastIcon.className = `w-2.5 h-2.5 rounded-full shrink-0 ${type === 'error' ? 'bg-rose-400 shadow-[0_0_8px_#fb7185]' : 'bg-neonEmerald shadow-[0_0_8px_#10b981]'}`;
-        toast.classList.remove('translate-y-24', 'opacity-0');
-        toast.classList.add('translate-y-0', 'opacity-100');
-
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          toast.classList.remove('translate-y-0', 'opacity-100');
-          toast.classList.add('translate-y-24', 'opacity-0');
-        }, 3500);
-      }
-
-      function copyTextToClipboard(text) {
-        const textArea = document.createElement('textarea');
-        textArea.value = text;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-9999px';
-        textArea.style.top = '0';
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        let success = false;
-        try {
-          success = document.execCommand('copy');
-        } catch (err) {
-          success = false;
-        }
-        document.body.removeChild(textArea);
-        return success;
-      }
-
-      // ========================================================
-      // D. MENÚ MÓVIL, FILTROS DE APTITUDES Y FORMULARIO
-      // ========================================================
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const iconOpen = document.getElementById('menu-icon-open');
-      const iconClose = document.getElementById('menu-icon-close');
-
-      mobileMenuBtn.addEventListener('click', () => {
-        const isHidden = mobileMenu.classList.contains('hidden');
-        mobileMenu.classList.toggle('hidden', !isHidden);
-        iconOpen.classList.toggle('hidden', isHidden);
-        iconClose.classList.toggle('hidden', !isHidden);
-      });
-
-      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          iconOpen.classList.remove('hidden');
-          iconClose.classList.add('hidden');
-        });
-      });
-
-      // Filtro de Aptitudes
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const skillCards = document.querySelectorAll('#skills-grid > div');
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-
-          filterBtns.forEach((b) => {
-            b.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 transition-all';
-          });
-          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all';
-
-          skillCards.forEach((card) => {
-            const matches = filter === 'all' || card.getAttribute('data-category') === filter;
-            card.classList.toggle('hidden', !matches);
-          });
-        });
-      });
-
-      // Copiar Correo Electrónico
-      const copyEmailBtn = document.getElementById('copy-email-btn');
-
-      copyEmailBtn.addEventListener('click', () => {
-        const emailVal = 'bymanuvp@gmail.com';
-        if (copyTextToClipboard(emailVal)) {
-          showToast('Correo copiado al portapapeles: ' + emailVal);
-        } else {
-          showToast('No se pudo copiar automáticamente', 'error');
-        }
-      });
-
-// Formulario de Contacto Directo (Envío silencioso vía Formspree AJAX)
-      const contactForm = document.getElementById('contact-form');
-      const formFeedback = document.getElementById('form-feedback');
-
-      contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const name = document.getElementById('sender-name').value.trim();
-        const email = document.getElementById('sender-email').value.trim();
-        const message = document.getElementById('sender-message').value.trim();
-        const submitBtn = contactForm.querySelector('button[type="submit"]');
-
-        if (!name || !email || !message) {
-          formFeedback.textContent = 'Completa todos los campos obligatorios (*).';
-          formFeedback.className = 'text-xs font-semibold text-rose-400';
-          showToast('Faltan campos obligatorios en el formulario', 'error');
-          return;
-        }
-
-        const originalBtnHTML = submitBtn.innerHTML;
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Enviando mensaje...';
-        formFeedback.textContent = 'Conectando con el servidor de correo...';
-        formFeedback.className = 'text-xs font-medium text-cyan-300';
-
-        try {
-          const response = await fetch(contactForm.action, {
-            method: 'POST',
-            body: new FormData(contactForm),
-            headers: {
-              'Accept': 'application/json'
-            }
-          });
-
-          if (response.ok) {
-            contactForm.reset();
-            formFeedback.textContent = '¡Mensaje enviado correctamente! Te responderé en menos de 24h.';
-            formFeedback.className = 'text-xs font-semibold text-neonEmerald';
-            showToast('Mensaje enviado directamente a Manuel Vargas');
-          } else {
-            const data = await response.json();
-            const errorMsg = (data && data.errors)
-              ? data.errors.map(err => err.message).join(', ')
-              : 'No se pudo procesar el envío. Inténtalo de nuevo.';
-            formFeedback.textContent = errorMsg;
-            formFeedback.className = 'text-xs font-semibold text-rose-400';
-            showToast('Error al enviar el formulario', 'error');
-          }
-        } catch (error) {
-          formFeedback.textContent = 'Error de red al enviar. Puedes escribir directo a bymanuvp@gmail.com';
-          formFeedback.className = 'text-xs font-semibold text-rose-400';
-          showToast('Error de conexión al enviar', 'error');
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnHTML;
-        }
-      });
-
-      // Descargar archivo limpio listo como index.html para GitHub Pages
-      const downloadIndexBtn = document.getElementById('download-index-btn');
-      if (downloadIndexBtn) {
-        downloadIndexBtn.addEventListener('click', () => {
-          const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-          const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'index.html';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast('Archivo index.html descargado y listo para subir a GitHub');
-        });
-      }
-
-      // Copiar HTML completo
-      const copyHtmlSitesBtn = document.getElementById('copy-html-sites-btn');
-      copyHtmlSitesBtn.addEventListener('click', () => {
-        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        if (copyTextToClipboard(fullHtml)) {
-          showToast('Código HTML completo copiado al portapapeles');
-        } else {
-          showToast('No se pudo copiar el código automáticamente', 'error');
-        }
-      });
-    });
-  </script>
-  <!-- ==========================================
        WIDGET FLOTANTE: IT SERVICE DESK & HELPDESK
        ========================================== -->
   <div id="helpdesk-widget" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
-    <!-- Panel Desplegable de Consola Service Desk -->
     <div id="helpdesk-panel" class="hidden mb-3 w-[340px] sm:w-[380px] rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-cyan-500/40 shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_30px_rgba(6,182,212,0.2)] overflow-hidden transition-all">
-      <!-- Cabecera estilo consola IT -->
       <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/60 px-4 py-3.5 border-b border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <span class="relative flex h-2.5 w-2.5">
@@ -1965,15 +1224,12 @@
         </button>
       </div>
 
-      <!-- Cuerpo del asistente y tickets -->
       <div class="p-4 space-y-3.5 max-h-[430px] overflow-y-auto text-xs">
-        <!-- Mensaje inicial del sistema -->
         <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed">
           <span class="font-mono text-[10px] text-cyan-400 block mb-1">[SYSTEM ONLINE]</span>
           ¡Hola! Bienvenido a mi canal de <strong>Service Desk</strong>. Selecciona una consulta rápida o abre un ticket directo para soporte técnico o selección de personal:
         </div>
 
-        <!-- Botones de Diagnóstico Rápido (FAQ interactiva) -->
         <div class="space-y-1.5">
           <span class="font-mono text-[10px] uppercase text-slate-400 block">Consultas Rápidas:</span>
           <div class="flex flex-wrap gap-1.5">
@@ -1989,10 +1245,8 @@
           </div>
         </div>
 
-        <!-- Caja dinámica de respuesta rápida -->
         <div id="hd-faq-response" class="hidden p-3 rounded-xl bg-cyan-950/40 border border-cyan-500/30 text-slate-200 leading-relaxed"></div>
 
-        <!-- Formulario Express de Ticket -->
         <form id="hd-ticket-form" action="https://formspree.io/f/xoewvwwz" method="POST" class="space-y-2.5 pt-2 border-t border-slate-800">
           <input type="hidden" name="origen" value="Widget IT Service Desk" />
           <div class="flex items-center justify-between">
@@ -2020,7 +1274,6 @@
       </div>
     </div>
 
-    <!-- Botón Flotante Disparador -->
     <button type="button" id="open-helpdesk-btn" class="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-slate-900/95 hover:bg-slate-800 backdrop-blur-xl border border-cyan-500/50 text-white shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_20px_rgba(6,182,212,0.3)] transition-all">
       <span class="relative flex h-2.5 w-2.5">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neonEmerald opacity-75"></span>
@@ -2033,8 +1286,263 @@
     </button>
   </div>
 
+  <!-- ==========================================
+       SCRIPTS UNIFICADOS Y VERIFICADOS
+       ========================================== -->
   <script>
-    (function () {
+    // Inicializador global de Google Translate
+    function googleTranslateElementInit() {
+      if (window.google && google.translate) {
+        new google.translate.TranslateElement({
+          pageLanguage: 'es',
+          includedLanguages: 'en,es',
+          autoDisplay: false
+        }, 'google_translate_element');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // --------------------------------------------------------
+      // 1. TERMINAL INTERACTIVA CLI
+      // --------------------------------------------------------
+      const cliForm = document.getElementById('cli-form');
+      const cliInput = document.getElementById('cli-input');
+      const cliOutput = document.getElementById('cli-output');
+      const quickBtns = document.querySelectorAll('.cli-quick-btn');
+
+      const cliCommands = {
+        help: `<span class="text-cyan-300 font-bold">Comandos disponibles:</span><br>
+               • <span class="text-amber-300">whoami</span>   — Perfil profesional, ubicación y disponibilidad<br>
+               • <span class="text-amber-300">ipconfig</span> — Arquitectura de red, Wi-Fi 6, VLAN y protocolos<br>
+               • <span class="text-amber-300">certs</span>    — Certificaciones oficiales y acreditaciones<br>
+               • <span class="text-amber-300">ping</span>     — Test de latencia de respuesta y canales de contacto<br>
+               • <span class="text-amber-300">clear</span>    — Limpiar pantalla de consola`,
+        whoami: `<span class="text-neonEmerald">USER:</span> Manuel Vargas Pattison (Granada, España)<br>
+                 <span class="text-neonEmerald">ROLE:</span> Soporte Técnico IT (Helpdesk N1/N2) • SysAdmin Junior • Gestión Administrativa<br>
+                 <span class="text-neonEmerald">EXP:</span> +20 años en telecomunicaciones, microinformática, TPV y administración<br>
+                 <span class="text-neonEmerald">MODE:</span> 100% Remoto / Híbrido • Incorporación Inmediata`,
+        ipconfig: `<span class="text-cyan-300">Adaptador Ethernet / Wi-Fi 6 Dual-Router Bridge:</span><br>
+                     Topología ........: Segmentación LAN / IoT / Videovigilancia IP<br>
+                     Servicios ........: DHCP, DNS, NAT, Port Forwarding, Active Directory / LDAP<br>
+                     Sistemas .........: Windows 10/11, Windows Server, Linux (Ubuntu / WSL 2), PowerShell`,
+        certs: `<span class="text-amber-300">[OK]</span> Google IT Support & System Administration (ID: EKH6L1D809VR)<br>
+                <span class="text-amber-300">[OK]</span> Certificado Sistemas Microinformáticos IFCT0209 (600h)<br>
+                <span class="text-amber-300">[OK]</span> Certificado de Profesionalidad Gestión Administrativa (ADGD0308)<br>
+                <span class="text-amber-300">[OK]</span> Inglés Nivel B1 Certificado • Excel Avanzado • PRL (60h)`,
+        ping: `Haciendo ping a <span class="text-cyan-300">bymanuvp@gmail.com</span> [WhatsApp: +34 622 33 97 93]:<br>
+               Respuesta desde Service-Desk: tiempo=<24h SLA=Garantizado Estado=<span class="text-neonEmerald">ONLINE</span>`
+      };
+
+      function runCliCommand(rawCmd) {
+        if (!cliOutput) return;
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
+
+        if (cmd === 'clear') {
+          cliOutput.innerHTML = '';
+          return;
+        }
+
+        const safeCmd = cmd.replace(/</g, '<').replace(/>/g, '>');
+        const promptLine = document.createElement('div');
+        promptLine.innerHTML = `<span class="text-neonEmerald font-bold">manuel@it-desk:~$</span> <span class="text-white">${safeCmd}</span>`;
+        cliOutput.appendChild(promptLine);
+
+        const responseLine = document.createElement('div');
+        responseLine.className = 'pl-2 border-l-2 border-cyan-500/40 text-slate-300';
+        responseLine.innerHTML = cliCommands[cmd] || `Comando no reconocido: <span class="text-rose-400">${safeCmd}</span>. Escribe <span class="text-amber-300">help</span>.`;
+        cliOutput.appendChild(responseLine);
+        cliOutput.scrollTop = cliOutput.scrollHeight;
+      }
+
+      if (cliForm && cliInput) {
+        cliForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          runCliCommand(cliInput.value);
+          cliInput.value = '';
+        });
+      }
+
+      quickBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          runCliCommand(btn.getAttribute('data-cmd'));
+        });
+      });
+
+      // --------------------------------------------------------
+      // 2. TOAST & PORTAPAPELES
+      // --------------------------------------------------------
+      const toast = document.getElementById('toast-notification');
+      const toastMessage = document.getElementById('toast-message');
+      const toastIcon = document.getElementById('toast-icon');
+      let toastTimeout;
+
+      function showToast(message, type = 'success') {
+        if (!toast || !toastMessage || !toastIcon) return;
+        toastMessage.textContent = message;
+        toastIcon.className = `w-2.5 h-2.5 rounded-full shrink-0 ${type === 'error' ? 'bg-rose-400 shadow-[0_0_8px_#fb7185]' : 'bg-neonEmerald shadow-[0_0_8px_#10b981]'}`;
+        toast.classList.remove('translate-y-24', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-24', 'opacity-0');
+        }, 3500);
+      }
+
+      function copyTextToClipboard(text) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        let success = false;
+        try {
+          success = document.execCommand('copy');
+        } catch (err) {
+          success = false;
+        }
+        document.body.removeChild(textArea);
+        return success;
+      }
+
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const emailVal = 'bymanuvp@gmail.com';
+          if (copyTextToClipboard(emailVal)) {
+            showToast('Correo copiado al portapapeles: ' + emailVal);
+          } else {
+            showToast('No se pudo copiar automáticamente', 'error');
+          }
+        });
+      }
+
+      // --------------------------------------------------------
+      // 3. BOTÓN DE TRADUCCIÓN AUTOMÁTICA ES | EN
+      // --------------------------------------------------------
+      const langBtn = document.getElementById('lang-toggle-btn');
+      let isEnglish = document.cookie.indexOf('googtrans=/es/en') !== -1;
+
+      if (langBtn) {
+        langBtn.textContent = isEnglish ? 'EN | ES' : 'ES | EN';
+        langBtn.addEventListener('click', () => {
+          const combo = document.querySelector('.goog-te-combo');
+          if (combo) {
+            isEnglish = !isEnglish;
+            combo.value = isEnglish ? 'en' : 'es';
+            combo.dispatchEvent(new Event('change'));
+            langBtn.textContent = isEnglish ? 'EN | ES' : 'ES | EN';
+          } else {
+            showToast('El traductor automático está bloqueado por una extensión del navegador', 'error');
+          }
+        });
+      }
+
+      // --------------------------------------------------------
+      // 4. MENÚ MÓVIL & FILTROS DE APTITUDES
+      // --------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', !isHidden);
+          if (iconOpen) iconOpen.classList.toggle('hidden', isHidden);
+          if (iconClose) iconClose.classList.toggle('hidden', !isHidden);
+        });
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (mobileMenu) mobileMenu.classList.add('hidden');
+          if (iconOpen) iconOpen.classList.remove('hidden');
+          if (iconClose) iconClose.classList.add('hidden');
+        });
+      });
+
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const skillCards = document.querySelectorAll('#skills-grid > div');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => {
+            b.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 transition-all';
+          });
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyberCyan to-electricBlue text-obsidian shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all';
+
+          skillCards.forEach((card) => {
+            const matches = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.classList.toggle('hidden', !matches);
+          });
+        });
+      });
+
+      // --------------------------------------------------------
+      // 5. FORMULARIO DE CONTACTO DIRECTO (FORMSPREE AJAX)
+      // --------------------------------------------------------
+      const contactForm = document.getElementById('contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('sender-name').value.trim();
+          const email = document.getElementById('sender-email').value.trim();
+          const message = document.getElementById('sender-message').value.trim();
+          const submitBtn = contactForm.querySelector('button[type="submit"]');
+
+          if (!name || !email || !message) {
+            formFeedback.textContent = 'Completa todos los campos obligatorios (*).';
+            formFeedback.className = 'text-xs font-semibold text-rose-400';
+            showToast('Faltan campos obligatorios en el formulario', 'error');
+            return;
+          }
+
+          const originalBtnHTML = submitBtn.innerHTML;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Enviando mensaje...';
+          formFeedback.textContent = 'Conectando con el servidor de correo...';
+          formFeedback.className = 'text-xs font-medium text-cyan-300';
+
+          try {
+            const response = await fetch(contactForm.action, {
+              method: 'POST',
+              body: new FormData(contactForm),
+              headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.ok) {
+              contactForm.reset();
+              formFeedback.textContent = '¡Mensaje enviado correctamente! Te responderé en menos de 24h.';
+              formFeedback.className = 'text-xs font-semibold text-neonEmerald';
+              showToast('Mensaje enviado directamente a Manuel Vargas');
+            } else {
+              formFeedback.textContent = 'No se pudo procesar el envío. Inténtalo de nuevo.';
+              formFeedback.className = 'text-xs font-semibold text-rose-400';
+              showToast('Error al enviar el formulario', 'error');
+            }
+          } catch (error) {
+            formFeedback.textContent = 'Error de red. Puedes escribir directo a bymanuvp@gmail.com';
+            formFeedback.className = 'text-xs font-semibold text-rose-400';
+            showToast('Error de conexión al enviar', 'error');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHTML;
+          }
+        });
+      }
+
+      // --------------------------------------------------------
+      // 6. WIDGET FLOTANTE IT SERVICE DESK
+      // --------------------------------------------------------
       const openBtn = document.getElementById('open-helpdesk-btn');
       const closeBtn = document.getElementById('close-helpdesk-btn');
       const panel = document.getElementById('helpdesk-panel');
@@ -2044,116 +1552,236 @@
       const ticketStatus = document.getElementById('hd-ticket-status');
       const ticketSubmit = document.getElementById('hd-submit-btn');
 
-      // Subir ligeramente la notificación toast para evitar solapamiento
-      const toastEl = document.getElementById('toast-notification');
-      if (toastEl) {
-        toastEl.classList.remove('bottom-5');
-        toastEl.classList.add('bottom-20');
-      }
-
       const faqAnswers = {
         disponibilidad: '<strong>Disponibilidad inmediata:</strong> Incorporación inmediata para puestos 100% Remoto o Híbrido en Granada. Perfil versátil para Helpdesk N1/N2, SysAdmin Junior y Gestión Administrativa.',
         stack: '<strong>Stack Técnico:</strong> Redes LAN/Wi-Fi 6, TCP/IP, DHCP/DNS, Windows Server/10/11, Linux (Ubuntu/WSL2), Active Directory/LDAP, virtualización, Excel avanzado y TPV.',
         certificaciones: '<strong>Credenciales Oficiales:</strong> Google IT Support & System Administration (ID: EKH6L1D809VR), Certificado IFCT0209 (600h) y Acreditación en Gestión Administrativa (ADGD0308).'
       };
 
-      openBtn.addEventListener('click', () => {
-        panel.classList.toggle('hidden');
-      });
-
-      closeBtn.addEventListener('click', () => {
-        panel.classList.add('hidden');
-      });
+      if (openBtn && panel) {
+        openBtn.addEventListener('click', () => panel.classList.toggle('hidden'));
+      }
+      if (closeBtn && panel) {
+        closeBtn.addEventListener('click', () => panel.classList.add('hidden'));
+      }
 
       faqBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const key = btn.getAttribute('data-faq');
-          faqBox.innerHTML = faqAnswers[key] || '';
-          faqBox.classList.remove('hidden');
+          if (faqBox) {
+            faqBox.innerHTML = faqAnswers[key] || '';
+            faqBox.classList.remove('hidden');
+          }
         });
       });
 
-      ticketForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        ticketSubmit.disabled = true;
-        ticketSubmit.textContent = 'Enviando...';
-        ticketStatus.textContent = '';
+      if (ticketForm) {
+        ticketForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          ticketSubmit.disabled = true;
+          ticketSubmit.textContent = 'Enviando...';
+          ticketStatus.textContent = '';
 
-        try {
-          const res = await fetch(ticketForm.action, {
-            method: 'POST',
-            body: new FormData(ticketForm),
-            headers: { 'Accept': 'application/json' }
-          });
+          try {
+            const res = await fetch(ticketForm.action, {
+              method: 'POST',
+              body: new FormData(ticketForm),
+              headers: { 'Accept': 'application/json' }
+            });
 
-          if (res.ok) {
-            ticketForm.reset();
-            ticketStatus.textContent = '✓ Ticket #IT-2026 registrado. Respuesta < 24h.';
-            ticketStatus.className = 'text-[11px] font-semibold text-neonEmerald text-center';
-          } else {
-            ticketStatus.textContent = 'Error al registrar ticket. Usa el botón WhatsApp.';
+            if (res.ok) {
+              ticketForm.reset();
+              ticketStatus.textContent = '✓ Ticket #IT-2026 registrado. Respuesta < 24h.';
+              ticketStatus.className = 'text-[11px] font-semibold text-neonEmerald text-center';
+            } else {
+              ticketStatus.textContent = 'Error al registrar ticket. Usa el botón WhatsApp.';
+              ticketStatus.className = 'text-[11px] font-semibold text-rose-400 text-center';
+            }
+          } catch (err) {
+            ticketStatus.textContent = 'Sin conexión. Escribe directo por WhatsApp.';
             ticketStatus.className = 'text-[11px] font-semibold text-rose-400 text-center';
+          } finally {
+            ticketSubmit.disabled = false;
+            ticketSubmit.textContent = 'Enviar Ticket';
           }
-        } catch (err) {
-          ticketStatus.textContent = 'Sin conexión. Escribe directo por WhatsApp.';
-          ticketStatus.className = 'text-[11px] font-semibold text-rose-400 text-center';
-        } finally {
-          ticketSubmit.disabled = false;
-          ticketSubmit.textContent = 'Enviar Ticket';
+        });
+      }
+
+      // --------------------------------------------------------
+      // 7. EFECTO TILT 3D EN TARJETAS (.tilt-card)
+      // --------------------------------------------------------
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -5;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 5;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+
+      // --------------------------------------------------------
+      // 8. ESCENA 3D THREE.JS (SERVIDORES Y TOPOLOGÍA DE RED)
+      // --------------------------------------------------------
+      const container = document.getElementById('hero-3d-container');
+      const canvas = document.getElementById('hero-3d-canvas');
+
+      if (container && canvas && typeof THREE !== 'undefined') {
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x050914, 0.045);
+
+        const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera.position.set(0, 3.8, 9.5);
+        camera.lookAt(0, 0.2, 0);
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        scene.add(new THREE.AmbientLight(0x38bdf8, 0.65));
+        const cyanLight = new THREE.PointLight(0x06b6d4, 2.2, 20);
+        cyanLight.position.set(4, 5, 4);
+        scene.add(cyanLight);
+
+        const blueLight = new THREE.PointLight(0x3b82f6, 2.0, 20);
+        blueLight.position.set(-4, 3, -3);
+        scene.add(blueLight);
+
+        const rootGroup = new THREE.Group();
+        scene.add(rootGroup);
+
+        const gridHelper = new THREE.GridHelper(12, 16, 0x06b6d4, 0x1e293b);
+        gridHelper.position.y = -1.4;
+        gridHelper.material.opacity = 0.45;
+        gridHelper.material.transparent = true;
+        rootGroup.add(gridHelper);
+
+        const rackGroup = new THREE.Group();
+        rootGroup.add(rackGroup);
+
+        const rackBodyGeo = new THREE.BoxGeometry(1.7, 2.6, 1.5);
+        const rackBody = new THREE.Mesh(rackBodyGeo, new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.75, roughness: 0.25 }));
+        rackGroup.add(rackBody);
+
+        const rackWire = new THREE.LineSegments(
+          new THREE.EdgesGeometry(rackBodyGeo),
+          new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.75 })
+        );
+        rackGroup.add(rackWire);
+
+        const ledMeshes = [];
+        for (let i = 0; i < 5; i++) {
+          const yPos = -0.85 + i * 0.42;
+          const blade = new THREE.Mesh(
+            new THREE.BoxGeometry(1.42, 0.22, 0.08),
+            new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 })
+          );
+          blade.position.set(0, yPos, 0.76);
+          rackGroup.add(blade);
+
+          const ledColors = [0x10b981, 0x06b6d4, 0xf59e0b];
+          for (let j = 0; j < 3; j++) {
+            const led = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), new THREE.MeshBasicMaterial({ color: ledColors[j] }));
+            led.position.set(-0.48 + j * 0.14, yPos, 0.81);
+            rackGroup.add(led);
+            ledMeshes.push({ mesh: led, phase: i * 1.1 + j * 0.7 });
+          }
         }
-      });
-    })();
-  </script>
-  <!-- Contenedor oculto para el motor oficial de Google Translate -->
-  <div id="google_translate_element" class="hidden"></div>
 
-  <style>
-    /* Ocultar la barra superior gris de Google Translate y el tooltip flotante */
-    .goog-te-banner-frame.skiptranslate,
-    iframe.skiptranslate,
-    #goog-gt-tt,
-    .goog-te-balloon-frame {
-      display: none !important;
-    }
-    body {
-      top: 0px !important;
-    }
-    .goog-text-highlight {
-      background-color: transparent !important;
-      box-shadow: none !important;
-    }
-  </style>
+        const orbitalRing = new THREE.Mesh(
+          new THREE.TorusGeometry(2.3, 0.02, 12, 64),
+          new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.45 })
+        );
+        orbitalRing.rotation.x = Math.PI / 2.2;
+        orbitalRing.position.y = -0.2;
+        rootGroup.add(orbitalRing);
 
-  <script>
-    // Inicializar el motor de Google Translate
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'es',
-        includedLanguages: 'en,es',
-        autoDisplay: false
-      }, 'google_translate_element');
-    }
+        const nodePositions = [
+          { pos: new THREE.Vector3(-3.2, -0.5, 1.8), color: 0x06b6d4 },
+          { pos: new THREE.Vector3(3.2, -0.5, 1.6), color: 0x10b981 },
+          { pos: new THREE.Vector3(-2.6, 0.6, -2.2), color: 0xf59e0b },
+          { pos: new THREE.Vector3(2.8, 0.5, -2.0), color: 0x3b82f6 }
+        ];
 
-    // Conectar el botón ES | EN al traductor automático
-    window.addEventListener('DOMContentLoaded', function () {
-      const btn = document.getElementById('lang-toggle-btn');
-      if (!btn) return;
+        const packets = [];
+        nodePositions.forEach((item, idx) => {
+          const nodeMesh = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.36, 0),
+            new THREE.MeshStandardMaterial({ color: item.color, emissive: item.color, emissiveIntensity: 0.45, metalness: 0.5, roughness: 0.2 })
+          );
+          nodeMesh.position.copy(item.pos);
+          rootGroup.add(nodeMesh);
 
-      const cleanBtn = btn.cloneNode(true);
-      btn.parentNode.replaceChild(cleanBtn, btn);
+          const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -0.2, 0), item.pos]);
+          rootGroup.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: item.color, transparent: true, opacity: 0.5 })));
 
-      let isEnglish = document.cookie.indexOf('googtrans=/es/en') !== -1;
-      cleanBtn.textContent = isEnglish ? 'EN | ES' : 'ES | EN';
+          const pktMesh = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+          rootGroup.add(pktMesh);
 
-      cleanBtn.addEventListener('click', function () {
-        const combo = document.querySelector('.goog-te-combo');
-        if (!combo) return;
+          packets.push({ mesh: pktMesh, node: nodeMesh, end: item.pos, speed: 0.008 + idx * 0.002, progress: idx * 0.25 });
+        });
 
-        isEnglish = !isEnglish;
-        combo.value = isEnglish ? 'en' : 'es';
-        combo.dispatchEvent(new Event('change'));
-        cleanBtn.textContent = isEnglish ? 'EN | ES' : 'ES | EN';
-      });
+        let targetRotY = 0.25, targetRotX = 0.05, isDragging = false, prevX = 0, prevY = 0;
+
+        container.addEventListener('mousedown', (e) => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        window.addEventListener('mousemove', (e) => {
+          if (isDragging) {
+            targetRotY += (e.clientX - prevX) * 0.008;
+            targetRotX = Math.max(-0.35, Math.min(0.45, targetRotX + (e.clientY - prevY) * 0.005));
+            prevX = e.clientX; prevY = e.clientY;
+          } else {
+            const rect = container.getBoundingClientRect();
+            if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+              targetRotY = ((e.clientX - rect.left) / rect.width - 0.5) * 1.1;
+              targetRotX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.44;
+            }
+          }
+        });
+
+        container.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) { isDragging = true; prevX = e.touches[0].clientX; prevY = e.touches[0].clientY; }
+        }, { passive: true });
+        container.addEventListener('touchmove', (e) => {
+          if (isDragging && e.touches.length === 1) {
+            targetRotY += (e.touches[0].clientX - prevX) * 0.01;
+            targetRotX = Math.max(-0.35, Math.min(0.45, targetRotX + (e.touches[0].clientY - prevY) * 0.006));
+            prevX = e.touches[0].clientX; prevY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+        container.addEventListener('touchend', () => { isDragging = false; });
+
+        window.addEventListener('resize', () => {
+          if (!container) return;
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+
+        let clock = 0;
+        function animate3D() {
+          requestAnimationFrame(animate3D);
+          clock += 0.03;
+          if (!isDragging) targetRotY += 0.0025;
+          rootGroup.rotation.y += (targetRotY - rootGroup.rotation.y) * 0.06;
+          rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * 0.06;
+          orbitalRing.rotation.z += 0.006;
+
+          ledMeshes.forEach((item) => { item.mesh.visible = Math.sin(clock * 2.5 + item.phase) > -0.3; });
+          packets.forEach((p) => {
+            p.node.rotation.y += 0.02;
+            p.progress = p.progress > 1 ? 0 : p.progress + p.speed;
+            const t = p.progress < 0.5 ? p.progress * 2 : (1 - p.progress) * 2;
+            p.mesh.position.lerpVectors(new THREE.Vector3(0, -0.2, 0), p.end, t);
+          });
+          renderer.render(scene, camera);
+        }
+        animate3D();
+      }
     });
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
